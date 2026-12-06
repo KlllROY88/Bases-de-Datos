@@ -1,0 +1,71 @@
+#4. Datos: cómo cumpliría los requisitos
+No dejaría la generación de datos para el final. Diseñaría los datos pensando en las consultas que debes demostrar.
+
+Una distribución razonable sería:
+Tabla		Cantidad sugerida
+Productor	15
+Cliente		20
+Producto	25
+Pedido		25
+Oferta		45-60
+DetallePedido	60-80
+Certificacion	20
+Envio		15-20
+
+No todas las tablas necesitan 15 registros. Las tablas intermedias deben tener suficiente variedad para demostrar las relaciones.
+
+Casos especiales que debes incluir obligatoriamente en tus datos:
+- Un cliente que nunca haya realizado pedidos.
+- Un producto que nunca se haya vendido.
+- Un producto ofrecido por varios productores.
+- Un productor que ofrezca varios productos.
+- Certificaciones vigentes.
+- Certificaciones vencidas.
+- Certificaciones próximas a vencer.
+- Pedidos pendientes.
+- Pedidos cancelados.
+- Pedidos entregados.
+- Pedidos sin envío porque son de recogida.
+- Productos frescos y procesados.
+- Productores pertenecientes a diferentes zonas.
+
+#5. Las 10 consultas adicionales que propondría
+Las 15 consultas del enunciado ya cubren bastantes operaciones. Intentaría que las adicionales exploren otras posibilidades de análisis.
+
+Estas son mis propuestas:
+N.º	Consulta adicional					Complejidad
+1	Clientes que han realizado más de cinco pedidos		Media
+2	Promedio del valor de los pedidos por cliente		Media
+3	Ingresos mensuales de la plataforma			Media
+4	Productos con menor cantidad disponible			Baja
+5	Productores que no tienen ofertas disponibles		Media
+6	Productos procesados próximos a vencer			Media
+7	Certificaciones vencidas por entidad certificadora	Media
+8	Categoría que genera mayores ingresos			Media
+9	Porcentaje de pedidos cancelados por mes		Alta
+10	Productores con mayores ventas acumuladas		Alta
+
+También intentaría incluir distintas construcciones SQL:
+- INNER JOIN.
+- LEFT JOIN.
+- GROUP BY y HAVING.
+- Subconsultas.
+- EXISTS y NOT EXISTS.
+- COUNT, SUM y AVG.
+- Funciones de fechas.
+- CTE (WITH), si quieres explorar consultas más avanzadas.
+Así demuestras que sabes trabajar con diferentes herramientas del lenguaje SQL y no solamente hacer consultas sencillas.
+
+#5. Decisiones definitivas
+4 decisiones establecidas
+Aspecto			Decisión
+Presentaciones		Una presentación estándar por producto
+Certificaciones		Independientes para productor y producto
+Pedidos			Un pedido puede contener múltiples detalles y productores
+Inventario		Se implementará mediante lotes
+
+Una consecuencia importante: nuestro modelo ahora tiene una relación muy interesante:
+
+Pedido 1->N DetallePedido N->1 Lote N->1 Oferta
+
+Esto permite rastrear qué productor suministró cada producto de cada pedido.
