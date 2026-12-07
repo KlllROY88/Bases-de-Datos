@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  6 DEC 2026 17:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  6 DEC 2026 23:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -973,10 +973,10 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count376
 )
 (./Contexto-del-proyecto.aux
-LaTeX Info: Redefining \. on input line 8.
-LaTeX Info: Redefining \% on input line 8.
+LaTeX Info: Redefining \. on input line 11.
+LaTeX Info: Redefining \% on input line 11.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 8.
+(babel)             Reported on input line 11.
 )
 \openout1 = `Contexto-del-proyecto.aux'.
 
@@ -1106,7 +1106,22 @@ LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
-/enc/dvips/lm/lm-ec.enc} <./logoUnal.jpg>] (./Contexto-del-proyecto.aux
+/enc/dvips/lm/lm-ec.enc} <./logoUnal.jpg>]
+<CHEN.png, id=17, 1572.87625pt x 2148.025pt>
+File: CHEN.png Graphic file (type png)
+<use CHEN.png>
+Package pdftex.def Info: CHEN.png  used on input line 263.
+(pdftex.def)             Requested size: 472.03123pt x 644.6419pt.
+
+Overfull \vbox (15.53568pt too high) has occurred while \output is active []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.267 	
+        [1 <./CHEN.png>] (./Contexto-del-proyecto.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1122,20 +1137,20 @@ Package rerunfilecheck Info: File `Contexto-del-proyecto.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 39208 strings out of 469453
- 864113 string characters out of 5469036
+ 39249 strings out of 469453
+ 864971 string characters out of 5469036
  1451408 words of memory out of 5000000
- 67282 multiletter control sequences out of 15000+600000
- 651111 words of font info for 63 fonts, out of 8000000 for 9000
+ 67318 multiletter control sequences out of 15000+600000
+ 654267 words of font info for 66 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
- 84i,5n,94p,1018b,545s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,94p,1018b,545s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf-dis
 t/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/lm
 /lmr10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr12.pfb>
-Output written on Contexto-del-proyecto.pdf (1 page, 142868 bytes).
+Output written on Contexto-del-proyecto.pdf (2 pages, 581880 bytes).
 PDF statistics:
- 38 PDF objects out of 1000 (max. 8388607)
- 25 compressed objects within 1 object stream
- 2 named destinations out of 1000 (max. 500000)
- 14354 words of extra memory for PDF output out of 14400 (max. 10000000)
+ 45 PDF objects out of 1000 (max. 8388607)
+ 29 compressed objects within 1 object stream
+ 3 named destinations out of 1000 (max. 500000)
+ 16407 words of extra memory for PDF output out of 17280 (max. 10000000)
 

@@ -30,7 +30,7 @@ FK se incorporarán al hacer el paso a tablas.
 ENTIDADES GEOGRÁFICAS Y PRINCIPALES
 ============================================================
 
-1.1 ZONA Representa las zonas geográficas en las que se encuentran los
+#1.1 ZONA Representa las zonas geográficas en las que se encuentran los
 productores.
 
 Dibujar un rectángulo: ZONA.
@@ -41,7 +41,7 @@ descripcion. - municipio. - departamento.
 No agregar idZona como atributo de Productor. La pertenencia se
 representa mediante una relación.
 
-1.2 PRODUCTOR Almacena la información de los productores que suministran
+#1.2 PRODUCTOR Almacena la información de los productores que suministran
 productos a la plataforma.
 
 Dibujar un rectángulo: PRODUCTOR.
@@ -54,7 +54,7 @@ fechaRegistro. - estado.
 No dibujar idZona como atributo: se representa con la relación entre
 Productor y Zona.
 
-1.3 CLIENTE Representa a las personas que realizan compras en la
+#1.3 CLIENTE Representa a las personas que realizan compras en la
 plataforma.
 
 Dibujar un rectángulo: CLIENTE.
@@ -76,7 +76,7 @@ Atributos: - idCategoria (clave primaria, subrayar). - nombre
 Ejemplos de valores: frutas, verduras, productos artesanales, productos
 procesados, cereales y lácteos.
 
-1.5 UNIDADMEDIDA Permite estandarizar las unidades de comercialización.
+#1.5 UNIDADMEDIDA Permite estandarizar las unidades de comercialización.
 
 Dibujar un rectángulo: UNIDADMEDIDA.
 
@@ -90,7 +90,7 @@ Ejemplos: kilogramo (kg), gramo (g), litro (L), unidad (und), docena
 PRODUCTOS Y COMERCIALIZACIÓN
 ============================================================
 
-2.1 PRODUCTO Contiene la información general compartida por todos los
+#2.1 PRODUCTO Contiene la información general compartida por todos los
 productos.
 
 Dibujar un rectángulo: PRODUCTO.
@@ -103,7 +103,7 @@ relación con CATEGORIA. - idUnidad: se representa mediante la relación
 con UNIDADMEDIDA. - tipoProducto: la clasificación fresco/procesado se
 representa mediante la especialización ISA.
 
-2.2 PRODUCTOFRESCO Subtipo de Producto. Almacena los atributos
+#2.2 PRODUCTOFRESCO Subtipo de Producto. Almacena los atributos
 particulares de los productos frescos.
 
 Dibujar un rectángulo: PRODUCTOFRESCO, conectado a la especialización
@@ -114,7 +114,7 @@ Atributos propios: - tiempoConservacion. - condicionesAlmacenamiento.
 La clave idProducto se hereda de PRODUCTO; no es necesario repetirla
 como atributo propio en el diagrama conceptual.
 
-2.3 PRODUCTOPROCESADO Subtipo de Producto. Almacena los atributos
+#2.3 PRODUCTOPROCESADO Subtipo de Producto. Almacena los atributos
 particulares de los productos procesados.
 
 Dibujar un rectángulo: PRODUCTOPROCESADO, conectado a la especialización
@@ -128,7 +128,7 @@ como atributo propio en el diagrama conceptual.
 Ejemplos de tipoProceso: fermentación, deshidratación, pasteurización y
 conservación artesanal.
 
-2.4 ESPECIALIZACIÓN DE PRODUCTO Dibujar el triángulo ISA entre PRODUCTO
+##2.4 ESPECIALIZACIÓN DE PRODUCTO Dibujar el triángulo ISA entre PRODUCTO
 y sus dos subtipos: - PRODUCTOFRESCO. - PRODUCTOPROCESADO.
 
 Anotar junto al triángulo: TOTAL Y DISJUNTA.
@@ -143,7 +143,7 @@ duplicaría la clasificación que ya expresa la especialización.
 Las fechas de cosecha, elaboración y vencimiento se registran en LOTE,
 no en los subtipos, porque corresponden a partidas concretas.
 
-2.5 OFERTA (ENTIDAD ASOCIATIVA) Relaciona a un productor con un producto
+#2.5 OFERTA (ENTIDAD ASOCIATIVA) Relaciona a un productor con un producto
 que comercializa. Se representa como entidad asociativa porque tiene
 atributos propios y debe relacionarse con LOTE.
 
@@ -157,7 +157,7 @@ las relaciones con PRODUCTOR y PRODUCTO representan esas asociaciones.
 Tampoco agregar idUnidad: la unidad estándar se encuentra asociada a
 PRODUCTO.
 
-2.6 LOTE Permite administrar cantidades y fechas específicas de cada
+#2.6 LOTE Permite administrar cantidades y fechas específicas de cada
 partida de productos.
 
 Dibujar un rectángulo: LOTE.
@@ -181,7 +181,7 @@ dentro de una oferta.
 CERTIFICACIONES
 ============================================================
 
-3.1 TIPOCERTIFICACION Catálogo de los diferentes tipos de
+#3.1 TIPOCERTIFICACION Catálogo de los diferentes tipos de
 certificaciones.
 
 Dibujar un rectángulo: TIPOCERTIFICACION.
@@ -192,7 +192,7 @@ descripcion.
 Ejemplos: producción orgánica, buenas prácticas agrícolas, comercio
 justo y certificación ecológica.
 
-3.2 ENTIDADCERTIFICADORA Almacena las organizaciones encargadas de
+#3.2 ENTIDADCERTIFICADORA Almacena las organizaciones encargadas de
 emitir certificaciones.
 
 Dibujar un rectángulo: ENTIDADCERTIFICADORA.
@@ -200,7 +200,7 @@ Dibujar un rectángulo: ENTIDADCERTIFICADORA.
 Atributos: - idEntidadCertificadora (clave primaria, subrayar). -
 nombre. - identificacion. - pais. - telefono. - correo. - sitioWeb.
 
-3.3 CERTIFICACION Registra las certificaciones y conserva su historial.
+#3.3 CERTIFICACION Registra las certificaciones y conserva su historial.
 
 Dibujar un rectángulo: CERTIFICACION.
 
@@ -232,7 +232,7 @@ para conservar el historial; no se sobrescribe el registro anterior.
 ============================================================ 4. PEDIDOS
 Y ENVÍOS ============================================================
 
-4.1 PEDIDO Representa las compras realizadas por los clientes.
+#4.1 PEDIDO Representa las compras realizadas por los clientes.
 
 Dibujar un rectángulo: PEDIDO.
 
@@ -247,7 +247,7 @@ calcula sumando cantidad por precioUnitario en cada detalle. Si se desea
 mostrarlo en Chen, puede dibujarse como atributo derivado (óvalo
 discontinuo) y nombrarse totalPedido.
 
-4.2 DETALLEPEDIDO (RELACIÓN N:M) DetallePedido NO se dibuja como
+#4.2 DETALLEPEDIDO (RELACIÓN N:M) DetallePedido NO se dibuja como
 rectángulo en el modelo conceptual acordado. Se dibuja como un rombo que
 relaciona PEDIDO y LOTE.
 
@@ -271,7 +271,7 @@ idPedido e idLote, si un lote aparece una sola vez por pedido, o
 incorporar un identificador artificial idDetalle si el diseño necesita
 distinguir varias líneas para el mismo lote.
 
-4.3 ENVIO Registra la información de entrega de los pedidos que
+#4.3 ENVIO Registra la información de entrega de los pedidos que
 requieren despacho.
 
 Dibujar un rectángulo: ENVIO.
@@ -300,12 +300,12 @@ una entidad pueden asociarse con una instancia de la entidad opuesta.
 PRODUCTORES. - Por cada PRODUCTOR: debe existir exactamente 1 ZONA. -
 Escribir junto a PRODUCTOR: (0,N). - Escribir junto a ZONA: (1,1).
 
-R2. CATEGORIA — CLASIFICA — PRODUCTO - Por cada CATEGORIA: puede haber
+#R2. CATEGORIA — CLASIFICA — PRODUCTO - Por cada CATEGORIA: puede haber
 de 0 a N PRODUCTOS. - Por cada PRODUCTO: debe existir exactamente 1
 CATEGORIA. - Escribir junto a PRODUCTO: (0,N). - Escribir junto a
 CATEGORIA: (1,1).
 
-R3. UNIDADMEDIDA — DEFINE — PRODUCTO - Por cada UNIDADMEDIDA: puede
+#R3. UNIDADMEDIDA — DEFINE — PRODUCTO - Por cada UNIDADMEDIDA: puede
 haber de 0 a N PRODUCTOS. - Por cada PRODUCTO: debe existir exactamente
 1 UNIDADMEDIDA. - Escribir junto a PRODUCTO: (0,N). - Escribir junto a
 UNIDADMEDIDA: (1,1).
@@ -319,47 +319,47 @@ aparecer en 0 a N OFERTAS. - Por cada OFERTA: debe corresponder
 exactamente a 1 PRODUCTO. - Escribir junto a OFERTA: (0,N). - Escribir
 junto a PRODUCTO: (1,1).
 
-R6. OFERTA — TIENE — LOTE - Por cada OFERTA: puede haber de 0 a N
+#R6. OFERTA — TIENE — LOTE - Por cada OFERTA: puede haber de 0 a N
 LOTES. - Por cada LOTE: debe existir exactamente 1 OFERTA. - Escribir
 junto a LOTE: (0,N). - Escribir junto a OFERTA: (1,1).
 
-R7. CLIENTE — REALIZA — PEDIDO - Por cada CLIENTE: puede haber de 0 a N
+#R7. CLIENTE — REALIZA — PEDIDO - Por cada CLIENTE: puede haber de 0 a N
 PEDIDOS. - Por cada PEDIDO: debe existir exactamente 1 CLIENTE. -
 Escribir junto a PEDIDO: (0,N). - Escribir junto a CLIENTE: (1,1).
 
-R8. PEDIDO — DETALLEPEDIDO — LOTE - Por cada PEDIDO: debe haber de 1 a N
+#R8. PEDIDO — DETALLEPEDIDO — LOTE - Por cada PEDIDO: debe haber de 1 a N
 LOTES en sus detalles. - Por cada LOTE: puede aparecer en 0 a N
 PEDIDOS. - Es una relación N:M. - Atributos del rombo: cantidad y
 precioUnitario. - Escribir junto a LOTE: (1,N). - Escribir junto a
 PEDIDO: (0,N).
 
-R9. TIPOCERTIFICACION — CLASIFICA — CERTIFICACION - Por cada
+#R9. TIPOCERTIFICACION — CLASIFICA — CERTIFICACION - Por cada
 TIPOCERTIFICACION: puede haber de 0 a N CERTIFICACIONES. - Por cada
 CERTIFICACION: debe existir exactamente 1 TIPOCERTIFICACION. - Escribir
 junto a CERTIFICACION: (0,N). - Escribir junto a TIPOCERTIFICACION:
 (1,1).
 
-R10. ENTIDADCERTIFICADORA — EMITE — CERTIFICACION - Por cada
+#R10. ENTIDADCERTIFICADORA — EMITE — CERTIFICACION - Por cada
 ENTIDADCERTIFICADORA: puede emitir de 0 a N CERTIFICACIONES. - Por cada
 CERTIFICACION: debe existir exactamente 1 ENTIDADCERTIFICADORA. -
 Escribir junto a CERTIFICACION: (0,N). - Escribir junto a
 ENTIDADCERTIFICADORA: (1,1).
 
-R11. PRODUCTOR — CERTIFICA — CERTIFICACION - Por cada PRODUCTOR: puede
+#R11. PRODUCTOR — CERTIFICA — CERTIFICACION - Por cada PRODUCTOR: puede
 tener de 0 a N CERTIFICACIONES. - Por cada CERTIFICACION: puede estar
 asociada con 0 o 1 PRODUCTOR. - Escribir junto a CERTIFICACION: (0,N). -
 Escribir junto a PRODUCTOR: (0,1).
 
-R12. PRODUCTO — CERTIFICA — CERTIFICACION - Por cada PRODUCTO: puede
+#R12. PRODUCTO — CERTIFICA — CERTIFICACION - Por cada PRODUCTO: puede
 tener de 0 a N CERTIFICACIONES. - Por cada CERTIFICACION: puede estar
 asociada con 0 o 1 PRODUCTO. - Escribir junto a CERTIFICACION: (0,N). -
 Escribir junto a PRODUCTO: (0,1).
 
-R11 y R12 están sujetas a la restricción XOR descrita anteriormente:
+##R11 y R12 están sujetas a la restricción XOR descrita anteriormente:
 cada certificación debe participar en exactamente una de esas dos
 relaciones.
 
-R13. PEDIDO — TIENE — ENVIO - Por cada PEDIDO: puede existir de 0 a 1
+#R13. PEDIDO — TIENE — ENVIO - Por cada PEDIDO: puede existir de 0 a 1
 ENVIO. - Por cada ENVIO: debe existir exactamente 1 PEDIDO. - Escribir
 junto a ENVIO: (0,1). - Escribir junto a PEDIDO: (1,1).
 
