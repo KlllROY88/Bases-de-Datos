@@ -1,0 +1,351 @@
+##1. Entidades geográficas y principales
+
+#1. Zona
+Representa las zonas geográficas en las que se encuentran los productores.
+
+Atributo		Descripción
+
+idZona (PK)		Identificador de la zona
+nombre			Nombre de la zona
+descripcion		Descripción de la zona
+municipio		Municipio correspondiente
+departamento		Departamento correspondiente
+
+#2. Productor
+Almacena la información de los productores que suministran productos a la plataforma.
+
+Atributo		Descripción
+
+idProductor (PK)	Identificador del productor
+tipoDocumento		Tipo de identificación
+numeroDocumento		Número de identificación (UNIQUE)
+nombre			Nombre o razón social
+telefono		Teléfono de contacto
+correo			Correo electrónico
+direccion		Dirección del productor
+idZona (FK)		Zona a la que pertenece
+fechaRegistro		Fecha de registro
+estado			Activo o inactivo
+
+#3. Cliente
+Representa a las personas que realizan compras en la plataforma.
+
+Atributo		Descripción
+
+idCliente (PK)		Identificador del cliente
+tipoDocumento		Tipo de identificación
+numeroDocumento		Número de identificación (UNIQUE)
+nombre			Nombre del cliente
+apellidos		Apellidos del cliente
+telefono		Teléfono
+correo			Correo electrónico (UNIQUE)
+direccion		Dirección principal
+fechaRegistro		Fecha de registro
+estado			Activo o inactivo
+
+La dirección principal del cliente no sustituye la dirección de entrega, porque esta última debe quedar registrada en cada envío.
+
+#4. Categoria
+Contiene las categorías comerciales de los productos.
+
+Atributo		Descripción
+idCategoria (PK)	Identificador
+nombre			Nombre de la categoría (UNIQUE)
+descripcion		Descripción
+estado			Activa o inactiva
+
+Ejemplos de registros:
+- Frutas.
+- Verduras.
+- Productos artesanales.
+- Productos procesados.
+- Cereales.
+- Lácteos.
+
+#5. UnidadMedida
+Permite estandarizar las unidades de comercialización.
+
+Atributo		Descripción
+idUnidad (PK)		Identificador
+nombre			Nombre de la unidad
+abreviatura		Abreviatura (UNIQUE)
+tipoMagnitud		Masa, volumen, conteo, etc.
+
+Ejemplos:
+nombre		abreviatura	tipoMagnitud
+Kilogramo	kg		Masa
+Gramo		g		Masa
+Litro		L		Volumen
+Unidad		und		Conteo
+Docena		doc		Conteo
+Frasco		frasco		Presentación
+
+##2. Productos y comercialización
+
+Aquí encontramos algunas de las decisiones más importantes del modelo.
+
+#6. Producto
+Contiene la información general compartida por todos los productos.
+
+Atributo		Descripción
+
+idProducto (PK)		Identificador
+idUnidad (FK)		Unidad de distribucion de cada producto 
+nombre			Nombre del producto
+descripcion		Descripción
+idCategoria (FK)	Categoría comercial
+tipoProducto		Fresco o procesado
+estado			Activo o inactivo
+
+Por ejemplo:
+idProducto	nombre			idCategoria	tipoProducto
+1		Tomate chonto		2		Fresco
+2		Zanahoria		2		Fresco
+3		Mermelada de mora	4		Procesado
+4		Miel artesanal		4		Procesado
+
+Observa que tipoProducto no es lo mismo que idCategoria.
+Un producto puede pertenecer a la categoría verduras y ser fresco.
+
+#7. ProductoFresco
+Almacena los atributos particulares de los productos frescos.
+
+Atributo			Descripción
+
+idProducto (PK, FK)		Identificador del producto
+tiempoConservacion		Tiempo estimado de conservación
+condicionesAlmacenamiento	Condiciones recomendadas
+
+Ejemplo:
+idProducto	tiempoConservacion	condicionesAlmacenamiento
+1		15 días			Refrigeración
+2		30 días			Lugar fresco y seco
+
+#8. ProductoProcesado
+Almacena los atributos particulares de los productos procesados.
+
+Atributo		Descripción
+
+idProducto (PK, FK)	Identificador del producto
+tipoProceso		Tipo de proceso de elaboración
+
+Ejemplos de procesos:
+- Fermentación.
+- Deshidratación.
+- Pasteurización.
+- Conservación artesanal.
+
+Una decisión importante sobre las fechas: como vamos a considerar la tabla Lote, recomiendo almacenar la fecha de cosecha, 
+elaboración y vencimiento en Lote, no directamente en ProductoFresco o ProductoProcesado.
+
+¿Por qué?:
+Imagina que tres productores ofrecen tomate chonto. Cada uno tendrá una fecha de cosecha diferente. Si guardamos esa fecha en 
+ProductoFresco, tendríamos un único valor para todos ellos. Al utilizar lotes, podemos registrar las fechas correspondientes a cada partida de productos.
+
+#9. Oferta
+Esta es una de las tablas más importantes del proyecto.
+Relaciona a los productores con los productos que comercializan.
+
+Atributo		Descripción
+
+idOferta (PK)		Identificador de la oferta
+idProductor (FK)	Productor que ofrece
+idProducto (FK)		Producto ofrecido
+##(idUnidad (FK)	Unidad de comercialización) "ya no se usara aqui"
+precio			Precio actual
+procedencia		Procedencia específica del producto
+fechaInicio		Inicio de comercialización
+fechaFin		Fin de comercialización, si corresponde
+estado			Disponible o no disponible
+
+Podemos tener:
+idOferta	idProductor	idProducto	precio
+1		1		1		4000
+2		2		1		4500
+3		3		1		3800
+4		1		2		3000
+
+Esto permite que varios productores comercialicen el mismo producto con diferentes precios.
+
+También podemos establecer una restricción UNIQUE sobre la combinación de productor, producto y unidad, para evitar ofertas duplicadas bajo esas condiciones.
+
+La unidad está en Oferta porque dos productores podrían comercializar el mismo producto en presentaciones diferentes.
+
+#10. Lote (extensión recomendada)
+Permite administrar cantidades y fechas específicas de cada partida de productos.
+
+Atributo		Descripción
+
+idLote (PK)		Identificador del lote
+idOferta (FK)		Oferta a la que pertenece
+codigoLote		Código identificador del lote
+cantidadInicial		Cantidad recibida inicialmente
+cantidadDisponible	Cantidad restante
+fechaCosecha		Fecha de cosecha (para frescos)
+fechaElaboracion	Fecha de elaboración (para procesados)
+fechaVencimiento	Fecha de vencimiento (para procesados)
+fechaRegistro		Fecha de ingreso del lote
+estado			Disponible, agotado o retirado
+
+La idea es que cada oferta pueda tener varios lotes.
+
+Por ejemplo:
+idLote		idOferta	cantidadInicial		cantidadDisponible
+1		1		100			70
+2		1		150			120
+3		2		200			80
+
+De esta manera podemos controlar el inventario sin confundir las existencias de diferentes productores.
+
+Las fechas aplicables dependerán del tipo de producto. Por ejemplo, un lote fresco debe tener fecha de cosecha, 
+mientras que uno procesado debe tener fecha de elaboración y vencimiento.
+
+##3. Certificaciones
+
+#11. TipoCertificacion
+Catálogo de los diferentes tipos de certificaciones.
+
+Atributo			Descripción
+idTipoCertificacion (PK)	Identificador
+nombre				Nombre de la certificación
+descripcion			Descripción
+
+Ejemplos:
+- Producción orgánica.
+- Buenas prácticas agrícolas.
+- Comercio justo.
+- Certificación ecológica.
+
+#12. EntidadCertificadora
+Almacena las organizaciones encargadas de emitir certificaciones.
+
+Atributo			Descripción
+
+idEntidadCertificadora (PK)	Identificador
+nombre				Nombre de la entidad
+identificacion			NIT u otro identificador
+pais				País
+telefono			Teléfono de contacto
+correo				Correo electrónico
+sitioWeb			Página web
+
+#13. Certificacion
+Esta tabla registra las certificaciones y conserva su historial.
+
+Atributo			Descripción
+
+idCertificacion (PK)		Identificador
+idTipoCertificacion (FK)	Tipo de certificación
+idEntidadCertificadora (FK)	Entidad que la emite
+idProductor (FK)		Productor certificado
+idProducto (FK)			Producto certificado
+codigoCertificado		Código del certificado
+fechaExpedicion			Fecha de expedición
+fechaVencimiento		Fecha de vencimiento
+estado				Vigente, suspendida o revocada
+
+Aquí existe una regla fundamental:
+Una certificación debe pertenecer a un productor o a un producto, pero nunca a ambos simultáneamente.
+
+Por tanto:
+- idProductor puede ser NULL.
+- idProducto puede ser NULL.
+- Exactamente uno de los dos debe tener valor.
+
+Esto se puede garantizar mediante una restricción CHECK.
+Además, cuando se renueve una certificación, se debe insertar un nuevo registro, no modificar el anterior. Así conservamos el historial.
+La vigencia puede determinarse comparando la fecha actual con fechaVencimiento, sin necesidad de almacenar un estado redundante de vencimiento.
+
+##4. Pedidos y envíos
+
+#14. Pedido
+Representa las compras realizadas por los clientes.
+
+Atributo		Descripción
+
+idPedido (PK)		Identificador
+idCliente (FK)		Cliente que realiza el pedido
+fechaPedido		Fecha de realización
+estado			Estado del pedido
+tipoEntrega		Domicilio o recogida
+observaciones		Información adicional
+motivoCancelacion	Motivo de cancelación, si aplica
+
+Posibles estados:
+- Pendiente.
+- Confirmado.
+- En preparación.
+- Completado.
+- Cancelado.
+
+¿Y el valor total?
+Mi recomendación es no almacenarlo directamente como atributo de Pedido.
+
+Lo calcularemos mediante los detalles:
+TotalPedido= La suma del producto de la cantidad por el precio unitario de cada uno en detalle pedido 
+
+Posteriormente podemos crear una vista SQL llamada VistaResumenPedidos que muestre el total de cada pedido.
+Así evitamos inconsistencias entre el total almacenado y los productos realmente incluidos.
+
+#15. DetallePedido
+Es la entidad asociativa entre Pedido y los productos comercializados.
+
+Atributo	Descripción
+
+idDetalle (PK)	Identificador
+idPedido (FK)	Pedido correspondiente
+idLote (FK)	Lote del que se obtiene el producto
+cantidad	Cantidad solicitada
+precioUnitario	Precio aplicado en la compra
+
+El precio unitario debe conservarse aunque posteriormente cambie el precio de la oferta.
+
+El subtotal se calcula mediante:
+Subtotal= cantidad * precioUnitario
+
+Al utilizar idLote, podemos identificar indirectamente tanto el producto como el productor que lo suministró.
+#16. Envio
+Registra la información de entrega de los pedidos que requieren despacho.
+
+Atributo		Descripción
+
+idEnvio (PK)		Identificador
+idPedido (FK, UNIQUE)	Pedido correspondiente
+direccionEntrega	Dirección de entrega
+municipio		Municipio de destino
+departamento		Departamento de destino
+fechaProgramada		Fecha prevista
+fechaEfectiva		Fecha real de entrega
+estado			Estado del envío
+transportadora		Empresa encargada
+codigoSeguimiento	Código de seguimiento
+
+Posibles estados:
+- Pendiente.
+- En tránsito.
+- Entregado.
+- Cancelado.
+
+La llave foránea idPedido tendrá una restricción UNIQUE, porque en nuestro diseño cada pedido podrá tener como máximo un envío.
+Si el cliente recoge sus productos, simplemente no se crea un registro en Envio.
+
+#5. Resumen de todas las tablas
+Esta sería nuestra estructura propuesta:
+
+N.º	Tabla			PK			FK principales
+1	Zona			idZona			—
+2	Productor		idProductor		idZona
+3	Cliente			idCliente		—
+4	Categoria		idCategoria		—
+5	UnidadMedida		idUnidad		—
+6	Producto		idProducto		idCategoria
+7	ProductoFresco		idProducto		idProducto
+8	ProductoProcesado	idProducto		idProducto
+9	Oferta			idOferta		idProductor, idProducto, idUnidad
+10	Lote			idLote			idOferta
+11	TipoCertificacion	idTipoCertificacion	—
+12	EntidadCertificadora	idEntidadCertificadora	—
+13	Certificacion		idCertificacion		idTipoCertificacion, idEntidadCertificadora, idProductor, idProducto
+14	Pedido			idPedido		idCliente
+15	DetallePedido		idDetalle		idPedido, idLote
+16	Envio			idEnvio			idPedido

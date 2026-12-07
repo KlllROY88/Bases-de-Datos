@@ -1,0 +1,490 @@
+GUÍA PARA CONSTRUIR EL DIAGRAMA ENTIDAD-RELACIÓN (CHEN) Plataforma de
+comercio de productos orgánicos y naturales
+
+PROPÓSITO Este documento sirve como guía para dibujar manualmente en
+diagrams.net el modelo conceptual de la plataforma. Describe las
+entidades, sus atributos, las relaciones y sus cardinalidades
+mínimo-máximo, siguiendo las decisiones acordadas para el proyecto.
+
+NOTACIÓN QUE SE UTILIZARÁ - Entidad: rectángulo. - Entidad asociativa:
+rectángulo. - Relación: rombo. - Atributo: óvalo. - Atributo clave:
+nombre subrayado. - Especialización/generalización: triángulo ISA. -
+Cardinalidad: indicar mínimo y máximo junto a cada extremo de la
+relación, por ejemplo (0,N), (1,1), (0,1) o (1,N). - No utilizar líneas
+dobles para indicar participación total. La obligatoriedad se expresa
+con el mínimo de la cardinalidad. - En la especialización de Producto,
+escribir explícitamente: TOTAL Y DISJUNTA.
+
+IMPORTANTE SOBRE LAS CARDINALIDADES La cardinalidad que se escribe junto
+a una entidad indica cuántas instancias de esa entidad pueden asociarse
+con una instancia de la entidad del otro extremo. Ejemplo: en
+Zona—Productor: - Junto a PRODUCTOR se escribe (0,N): una zona puede
+tener cero o muchos productores. - Junto a ZONA se escribe (1,1): cada
+productor pertenece a exactamente una zona.
+
+No confundir las cardinalidades del modelo conceptual con las llaves
+foráneas del modelo relacional. En Chen se dibujan las relaciones; las
+FK se incorporarán al hacer el paso a tablas.
+
+============================================================ 1.
+ENTIDADES GEOGRÁFICAS Y PRINCIPALES
+============================================================
+
+#1.1 ZONA Representa las zonas geográficas en las que se encuentran los
+productores.
+
+Dibujar un rectángulo: ZONA.
+
+Atributos: - idZona (clave primaria, subrayar). - nombre. -
+descripcion. - municipio. - departamento.
+
+No agregar idZona como atributo de Productor. La pertenencia se
+representa mediante una relación.
+
+#1.2 PRODUCTOR Almacena la información de los productores que suministran
+productos a la plataforma.
+
+Dibujar un rectángulo: PRODUCTOR.
+
+Atributos: - idProductor (clave primaria, subrayar). - tipoDocumento. -
+numeroDocumento (UNIQUE; marcar como clave alternativa si así lo
+solicita el profesor). - nombre. - telefono. - correo. - direccion. -
+fechaRegistro. - estado.
+
+No dibujar idZona como atributo: se representa con la relación entre
+Productor y Zona.
+
+#1.3 CLIENTE Representa a las personas que realizan compras en la
+plataforma.
+
+Dibujar un rectángulo: CLIENTE.
+
+Atributos: - idCliente (clave primaria, subrayar). - tipoDocumento. -
+numeroDocumento (UNIQUE). - nombre. - apellidos. - telefono. - correo
+(UNIQUE). - direccion. - fechaRegistro. - estado.
+
+La dirección principal del cliente no sustituye la dirección de entrega.
+La dirección concreta de entrega se registra en Envio.
+
+#1.4 CATEGORIA Contiene las categorías comerciales de los productos.
+
+Dibujar un rectángulo: CATEGORIA.
+
+Atributos: - idCategoria (clave primaria, subrayar). - nombre
+(UNIQUE). - descripcion. - estado.
+
+Ejemplos de valores: frutas, verduras, productos artesanales, productos
+procesados, cereales y lácteos.
+
+#1.5 UNIDADMEDIDA Permite estandarizar las unidades de comercialización.
+
+Dibujar un rectángulo: UNIDADMEDIDA.
+
+Atributos: - idUnidad (clave primaria, subrayar). - nombre. -
+abreviatura (UNIQUE). - tipoMagnitud.
+
+Ejemplos: kilogramo (kg), gramo (g), litro (L), unidad (und), docena
+(doc) y frasco.
+
+============================================================ 2.
+PRODUCTOS Y COMERCIALIZACIÓN
+============================================================
+
+#2.1 PRODUCTO Contiene la información general compartida por todos los
+productos.
+
+Dibujar un rectángulo: PRODUCTO.
+
+Atributos: - idProducto (clave primaria, subrayar). - nombre. -
+descripcion. - estado.
+
+NO dibujar como atributos: - idCategoria: se representa mediante la
+relación con CATEGORIA. - idUnidad: se representa mediante la relación
+con UNIDADMEDIDA. - tipoProducto: la clasificación fresco/procesado se
+representa mediante la especialización ISA.
+
+#2.2 PRODUCTOFRESCO Subtipo de Producto. Almacena los atributos
+particulares de los productos frescos.
+
+Dibujar un rectángulo: PRODUCTOFRESCO, conectado a la especialización
+ISA de PRODUCTO.
+
+Atributos propios: - tiempoConservacion. - condicionesAlmacenamiento.
+
+La clave idProducto se hereda de PRODUCTO; no es necesario repetirla
+como atributo propio en el diagrama conceptual.
+
+#2.3 PRODUCTOPROCESADO Subtipo de Producto. Almacena los atributos
+particulares de los productos procesados.
+
+Dibujar un rectángulo: PRODUCTOPROCESADO, conectado a la especialización
+ISA de PRODUCTO.
+
+Atributos propios: - tipoProceso.
+
+La clave idProducto se hereda de PRODUCTO; no es necesario repetirla
+como atributo propio en el diagrama conceptual.
+
+Ejemplos de tipoProceso: fermentación, deshidratación, pasteurización y
+conservación artesanal.
+
+##2.4 ESPECIALIZACIÓN DE PRODUCTO Dibujar el triángulo ISA entre PRODUCTO
+y sus dos subtipos: - PRODUCTOFRESCO. - PRODUCTOPROCESADO.
+
+Anotar junto al triángulo: TOTAL Y DISJUNTA.
+
+Significado: - TOTAL: todo producto debe pertenecer obligatoriamente a
+uno de los dos subtipos. - DISJUNTA: un producto no puede pertenecer
+simultáneamente a ambos subtipos.
+
+No dibujar tipoProducto como atributo adicional de PRODUCTO, porque
+duplicaría la clasificación que ya expresa la especialización.
+
+Las fechas de cosecha, elaboración y vencimiento se registran en LOTE,
+no en los subtipos, porque corresponden a partidas concretas.
+
+#2.5 OFERTA (ENTIDAD ASOCIATIVA) Relaciona a un productor con un producto
+que comercializa. Se representa como entidad asociativa porque tiene
+atributos propios y debe relacionarse con LOTE.
+
+Dibujar un rectángulo: OFERTA.
+
+Atributos: - idOferta (clave primaria, subrayar). - precio. -
+procedencia. - fechaInicio. - fechaFin. - estado.
+
+No dibujar idProductor ni idProducto como atributos de OFERTA en Chen:
+las relaciones con PRODUCTOR y PRODUCTO representan esas asociaciones.
+Tampoco agregar idUnidad: la unidad estándar se encuentra asociada a
+PRODUCTO.
+
+#2.6 LOTE Permite administrar cantidades y fechas específicas de cada
+partida de productos.
+
+Dibujar un rectángulo: LOTE.
+
+Atributos: - idLote (clave primaria, subrayar). - codigoLote. -
+cantidadInicial. - cantidadDisponible. - fechaCosecha. -
+fechaElaboracion. - fechaVencimiento. - fechaRegistro. - estado.
+
+No dibujar idOferta como atributo: la relación con OFERTA representa la
+pertenencia.
+
+Reglas: - Un lote pertenece a una sola oferta. - Una oferta puede tener
+cero o muchos lotes. - Los lotes de productos frescos utilizan
+fechaCosecha. - Los lotes de productos procesados utilizan
+fechaElaboracion y fechaVencimiento. - Las fechas que no correspondan al
+subtipo deben quedar vacías en la implementación. - codigoLote puede ser
+un código externo de trazabilidad. Si se usa, puede definirse como único
+dentro de una oferta.
+
+============================================================ 3.
+CERTIFICACIONES
+============================================================
+
+#3.1 TIPOCERTIFICACION Catálogo de los diferentes tipos de
+certificaciones.
+
+Dibujar un rectángulo: TIPOCERTIFICACION.
+
+Atributos: - idTipoCertificacion (clave primaria, subrayar). - nombre. -
+descripcion.
+
+Ejemplos: producción orgánica, buenas prácticas agrícolas, comercio
+justo y certificación ecológica.
+
+#3.2 ENTIDADCERTIFICADORA Almacena las organizaciones encargadas de
+emitir certificaciones.
+
+Dibujar un rectángulo: ENTIDADCERTIFICADORA.
+
+Atributos: - idEntidadCertificadora (clave primaria, subrayar). -
+nombre. - identificacion. - pais. - telefono. - correo. - sitioWeb.
+
+#3.3 CERTIFICACION Registra las certificaciones y conserva su historial.
+
+Dibujar un rectángulo: CERTIFICACION.
+
+Atributos: - idCertificacion (clave primaria, subrayar). -
+codigoCertificado. - fechaExpedicion. - fechaVencimiento. - estado.
+
+No dibujar idTipoCertificacion ni idEntidadCertificadora como atributos:
+se representan mediante relaciones. Tampoco dibujar idProductor ni
+idProducto como atributos: se representan mediante las dos relaciones de
+certificación descritas más adelante.
+
+Regla XOR: Cada certificación debe corresponder a exactamente uno de
+estos sujetos: - Un productor; o - Un producto.
+
+Nunca a ambos simultáneamente y tampoco a ninguno.
+
+En el diagrama: - Dibujar una relación entre PRODUCTOR y
+CERTIFICACION. - Dibujar otra relación entre PRODUCTO y CERTIFICACION. -
+Añadir una nota: XOR: cada certificación pertenece a un productor o a un
+producto, pero no a ambos.
+
+La cardinalidad de cada certificación respecto a PRODUCTOR es (0,1), y
+respecto a PRODUCTO también es (0,1). La restricción XOR obliga a que
+exactamente una de las dos relaciones esté presente.
+
+Cuando se renueva una certificación, se registra una nueva certificación
+para conservar el historial; no se sobrescribe el registro anterior.
+
+============================================================ 4. PEDIDOS
+Y ENVÍOS ============================================================
+
+#4.1 PEDIDO Representa las compras realizadas por los clientes.
+
+Dibujar un rectángulo: PEDIDO.
+
+Atributos: - idPedido (clave primaria, subrayar). - fechaPedido. -
+estado. - tipoEntrega. - observaciones. - motivoCancelacion.
+
+No dibujar idCliente como atributo: la relación con CLIENTE representa
+esa asociación.
+
+El valor total del pedido no se almacena como atributo ordinario. Se
+calcula sumando cantidad por precioUnitario en cada detalle. Si se desea
+mostrarlo en Chen, puede dibujarse como atributo derivado (óvalo
+discontinuo) y nombrarse totalPedido.
+
+#4.2 DETALLEPEDIDO (RELACIÓN N:M) DetallePedido NO se dibuja como
+rectángulo en el modelo conceptual acordado. Se dibuja como un rombo que
+relaciona PEDIDO y LOTE.
+
+Nombre del rombo: DETALLEPEDIDO.
+
+Atributos propios de la relación: - cantidad. - precioUnitario.
+
+Reglas: - Un pedido debe contener uno o varios lotes. - Un lote puede no
+haber sido vendido o aparecer en varios pedidos. - cantidad indica
+cuánto de ese lote se solicita en ese pedido. - precioUnitario conserva
+el precio aplicado en el momento de la compra, aunque el precio de la
+oferta cambie posteriormente.
+
+Al transformar el modelo a tablas, esta relación N:M generará la tabla
+DetallePedido con las referencias a Pedido y Lote, además de cantidad y
+precioUnitario.
+
+El atributo idDetalle no se dibuja en el rombo del Chen básico. Durante
+el paso a tablas se puede utilizar una clave primaria compuesta por
+idPedido e idLote, si un lote aparece una sola vez por pedido, o
+incorporar un identificador artificial idDetalle si el diseño necesita
+distinguir varias líneas para el mismo lote.
+
+#4.3 ENVIO Registra la información de entrega de los pedidos que
+requieren despacho.
+
+Dibujar un rectángulo: ENVIO.
+
+Atributos: - idEnvio (clave primaria, subrayar). - direccionEntrega. -
+municipio. - departamento. - fechaProgramada. - fechaEfectiva. -
+estado. - transportadora. - codigoSeguimiento.
+
+No dibujar idPedido como atributo: se representa mediante la relación
+entre PEDIDO y ENVIO.
+
+Un pedido de recogida puede no tener envío. Un pedido con entrega a
+domicilio deberá tener un envío según la regla de negocio, aunque esta
+condición depende de tipoEntrega y deberá validarse adicionalmente en la
+implementación.
+
+============================================================ 5.
+RELACIONES Y CARDINALIDADES MÍNIMO-MÁXIMO
+============================================================
+
+IMPORTANTE: las cardinalidades que siguen se expresan junto a los
+extremos de las entidades. La descripción aclara cuántas instancias de
+una entidad pueden asociarse con una instancia de la entidad opuesta.
+
+#R1. ZONA — PERTENECE — PRODUCTOR - Por cada ZONA: puede haber de 0 a N
+PRODUCTORES. - Por cada PRODUCTOR: debe existir exactamente 1 ZONA. -
+Escribir junto a PRODUCTOR: (0,N). - Escribir junto a ZONA: (1,1).
+
+#R2. CATEGORIA — CLASIFICA — PRODUCTO - Por cada CATEGORIA: puede haber
+de 0 a N PRODUCTOS. - Por cada PRODUCTO: debe existir exactamente 1
+CATEGORIA. - Escribir junto a PRODUCTO: (0,N). - Escribir junto a
+CATEGORIA: (1,1).
+
+#R3. UNIDADMEDIDA — DEFINE — PRODUCTO - Por cada UNIDADMEDIDA: puede
+haber de 0 a N PRODUCTOS. - Por cada PRODUCTO: debe existir exactamente
+1 UNIDADMEDIDA. - Escribir junto a PRODUCTO: (0,N). - Escribir junto a
+UNIDADMEDIDA: (1,1).
+
+#R4. PRODUCTOR — REALIZA — OFERTA - Por cada PRODUCTOR: puede haber de 0
+a N OFERTAS. - Por cada OFERTA: debe existir exactamente 1 PRODUCTOR. -
+Escribir junto a OFERTA: (0,N). - Escribir junto a PRODUCTOR: (1,1).
+
+#R5. PRODUCTO — CORRESPONDE A — OFERTA - Por cada PRODUCTO: puede
+aparecer en 0 a N OFERTAS. - Por cada OFERTA: debe corresponder
+exactamente a 1 PRODUCTO. - Escribir junto a OFERTA: (0,N). - Escribir
+junto a PRODUCTO: (1,1).
+
+#R6. OFERTA — TIENE — LOTE - Por cada OFERTA: puede haber de 0 a N
+LOTES. - Por cada LOTE: debe existir exactamente 1 OFERTA. - Escribir
+junto a LOTE: (0,N). - Escribir junto a OFERTA: (1,1).
+
+#R7. CLIENTE — REALIZA — PEDIDO - Por cada CLIENTE: puede haber de 0 a N
+PEDIDOS. - Por cada PEDIDO: debe existir exactamente 1 CLIENTE. -
+Escribir junto a PEDIDO: (0,N). - Escribir junto a CLIENTE: (1,1).
+
+#R8. PEDIDO — DETALLEPEDIDO — LOTE - Por cada PEDIDO: debe haber de 1 a N
+LOTES en sus detalles. - Por cada LOTE: puede aparecer en 0 a N
+PEDIDOS. - Es una relación N:M. - Atributos del rombo: cantidad y
+precioUnitario. - Escribir junto a LOTE: (1,N). - Escribir junto a
+PEDIDO: (0,N).
+
+#R9. TIPOCERTIFICACION — CLASIFICA — CERTIFICACION - Por cada
+TIPOCERTIFICACION: puede haber de 0 a N CERTIFICACIONES. - Por cada
+CERTIFICACION: debe existir exactamente 1 TIPOCERTIFICACION. - Escribir
+junto a CERTIFICACION: (0,N). - Escribir junto a TIPOCERTIFICACION:
+(1,1).
+
+#R10. ENTIDADCERTIFICADORA — EMITE — CERTIFICACION - Por cada
+ENTIDADCERTIFICADORA: puede emitir de 0 a N CERTIFICACIONES. - Por cada
+CERTIFICACION: debe existir exactamente 1 ENTIDADCERTIFICADORA. -
+Escribir junto a CERTIFICACION: (0,N). - Escribir junto a
+ENTIDADCERTIFICADORA: (1,1).
+
+#R11. PRODUCTOR — CERTIFICA — CERTIFICACION - Por cada PRODUCTOR: puede
+tener de 0 a N CERTIFICACIONES. - Por cada CERTIFICACION: puede estar
+asociada con 0 o 1 PRODUCTOR. - Escribir junto a CERTIFICACION: (0,N). -
+Escribir junto a PRODUCTOR: (0,1).
+
+#R12. PRODUCTO — CERTIFICA — CERTIFICACION - Por cada PRODUCTO: puede
+tener de 0 a N CERTIFICACIONES. - Por cada CERTIFICACION: puede estar
+asociada con 0 o 1 PRODUCTO. - Escribir junto a CERTIFICACION: (0,N). -
+Escribir junto a PRODUCTO: (0,1).
+
+##R11 y R12 están sujetas a la restricción XOR descrita anteriormente:
+cada certificación debe participar en exactamente una de esas dos
+relaciones.
+
+#R13. PEDIDO — TIENE — ENVIO - Por cada PEDIDO: puede existir de 0 a 1
+ENVIO. - Por cada ENVIO: debe existir exactamente 1 PEDIDO. - Escribir
+junto a ENVIO: (0,1). - Escribir junto a PEDIDO: (1,1).
+
+Regla adicional: si tipoEntrega indica domicilio, debe existir un envío;
+si indica recogida, puede no existir.
+
+============================================================ 6. RESUMEN
+DE ENTIDADES Y ELEMENTOS DEL DIAGRAMA
+============================================================
+
+ENTIDADES (rectángulos): 1. Zona 2. Productor 3. Cliente 4. Categoria 5.
+UnidadMedida 6. Producto 7. ProductoFresco 8. ProductoProcesado 9.
+Oferta (entidad asociativa) 10. Lote 11. TipoCertificacion 12.
+EntidadCertificadora 13. Certificacion 14. Pedido 15. Envio
+
+RELACIONES (rombos): 1. Pertenece (Zona—Productor) 2. Clasifica
+(Categoria—Producto) 3. Define (UnidadMedida—Producto) 4. Realiza
+(Productor—Oferta) 5. Corresponde a (Producto—Oferta) 6. Tiene
+(Oferta—Lote) 7. Realiza (Cliente—Pedido) 8. DetallePedido
+(Pedido—Lote), con cantidad y precioUnitario 9. Clasifica
+(TipoCertificacion—Certificacion) 10. Emite
+(EntidadCertificadora—Certificacion) 11. Certifica
+(Productor—Certificacion) 12. Certifica (Producto—Certificacion) 13.
+Tiene (Pedido—Envio)
+
+ESPECIALIZACIÓN: - Producto se especializa en ProductoFresco y
+ProductoProcesado. - Restricciones: TOTAL Y DISJUNTA.
+
+Nota: DetallePedido es una relación N:M en el modelo Chen, pero se
+convierte en tabla durante el paso al modelo relacional. Por eso el
+modelo conceptual contiene 15 rectángulos de entidades y un rombo N:M
+adicional.
+
+============================================================ 7.
+RECOMENDACIONES PARA ORGANIZAR EL DIAGRAMA EN DIAGRAMS.NET
+============================================================
+
+Distribución sugerida:
+
+BLOQUE A. GEOGRAFÍA Y ACTORES - Colocar Zona cerca de Productor. -
+Colocar Cliente separado, cerca de Pedido.
+
+BLOQUE B. PRODUCTOS Y COMERCIALIZACIÓN - Colocar Categoria, UnidadMedida
+y Producto en la zona central. - Colocar ProductoFresco y
+ProductoProcesado debajo de Producto, conectados mediante ISA. - Colocar
+Productor, Oferta y Lote próximos entre sí. - Conectar Oferta con
+Productor y Producto, y Oferta con Lote.
+
+BLOQUE C. CERTIFICACIONES - Colocar TipoCertificacion y
+EntidadCertificadora a un lado de Certificacion. - Conectar
+Certificacion con Productor y Producto mediante las dos relaciones
+XOR. - Añadir una nota visible con la regla XOR.
+
+BLOQUE D. PEDIDOS Y ENVÍOS - Colocar Cliente, Pedido y Envio próximos. -
+Colocar el rombo DetallePedido entre Pedido y Lote. - Los conectores de
+DetallePedido hacia Lote y Pedido pueden cruzar bloques; procurar que
+sean claros y evitar cruces innecesarios.
+
+Consejos: - Mantener nombres consistentes y legibles. - Subrayar las
+claves primarias. - No dibujar FK como atributos cuando la relación ya
+representa la asociación. - No colocar atributos de una relación dentro
+de una entidad. - Colocar cantidad y precioUnitario como óvalos
+conectados al rombo DetallePedido. - Colocar los atributos de Oferta
+como óvalos conectados al rectángulo Oferta. - Indicar las
+cardinalidades mínimo-máximo en ambos extremos. - Añadir una leyenda
+breve que explique (0,1), (1,1), (0,N) y (1,N). - Utilizar conectores
+rectos o en ángulo y evitar cruces siempre que sea posible.
+
+============================================================ 8. REGLAS Y
+DECISIONES QUE DEBEN REVISARSE ANTES DE CERRAR EL CHEN
+============================================================
+
+1.  PRESENTACIONES Se decidió no modelar presentaciones diferentes para
+    un mismo producto. Cada producto tiene una unidad estándar mediante
+    UNIDADMEDIDA.
+
+2.  OFERTAS Y POSIBLE HISTORIAL Se propuso evitar ofertas duplicadas
+    para la misma combinación Productor-Producto. Sin embargo, si se
+    desea conservar varias ofertas históricas para la misma combinación,
+    una restricción UNIQUE simple sobre (idProductor, idProducto)
+    impediría registrar una nueva fila histórica. Debe decidirse si se
+    reutiliza la oferta, si se conserva historial en otra estructura o
+    si se permite una nueva oferta cuando la anterior haya terminado.
+
+3.  LOTES codigoLote es útil si se necesita identificar el lote mediante
+    un código externo o etiqueta. Puede ser único por oferta. Si no se
+    necesita trazabilidad externa, se puede omitir y conservar idLote
+    como identificador interno.
+
+4.  DETALLEPEDIDO Si un lote solo puede aparecer una vez en cada pedido,
+    la combinación Pedido-Lote puede identificar el detalle. Si se
+    permiten varias líneas para el mismo lote dentro de un pedido, se
+    necesitará un identificador de línea, como idDetalle.
+
+5.  CERTIFICACIONES La restricción XOR debe implementarse posteriormente
+    en la base de datos. Las cardinalidades individuales (0,1) no bastan
+    por sí solas para garantizar que exactamente una de las dos
+    relaciones esté presente.
+
+6.  ENVÍOS La cardinalidad Pedido (0,1) Envio expresa que el envío es
+    opcional en general. La regla que exige envío cuando tipoEntrega es
+    domicilio necesita una validación adicional.
+
+7.  FECHAS DE LOTES Las fechas aplicables dependen del tipo del producto
+    asociado a la oferta. Las reglas condicionales se validarán durante
+    la implementación SQL.
+
+8.  TOTAL DEL PEDIDO El total se calcula sumando cantidad por
+    precioUnitario en los detalles. No se almacena como atributo
+    ordinario de Pedido. Puede representarse como atributo derivado si
+    se desea mostrar en Chen.
+
+============================================================ 9. FUENTES
+Y REFERENCIAS
+============================================================
+
+-   Requerimientos del proyecto: “Plataforma de comercio de productos
+    orgánicos y naturales”, proporcionados por el usuario.
+-   Decisiones de diseño acordadas durante la elaboración del modelo
+    conceptual.
+-   Chen, P. P. (1976). The Entity-Relationship Model—Toward a Unified
+    View of Data. ACM Transactions on Database Systems.
+-   Elmasri, R. y Navathe, S. B. Fundamentals of Database Systems.
+    Secciones sobre modelo entidad-relación y modelo entidad-relación
+    extendido.
+-   Silberschatz, A., Korth, H. F. y Sudarshan, S. Database System
+    Concepts. Secciones sobre diseño conceptual y modelo
+    entidad-relación.
