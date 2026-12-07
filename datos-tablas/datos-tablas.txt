@@ -1,0 +1,912 @@
+
+-- ============================================================
+-- DATOS DE DEMOSTRACION
+-- PLATAFORMA DE PRODUCTOS ORGANICOS Y NATURALES
+-- POSTGRESQL
+-- TOTAL ESPERADO: 299 REGISTROS
+-- ============================================================
+
+BEGIN;
+
+SET CONSTRAINTS ALL DEFERRED;
+
+#1 ubicacion catalogos
+-- ============================================================
+-- 01. MUNICIPIO (3)
+-- ============================================================
+
+INSERT INTO municipio
+(id_municipio, nombre_municipio, departamento)
+VALUES
+(1, 'Manizales', 'Caldas'),
+(2, 'Villamaria', 'Caldas'),
+(3, 'Chinchina', 'Caldas');
+
+
+-- ============================================================
+-- 02. ZONA (5)
+-- ============================================================
+
+INSERT INTO zona
+(id_zona, nombre, descripcion, id_municipio)
+VALUES
+(1, 'Centro', 'Zona central de Manizales', 1),
+(2, 'La Enea', 'Zona agricola de Manizales', 1),
+(3, 'Zona rural', 'Sector rural de Villamaria', 2),
+(4, 'Zona cafetera', 'Sector productivo de Chinchina', 3),
+(5, 'Veredas orientales', 'Zona rural de Villamaria', 2);
+
+#2 productores clientes
+-- ============================================================
+-- 03. PRODUCTOR (15)
+-- ============================================================
+
+INSERT INTO productor
+(id_productor, tipo_documento, numero_documento, nombre,
+ telefono, correo, direccion, fecha_registro, estado, id_zona)
+VALUES
+(1, 'CC', '100100001', 'Finca El Roble',
+ '3101000001', 'roble@ejemplo.com', 'Vereda El Rosario', CURRENT_DATE-600, 'Activo', 1),
+
+(2, 'CC', '100100002', 'Huerta La Esperanza',
+ '3101000002', 'esperanza@ejemplo.com', 'Sector La Linda', CURRENT_DATE-550, 'Activo', 1),
+
+(3, 'CC', '100100003', 'Cultivos San Miguel',
+ '3101000003', 'sanmiguel@ejemplo.com', 'Vereda Alto Bonito', CURRENT_DATE-500, 'Activo', 1),
+
+(4, 'CC', '100100004', 'Agroecologica La Colina',
+ '3101000004', 'colina@ejemplo.com', 'Sector La Enea', CURRENT_DATE-480, 'Activo', 2),
+
+(5, 'CC', '100100005', 'Finca Los Naranjos',
+ '3101000005', 'naranjos@ejemplo.com', 'Vereda El Aguila', CURRENT_DATE-450, 'Activo', 2),
+
+(6, 'CC', '100100006', 'Hortalizas El Bosque',
+ '3101000006', 'bosque@ejemplo.com', 'Sector La Florida', CURRENT_DATE-420, 'Activo', 2),
+
+(7, 'CC', '100100007', 'Frutos del Valle',
+ '3101000007', 'frutos@ejemplo.com', 'Vereda Llanitos', CURRENT_DATE-400, 'Activo', 3),
+
+(8, 'NIT', '901100008-1', 'Asociacion Sembrando Vida',
+ '3101000008', 'sembrando@ejemplo.com', 'Vereda La Floresta', CURRENT_DATE-380, 'Activo', 3),
+
+(9, 'CC', '100100009', 'Granja La Primavera',
+ '3101000009', 'primavera@ejemplo.com', 'Sector Gallinazo', CURRENT_DATE-350, 'Activo', 3),
+
+(10, 'CC', '100100010', 'Finca El Porvenir',
+ '3101000010', 'porvenir@ejemplo.com', 'Vereda El Tablazo', CURRENT_DATE-320, 'Activo', 4),
+
+(11, 'CC', '100100011', 'Cafe Montana Verde',
+ '3101000011', 'montana@ejemplo.com', 'Sector Guayabal', CURRENT_DATE-300, 'Activo', 4),
+
+(12, 'CC', '100100012', 'Mieles del Campo',
+ '3101000012', 'mieles@ejemplo.com', 'Vereda La Quiebra', CURRENT_DATE-280, 'Activo', 4),
+
+(13, 'NIT', '901100013-1', 'Conservas La Abuela',
+ '3101000013', 'conservas@ejemplo.com', 'Vereda El Trebol', CURRENT_DATE-250, 'Activo', 5),
+
+(14, 'NIT', '901100014-8', 'Lacteos La Pradera',
+ '3101000014', 'pradera@ejemplo.com', 'Sector La Pradera', CURRENT_DATE-220, 'Activo', 5),
+
+(15, 'NIT', '901100015-5', 'Alimentos Raiz',
+ '3101000015', 'raiz@ejemplo.com', 'Vereda Alto del Naranjo', CURRENT_DATE-200, 'Activo', 5);
+
+
+-- ============================================================
+-- 04. CLIENTE (16)
+-- Los clientes 13, 14, 15 y 16 no tendran pedidos.
+-- ============================================================
+
+INSERT INTO cliente
+(id_cliente, tipo_documento, numero_documento, nombre, apellidos,
+ telefono, correo, direccion, fecha_registro, estado)
+VALUES
+(1, 'CC', '200100001', 'Andres', 'Gomez',
+ '3202000001', 'andres@ejemplo.com', 'Manizales Centro', CURRENT_DATE-300, 'Activo'),
+
+(2, 'CC', '200100002', 'Laura', 'Martinez',
+ '3202000002', 'laura@ejemplo.com', 'La Enea', CURRENT_DATE-280, 'Activo'),
+
+(3, 'CC', '200100003', 'Carlos', 'Ramirez',
+ '3202000003', 'carlos@ejemplo.com', 'Palermo', CURRENT_DATE-260, 'Activo'),
+
+(4, 'CC', '200100004', 'Sofia', 'Hernandez',
+ '3202000004', 'sofia@ejemplo.com', 'Villamaria', CURRENT_DATE-240, 'Activo'),
+
+(5, 'CC', '200100005', 'Daniel', 'Lopez',
+ '3202000005', 'daniel@ejemplo.com', 'Manizales', CURRENT_DATE-220, 'Activo'),
+
+(6, 'CC', '200100006', 'Valentina', 'Castro',
+ '3202000006', 'valentina@ejemplo.com', 'La Enea', CURRENT_DATE-200, 'Activo'),
+
+(7, 'CC', '200100007', 'Mateo', 'Torres',
+ '3202000007', 'mateo@ejemplo.com', 'Chinchina', CURRENT_DATE-180, 'Activo'),
+
+(8, 'CC', '200100008', 'Camila', 'Rojas',
+ '3202000008', 'camila@ejemplo.com', 'Villamaria', CURRENT_DATE-160, 'Activo'),
+
+(9, 'CC', '200100009', 'Sebastian', 'Vargas',
+ '3202000009', 'sebastian@ejemplo.com', 'Manizales', CURRENT_DATE-140, 'Activo'),
+
+(10, 'CC', '200100010', 'Mariana', 'Diaz',
+ '3202000010', 'mariana@ejemplo.com', 'Chinchina', CURRENT_DATE-120, 'Activo'),
+
+(11, 'CC', '200100011', 'Julian', 'Morales',
+ '3202000011', 'julian@ejemplo.com', 'Villamaria', CURRENT_DATE-100, 'Activo'),
+
+(12, 'CC', '200100012', 'Isabella', 'Restrepo',
+ '3202000012', 'isabella@ejemplo.com', 'Manizales', CURRENT_DATE-90, 'Activo'),
+
+(13, 'CC', '200100013', 'Nicolas', 'Mejia',
+ '3202000013', 'nicolas@ejemplo.com', 'Manizales', CURRENT_DATE-80, 'Activo'),
+
+(14, 'CC', '200100014', 'Gabriela', 'Ospina',
+ '3202000014', 'gabriela@ejemplo.com', 'Villamaria', CURRENT_DATE-70, 'Activo'),
+
+(15, 'CC', '200100015', 'Samuel', 'Cardona',
+ '3202000015', 'samuel@ejemplo.com', 'Chinchina', CURRENT_DATE-60, 'Activo'),
+
+(16, 'CC', '200100016', 'Lucia', 'Arango',
+ '3202000016', 'lucia@ejemplo.com', 'Manizales', CURRENT_DATE-50, 'Activo');
+
+
+#3
+-- ============================================================
+-- 05. CATEGORIA (5)
+-- ============================================================
+
+INSERT INTO categoria
+(id_categoria, nombre, descripcion, estado)
+VALUES
+(1, 'Frutas', 'Frutas frescas de produccion local', 'Activa'),
+(2, 'Verduras', 'Hortalizas y verduras frescas', 'Activa'),
+(3, 'Cereales y legumbres', 'Granos y legumbres naturales', 'Activa'),
+(4, 'Procesados artesanales', 'Alimentos elaborados artesanalmente', 'Activa'),
+(5, 'Productos naturales', 'Productos naturales y derivados', 'Activa');
+
+-- ============================================================
+-- 06. UNIDAD_MEDIDA (5)
+-- ============================================================
+
+INSERT INTO unidad_medida
+(id_unidad, nombre, abreviatura, tipo_magnitud)
+VALUES
+(1, 'Kilogramo', 'kg', 'Masa'),
+(2, 'Gramo', 'g', 'Masa'),
+(3, 'Litro', 'L', 'Volumen'),
+(4, 'Unidad', 'und', 'Conteo'),
+(5, 'Frasco', 'frasco', 'Presentacion');
+
+
+-- ============================================================
+-- 07. PRODUCTO (30)
+-- ============================================================
+
+INSERT INTO producto
+(id_producto, nombre, descripcion, estado, id_categoria, id_unidad)
+VALUES
+(1, 'Tomate chonto', 'Tomate fresco de cultivo local', 'Activo', 2, 1),
+(2, 'Zanahoria', 'Zanahoria fresca', 'Activo', 2, 1),
+(3, 'Lechuga crespa', 'Lechuga de hoja verde', 'Activo', 2, 4),
+(4, 'Mango tommy', 'Mango fresco madurado naturalmente', 'Activo', 1, 1),
+(5, 'Banano', 'Banano de produccion local', 'Activo', 1, 1),
+(6, 'Aguacate hass', 'Aguacate fresco', 'Activo', 1, 1),
+(7, 'Fresa', 'Fresa fresca de cultivo local', 'Activo', 1, 1),
+(8, 'Papa criolla', 'Papa criolla seleccionada', 'Activo', 2, 1),
+(9, 'Cebolla larga', 'Cebolla larga fresca', 'Activo', 2, 1),
+(10, 'Cilantro', 'Cilantro fresco en manojo', 'Activo', 2, 4),
+(11, 'Arroz integral', 'Arroz integral natural', 'Activo', 3, 1),
+(12, 'Frijol cargamanto', 'Frijol de produccion local', 'Activo', 3, 1),
+(13, 'Maiz tierno', 'Maiz fresco seleccionado', 'Activo', 3, 1),
+(14, 'Naranja valencia', 'Naranja dulce', 'Activo', 1, 1),
+(15, 'Limon tahiti', 'Limon fresco', 'Activo', 1, 1),
+(16, 'Mermelada de mora', 'Mermelada artesanal de mora', 'Activo', 4, 5),
+(17, 'Miel artesanal', 'Miel natural de abejas', 'Activo', 5, 5),
+(18, 'Yogur natural artesanal', 'Yogur de elaboracion artesanal', 'Activo', 5, 3),
+(19, 'Queso campesino', 'Queso artesanal', 'Activo', 5, 1),
+(20, 'Harina de platano', 'Harina natural de platano', 'Activo', 4, 2),
+(21, 'Cafe tostado', 'Cafe tostado de origen local', 'Activo', 5, 2),
+(22, 'Panela pulverizada', 'Panela natural pulverizada', 'Activo', 4, 2),
+(23, 'Granola artesanal', 'Mezcla artesanal de cereales', 'Activo', 5, 2),
+(24, 'Arequipe artesanal', 'Arequipe de elaboracion tradicional', 'Activo', 5, 5),
+(25, 'Salsa de tomate natural', 'Salsa artesanal de tomate', 'Activo', 4, 5),
+(26, 'Chips de platano', 'Chips artesanales de platano', 'Activo', 4, 2),
+(27, 'Galletas integrales', 'Galletas de cereales integrales', 'Activo', 4, 2),
+(28, 'Conserva de guayaba', 'Conserva artesanal de guayaba', 'Activo', 4, 5),
+(29, 'Chocolate artesanal', 'Chocolate de produccion local', 'Activo', 5, 2),
+(30, 'Te de hierbas', 'Mezcla de hierbas naturales', 'Inactivo', 5, 2);
+
+
+-- ============================================================
+-- 08. PRODUCTO_FRESCO (15)
+-- ============================================================
+
+INSERT INTO producto_fresco
+(id_producto, tiempo_conservacion, condiciones_almacenamiento)
+VALUES
+(1, 10, 'Refrigeracion entre 8 y 12 grados'),
+(2, 25, 'Lugar fresco y seco'),
+(3, 7, 'Refrigeracion y humedad controlada'),
+(4, 8, 'Lugar fresco y ventilado'),
+(5, 7, 'Temperatura ambiente'),
+(6, 12, 'Refrigeracion moderada'),
+(7, 5, 'Refrigeracion entre 2 y 5 grados'),
+(8, 30, 'Lugar fresco y oscuro'),
+(9, 15, 'Lugar fresco y ventilado'),
+(10, 5, 'Refrigeracion'),
+(11, 180, 'Lugar seco y protegido de humedad'),
+(12, 180, 'Lugar seco y ventilado'),
+(13, 10, 'Refrigeracion'),
+(14, 20, 'Lugar fresco y ventilado'),
+(15, 25, 'Lugar fresco y ventilado');
+
+
+-- ============================================================
+-- 09. PRODUCTO_PROCESADO (15)
+-- ============================================================
+
+INSERT INTO producto_procesado
+(id_producto, tipo_proceso)
+VALUES
+(16, 'Coccion y concentracion'),
+(17, 'Extraccion y filtrado'),
+(18, 'Fermentacion lactica'),
+(19, 'Coagulacion y prensado'),
+(20, 'Deshidratacion y molienda'),
+(21, 'Tostion y molienda'),
+(22, 'Evaporacion y pulverizacion'),
+(23, 'Mezcla y horneado'),
+(24, 'Coccion y concentracion'),
+(25, 'Coccion y pasteurizacion'),
+(26, 'Fritura y deshidratacion'),
+(27, 'Horneado'),
+(28, 'Coccion y conservacion'),
+(29, 'Tostion y refinado'),
+(30, 'Secado y mezcla');
+
+#4 ofertas lotes
+-- ============================================================
+-- 10. OFERTA (40)
+-- Los estados Pendiente y Disponible permiten comprar.
+-- Las ofertas antiguas conservan su historial.
+-- ============================================================
+
+INSERT INTO oferta
+(id_oferta, precio, procedencia, fecha_inicio, fecha_fin,
+ estado, id_productor, id_producto)
+VALUES
+
+-- Ofertas historicas pendientes: productor-producto 1 a 5.
+
+(1, 4000, 'Finca El Roble', CURRENT_DATE-60, NULL, 'Pendiente', 1, 1),
+(2, 3500, 'Huerta La Esperanza', CURRENT_DATE-60, NULL, 'Pendiente', 2, 2),
+(3, 3000, 'Cultivos San Miguel', CURRENT_DATE-60, NULL, 'Pendiente', 3, 3),
+(4, 4500, 'Agroecologica La Colina', CURRENT_DATE-60, NULL, 'Pendiente', 4, 4),
+(5, 5000, 'Finca Los Naranjos', CURRENT_DATE-60, NULL, 'Pendiente', 5, 5),
+
+-- Otras ofertas pendientes.
+
+(6, 5200, 'Hortalizas El Bosque', CURRENT_DATE-30, NULL, 'Pendiente', 6, 6),
+(7, 3800, 'Frutos del Valle', CURRENT_DATE-30, NULL, 'Pendiente', 7, 7),
+(8, 2500, 'Asociacion Sembrando Vida', CURRENT_DATE-30, NULL, 'Pendiente', 8, 8),
+(9, 3200, 'Granja La Primavera', CURRENT_DATE-30, NULL, 'Pendiente', 9, 9),
+
+-- Oferta finalizada.
+
+(10, 2800, 'Finca El Porvenir', CURRENT_DATE-90, CURRENT_DATE-5, 'No disponible', 10, 10),
+
+-- Ofertas disponibles.
+
+(11, 6000, 'Cafe Montana Verde', CURRENT_DATE-20, NULL, 'Disponible', 11, 11),
+(12, 7000, 'Mieles del Campo', CURRENT_DATE-20, NULL, 'Disponible', 12, 12),
+(13, 4500, 'Conservas La Abuela', CURRENT_DATE-20, NULL, 'Disponible', 13, 13),
+(14, 4000, 'Lacteos La Pradera', CURRENT_DATE-20, NULL, 'Disponible', 14, 14),
+(15, 3800, 'Alimentos Raiz', CURRENT_DATE-20, NULL, 'Disponible', 15, 15),
+(16, 8500, 'Finca El Roble', CURRENT_DATE-20, NULL, 'Disponible', 1, 16),
+(17, 12000, 'Huerta La Esperanza', CURRENT_DATE-20, NULL, 'Disponible', 2, 17),
+(18, 6000, 'Cultivos San Miguel', CURRENT_DATE-20, NULL, 'Disponible', 3, 18),
+(19, 14000, 'Agroecologica La Colina', CURRENT_DATE-20, NULL, 'Disponible', 4, 19),
+(20, 9000, 'Finca Los Naranjos', CURRENT_DATE-20, NULL, 'Disponible', 5, 20),
+(21, 18000, 'Hortalizas El Bosque', CURRENT_DATE-20, NULL, 'Disponible', 6, 21),
+(22, 7000, 'Frutos del Valle', CURRENT_DATE-20, NULL, 'Disponible', 7, 22),
+(23, 16000, 'Asociacion Sembrando Vida', CURRENT_DATE-20, NULL, 'Disponible', 8, 23),
+(24, 11000, 'Granja La Primavera', CURRENT_DATE-20, NULL, 'Disponible', 9, 24),
+(25, 8000, 'Finca El Porvenir', CURRENT_DATE-20, NULL, 'Disponible', 10, 25),
+(26, 9500, 'Cafe Montana Verde', CURRENT_DATE-20, NULL, 'Disponible', 11, 26),
+
+-- Ofertas finalizadas de productos no comercializados.
+
+(27, 10000, 'Mieles del Campo', CURRENT_DATE-60, CURRENT_DATE-2, 'No disponible', 12, 27),
+(28, 8500, 'Conservas La Abuela', CURRENT_DATE-60, CURRENT_DATE-2, 'No disponible', 13, 28),
+(29, 14000, 'Lacteos La Pradera', CURRENT_DATE-60, CURRENT_DATE-2, 'No disponible', 14, 29),
+(30, 7000, 'Alimentos Raiz', CURRENT_DATE-60, CURRENT_DATE-2, 'No disponible', 15, 30),
+
+-- Nuevas ofertas disponibles de los primeros cinco productos.
+
+(31, 4300, 'Finca El Roble', CURRENT_DATE-3, NULL, 'Disponible', 1, 1),
+(32, 3700, 'Huerta La Esperanza', CURRENT_DATE-3, NULL, 'Disponible', 2, 2),
+(33, 3300, 'Cultivos San Miguel', CURRENT_DATE-3, NULL, 'Disponible', 3, 3),
+(34, 4700, 'Agroecologica La Colina', CURRENT_DATE-3, NULL, 'Disponible', 4, 4),
+(35, 5200, 'Finca Los Naranjos', CURRENT_DATE-3, NULL, 'Disponible', 5, 5),
+
+-- Ofertas alternativas pendientes de otros productores.
+
+(36, 4100, 'Hortalizas El Bosque', CURRENT_DATE-7, NULL, 'Pendiente', 6, 1),
+(37, 3600, 'Frutos del Valle', CURRENT_DATE-7, NULL, 'Pendiente', 7, 2),
+(38, 3400, 'Asociacion Sembrando Vida', CURRENT_DATE-7, NULL, 'Pendiente', 8, 3),
+(39, 4600, 'Granja La Primavera', CURRENT_DATE-7, NULL, 'Pendiente', 9, 4),
+(40, 5100, 'Finca El Porvenir', CURRENT_DATE-7, NULL, 'Pendiente', 10, 5);
+
+
+-- ============================================================
+-- 11. LOTE (46)
+--
+-- Lotes 1 a 40: uno por cada oferta.
+-- Lotes 41 a 45: lotes adicionales de ofertas 31 a 35.
+-- Lote 46: lote adicional de oferta 1.
+--
+-- Frescos: fecha_cosecha.
+-- Procesados: fecha_elaboracion y fecha_vencimiento.
+-- ============================================================
+
+WITH mapa AS (
+    SELECT
+        n AS id_lote,
+        CASE
+            WHEN n BETWEEN 41 AND 45 THEN n - 10
+            WHEN n = 46 THEN 1
+            ELSE n
+        END AS id_oferta
+    FROM generate_series(1, 46) AS serie(n)
+)
+INSERT INTO lote
+(id_lote, codigo_lote, cantidad_inicial, cantidad_disponible,
+ fecha_cosecha, fecha_elaboracion, fecha_vencimiento,
+ fecha_registro, estado, id_oferta)
+
+SELECT
+    m.id_lote,
+    'LOT-' || LPAD(m.id_lote::TEXT, 3, '0'),
+    100,
+
+    CASE
+        WHEN m.id_lote IN (10, 20, 27, 28, 29, 30)
+        THEN 0
+        ELSE 100
+    END,
+
+    CASE
+        WHEN p.id_producto <= 15
+        THEN CURRENT_DATE - (m.id_lote % 20)
+        ELSE NULL
+    END,
+
+    CASE
+        WHEN p.id_producto > 15
+        THEN CURRENT_DATE - (m.id_lote % 120)
+        ELSE NULL
+    END,
+
+    CASE
+        WHEN p.id_producto > 15
+        THEN CURRENT_DATE + ((m.id_lote % 120) + 30)
+        ELSE NULL
+    END,
+
+    CURRENT_DATE - (m.id_lote % 15),
+
+    CASE
+        WHEN m.id_lote IN (10, 27, 28, 29, 30)
+        THEN 'Retirado'
+        WHEN m.id_lote = 20
+        THEN 'Agotado'
+        ELSE 'Disponible'
+    END,
+
+    m.id_oferta
+
+FROM mapa m
+INNER JOIN oferta o
+    ON o.id_oferta = m.id_oferta
+INNER JOIN producto p
+    ON p.id_producto = o.id_producto;
+
+
+#5 certificaciones 
+-- ============================================================
+-- 12. TIPO_CERTIFICACION (4)
+-- ============================================================
+
+INSERT INTO tipo_certificacion
+(id_tipo_certificacion, nombre, descripcion)
+VALUES
+(1, 'Produccion organica', 'Certificacion de produccion organica'),
+(2, 'Buenas practicas agricolas', 'Certificacion BPA'),
+(3, 'Comercio justo', 'Certificacion de comercio justo'),
+(4, 'Certificacion ecologica', 'Certificacion de produccion ecologica');
+
+
+-- ============================================================
+-- 13. ENTIDAD_CERTIFICADORA (4)
+-- ============================================================
+
+INSERT INTO entidad_certificadora
+(id_entidad_certificadora, nombre, identificacion,
+ pais, telefono, correo, sitio_web)
+VALUES
+(1, 'Certificadora Organica de Caldas', '900100001-1',
+ 'Colombia', '6068000001', 'organica@ejemplo.com', 'https://ejemplo.com/organica'),
+
+(2, 'Instituto de Buenas Practicas Agricolas', '900100002-8',
+ 'Colombia', '6068000002', 'bpa@ejemplo.com', 'https://ejemplo.com/bpa'),
+
+(3, 'Asociacion de Comercio Justo', '900100003-5',
+ 'Colombia', '6068000003', 'comercio@ejemplo.com', 'https://ejemplo.com/comercio'),
+
+(4, 'Organismo Ecologico Nacional', '900100004-2',
+ 'Colombia', '6068000004', 'ecologico@ejemplo.com', 'https://ejemplo.com/ecologico');
+
+
+-- ============================================================
+-- 14. CERTIFICACION (28)
+--
+-- Se generan:
+-- - Certificaciones vigentes.
+-- - Certificaciones proximas a vencer.
+-- - Certificaciones vencidas.
+-- - Certificaciones suspendidas y revocadas.
+-- - Certificaciones de productores y productos.
+--
+-- La fecha de vencimiento se calcula respecto a CURRENT_DATE.
+-- ============================================================
+
+INSERT INTO certificacion
+(id_certificacion, codigo_certificado, fecha_expedicion,
+ fecha_vencimiento, estado, id_tipo_certificacion,
+ id_entidad_certificadora, id_productor, id_producto)
+
+SELECT
+    n,
+    'CERT-' || LPAD(n::TEXT, 3, '0'),
+
+    CURRENT_DATE - (400 + n),
+
+    CASE
+        WHEN n % 4 = 1 THEN CURRENT_DATE + 15
+        WHEN n % 4 = 2 THEN CURRENT_DATE - 30
+        WHEN n % 4 = 3 THEN CURRENT_DATE + 120
+        ELSE NULL
+    END,
+
+    CASE
+        WHEN n IN (7, 14, 21) THEN 'Suspendida'
+        WHEN n IN (8, 16, 24) THEN 'Revocada'
+        WHEN n % 4 = 2 THEN 'Vencida'
+        ELSE 'Vigente'
+    END,
+
+    ((n - 1) % 4) + 1,
+    ((n - 1) % 4) + 1,
+
+    CASE
+        WHEN n % 3 = 0 OR n IN (17, 25)
+        THEN NULL
+        ELSE ((n - 1) % 15) + 1
+    END,
+
+    CASE
+        WHEN n % 3 = 0 OR n IN (17, 25)
+        THEN ((n - 1) % 30) + 1
+        ELSE NULL
+    END
+
+FROM generate_series(1, 28) AS serie(n);
+
+#6 pedidos
+-- ============================================================
+-- 15. PEDIDO (18)
+--
+-- Los pedidos 1 a 10 requieren domicilio.
+-- Los pedidos 11 a 18 son de recogida.
+-- El pedido 5 esta cancelado y no tiene detalles.
+-- ============================================================
+
+INSERT INTO pedido
+(id_pedido, fecha_pedido, estado, tipo_entrega,
+ observaciones, motivo_cancelacion, id_cliente)
+VALUES
+
+(1, ((CURRENT_DATE-40)::TIMESTAMP + TIME '09:15') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Domicilio', 'Pedido entregado correctamente', NULL, 1),
+
+(2, ((CURRENT_DATE-35)::TIMESTAMP + TIME '11:30') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Domicilio', 'Entrega satisfactoria', NULL, 1),
+
+(3, ((CURRENT_DATE-10)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ 'En preparación', 'Domicilio', 'Pedido en preparacion', NULL, 2),
+
+(4, ((CURRENT_DATE-3)::TIMESTAMP + TIME '14:20') AT TIME ZONE 'America/Bogota',
+ 'Confirmado', 'Domicilio', 'Pendiente de despacho', NULL, 3),
+
+(5, ((CURRENT_DATE-25)::TIMESTAMP + TIME '08:40') AT TIME ZONE 'America/Bogota',
+ 'Cancelado', 'Domicilio', 'Pedido cancelado por el cliente',
+ 'El cliente solicito cancelar la compra', 4),
+
+(6, ((CURRENT_DATE-20)::TIMESTAMP + TIME '12:00') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Domicilio', 'Entrega completada', NULL, 4),
+
+(7, ((CURRENT_DATE-5)::TIMESTAMP + TIME '15:10') AT TIME ZONE 'America/Bogota',
+ 'En preparación', 'Domicilio', 'Productos en preparacion', NULL, 5),
+
+(8, ((CURRENT_DATE-1)::TIMESTAMP + TIME '09:30') AT TIME ZONE 'America/Bogota',
+ 'Pendiente', 'Domicilio', 'Pedido reciente', NULL, 6),
+
+(9, ((CURRENT_DATE-15)::TIMESTAMP + TIME '13:00') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Domicilio', 'Entrega completada', NULL, 7),
+
+(10, ((CURRENT_DATE-12)::TIMESTAMP + TIME '16:00') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Domicilio', 'Entrega completada', NULL, 8),
+
+(11, ((CURRENT_DATE-8)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Recogida', 'Recogida en punto autorizado', NULL, 9),
+
+(12, ((CURRENT_DATE-2)::TIMESTAMP + TIME '11:00') AT TIME ZONE 'America/Bogota',
+ 'Confirmado', 'Recogida', 'Pendiente de recogida', NULL, 10),
+
+(13, ((CURRENT_DATE-6)::TIMESTAMP + TIME '09:00') AT TIME ZONE 'America/Bogota',
+ 'Pendiente', 'Recogida', 'Pedido pendiente de preparacion', NULL, 11),
+
+(14, ((CURRENT_DATE-22)::TIMESTAMP + TIME '14:00') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Recogida', 'Recogida realizada', NULL, 12),
+
+(15, ((CURRENT_DATE-4)::TIMESTAMP + TIME '12:30') AT TIME ZONE 'America/Bogota',
+ 'Pendiente', 'Recogida', 'Pedido pendiente', NULL, 1),
+
+(16, ((CURRENT_DATE-50)::TIMESTAMP + TIME '08:30') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Recogida', 'Compra completada', NULL, 2),
+
+(17, ((CURRENT_DATE-9)::TIMESTAMP + TIME '15:30') AT TIME ZONE 'America/Bogota',
+ 'Confirmado', 'Recogida', 'Pendiente de preparacion', NULL, 3),
+
+(18, ((CURRENT_DATE-18)::TIMESTAMP + TIME '10:30') AT TIME ZONE 'America/Bogota',
+ 'Completado', 'Recogida', 'Recogida completada', NULL, 4);
+
+
+-- ============================================================
+-- 16. DETALLE_PEDIDO (40)
+--
+-- El precio unitario se obtiene de la oferta correspondiente
+-- al lote y queda almacenado como precio historico.
+--
+-- El cliente 1 compra a los productores 1, 2 y 3
+-- pertenecientes a la zona 1.
+--
+-- Los productos 10, 20 y 27 a 30 nunca se venden.
+-- ============================================================
+
+INSERT INTO detalle_pedido
+(id_pedido, id_lote, cantidad, precio_unitario)
+
+SELECT
+    v.id_pedido,
+    v.id_lote,
+    v.cantidad,
+    o.precio
+
+FROM (
+    VALUES
+
+    -- Pedido 1: cliente 1 compra a productores 1, 2 y 3.
+
+    (1, 1, 20),
+    (1, 2, 12),
+    (1, 3, 8),
+
+    -- Pedido 2.
+
+    (2, 4, 12),
+    (2, 5, 10),
+
+    -- Pedido 3.
+
+    (3, 6, 10),
+    (3, 7, 6),
+
+    -- Pedido 4.
+
+    (4, 8, 9),
+    (4, 9, 4),
+    (4, 11, 12),
+
+    -- Pedido 6.
+
+    (6, 12, 8),
+    (6, 13, 10),
+
+    -- Pedido 7.
+
+    (7, 14, 6),
+    (7, 15, 11),
+    (7, 16, 4),
+
+    -- Pedido 8.
+
+    (8, 17, 8),
+    (8, 18, 3),
+
+    -- Pedido 9.
+
+    (9, 19, 10),
+    (9, 21, 5),
+    (9, 22, 8),
+
+    -- Pedido 10.
+
+    (10, 23, 7),
+    (10, 24, 6),
+
+    -- Pedido 11.
+
+    (11, 25, 8),
+    (11, 26, 5),
+
+    -- Pedido 12.
+
+    (12, 31, 18),
+    (12, 32, 11),
+    (12, 33, 7),
+
+    -- Pedido 13.
+
+    (13, 34, 10),
+    (13, 35, 9),
+
+    -- Pedido 14.
+
+    (14, 36, 16),
+    (14, 37, 10),
+
+    -- Pedido 15.
+
+    (15, 38, 9),
+    (15, 39, 8),
+
+    -- Pedido 16.
+
+    (16, 40, 8),
+    (16, 41, 15),
+
+    -- Pedido 17.
+
+    (17, 42, 9),
+    (17, 43, 5),
+
+    -- Pedido 18.
+
+    (18, 44, 8),
+    (18, 45, 7),
+    (18, 46, 14)
+
+) AS v(id_pedido, id_lote, cantidad)
+
+INNER JOIN lote l
+    ON l.id_lote = v.id_lote
+
+INNER JOIN oferta o
+    ON o.id_oferta = l.id_oferta;
+
+
+-- ============================================================
+-- ACTUALIZAR EXISTENCIAS SEGUN LOS PEDIDOS REGISTRADOS
+-- ============================================================
+
+WITH ventas AS (
+    SELECT
+        dp.id_lote,
+        SUM(dp.cantidad) AS cantidad_vendida
+    FROM detalle_pedido dp
+    INNER JOIN pedido p
+        ON p.id_pedido = dp.id_pedido
+    WHERE p.estado <> 'Cancelado'
+    GROUP BY dp.id_lote
+)
+
+UPDATE lote l
+
+SET
+    cantidad_disponible = GREATEST(
+        l.cantidad_inicial - ventas.cantidad_vendida,
+        0
+    ),
+
+    estado = CASE
+        WHEN GREATEST(
+            l.cantidad_inicial - ventas.cantidad_vendida,
+            0
+        ) = 0
+        THEN 'Agotado'
+        ELSE l.estado
+    END
+
+FROM ventas
+
+WHERE l.id_lote = ventas.id_lote;
+
+#7 envios
+-- ============================================================
+-- 17. ENVIO (10)
+-- Los envios corresponden a los pedidos 1 a 10.
+-- ============================================================
+
+INSERT INTO envio
+(id_envio, direccion_entrega, fecha_programada,
+ fecha_efectiva, estado, transportadora,
+ codigo_seguimiento, id_pedido, id_municipio)
+VALUES
+
+(1, 'Carrera 23 # 45-10',
+ ((CURRENT_DATE-38)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ ((CURRENT_DATE-38)::TIMESTAMP + TIME '13:30') AT TIME ZONE 'America/Bogota',
+ 'Entregado', 'Mensajeria Caldas', 'ENV-001', 1, 1),
+
+(2, 'Calle 12 # 20-15',
+ ((CURRENT_DATE-33)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ ((CURRENT_DATE-33)::TIMESTAMP + TIME '14:10') AT TIME ZONE 'America/Bogota',
+ 'Entregado', 'Mensajeria Caldas', 'ENV-002', 2, 1),
+
+(3, 'Carrera 8 # 15-20',
+ ((CURRENT_DATE-8)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ NULL,
+ 'En tránsito', 'Envios del Eje', 'ENV-003', 3, 2),
+
+(4, 'Calle 30 # 10-25',
+ ((CURRENT_DATE-1)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ NULL,
+ 'Pendiente', 'Envios del Eje', 'ENV-004', 4, 1),
+
+(5, 'Carrera 5 # 12-40',
+ ((CURRENT_DATE-23)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ NULL,
+ 'Cancelado', 'Mensajeria Caldas', 'ENV-005', 5, 3),
+
+(6, 'Calle 40 # 18-12',
+ ((CURRENT_DATE-18)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ ((CURRENT_DATE-18)::TIMESTAMP + TIME '12:20') AT TIME ZONE 'America/Bogota',
+ 'Entregado', 'Mensajeria Caldas', 'ENV-006', 6, 2),
+
+(7, 'Carrera 15 # 22-18',
+ ((CURRENT_DATE-3)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ NULL,
+ 'En tránsito', 'Envios del Eje', 'ENV-007', 7, 1),
+
+(8, 'Calle 18 # 14-30',
+ ((CURRENT_DATE+1)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ NULL,
+ 'Pendiente', 'Mensajeria Caldas', 'ENV-008', 8, 1),
+
+(9, 'Carrera 6 # 8-16',
+ ((CURRENT_DATE-13)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ ((CURRENT_DATE-13)::TIMESTAMP + TIME '15:00') AT TIME ZONE 'America/Bogota',
+ 'Entregado', 'Envios del Eje', 'ENV-009', 9, 3),
+
+(10, 'Calle 9 # 11-22',
+ ((CURRENT_DATE-10)::TIMESTAMP + TIME '10:00') AT TIME ZONE 'America/Bogota',
+ ((CURRENT_DATE-10)::TIMESTAMP + TIME '16:00') AT TIME ZONE 'America/Bogota',
+ 'Entregado', 'Mensajeria Caldas', 'ENV-010', 10, 2);
+
+
+-- ============================================================
+-- ACTUALIZAR SECUENCIAS IDENTITY
+--
+-- Como insertamos identificadores manualmente, debemos
+-- sincronizar las secuencias para futuros INSERT automaticos.
+-- ============================================================
+
+SELECT setval(pg_get_serial_sequence('municipio','id_municipio'),
+              (SELECT MAX(id_municipio) FROM municipio), true);
+
+SELECT setval(pg_get_serial_sequence('zona','id_zona'),
+              (SELECT MAX(id_zona) FROM zona), true);
+
+SELECT setval(pg_get_serial_sequence('productor','id_productor'),
+              (SELECT MAX(id_productor) FROM productor), true);
+
+SELECT setval(pg_get_serial_sequence('cliente','id_cliente'),
+              (SELECT MAX(id_cliente) FROM cliente), true);
+
+SELECT setval(pg_get_serial_sequence('categoria','id_categoria'),
+              (SELECT MAX(id_categoria) FROM categoria), true);
+
+SELECT setval(pg_get_serial_sequence('unidad_medida','id_unidad'),
+              (SELECT MAX(id_unidad) FROM unidad_medida), true);
+
+SELECT setval(pg_get_serial_sequence('producto','id_producto'),
+              (SELECT MAX(id_producto) FROM producto), true);
+
+SELECT setval(pg_get_serial_sequence('oferta','id_oferta'),
+              (SELECT MAX(id_oferta) FROM oferta), true);
+
+SELECT setval(pg_get_serial_sequence('lote','id_lote'),
+              (SELECT MAX(id_lote) FROM lote), true);
+
+SELECT setval(pg_get_serial_sequence('tipo_certificacion','id_tipo_certificacion'),
+              (SELECT MAX(id_tipo_certificacion) FROM tipo_certificacion), true);
+
+SELECT setval(pg_get_serial_sequence('entidad_certificadora','id_entidad_certificadora'),
+              (SELECT MAX(id_entidad_certificadora) FROM entidad_certificadora), true);
+
+SELECT setval(pg_get_serial_sequence('certificacion','id_certificacion'),
+              (SELECT MAX(id_certificacion) FROM certificacion), true);
+
+SELECT setval(pg_get_serial_sequence('pedido','id_pedido'),
+              (SELECT MAX(id_pedido) FROM pedido), true);
+
+SELECT setval(pg_get_serial_sequence('envio','id_envio'),
+              (SELECT MAX(id_envio) FROM envio), true);
+
+
+COMMIT;
+
+#8 validacion
+-- ============================================================
+-- VALIDACION DE REGISTROS
+-- ============================================================
+
+SELECT 'municipio' AS tabla, COUNT(*) AS registros FROM municipio
+UNION ALL
+SELECT 'zona', COUNT(*) FROM zona
+UNION ALL
+SELECT 'productor', COUNT(*) FROM productor
+UNION ALL
+SELECT 'cliente', COUNT(*) FROM cliente
+UNION ALL
+SELECT 'categoria', COUNT(*) FROM categoria
+UNION ALL
+SELECT 'unidad_medida', COUNT(*) FROM unidad_medida
+UNION ALL
+SELECT 'producto', COUNT(*) FROM producto
+UNION ALL
+SELECT 'producto_fresco', COUNT(*) FROM producto_fresco
+UNION ALL
+SELECT 'producto_procesado', COUNT(*) FROM producto_procesado
+UNION ALL
+SELECT 'oferta', COUNT(*) FROM oferta
+UNION ALL
+SELECT 'lote', COUNT(*) FROM lote
+UNION ALL
+SELECT 'tipo_certificacion', COUNT(*) FROM tipo_certificacion
+UNION ALL
+SELECT 'entidad_certificadora', COUNT(*) FROM entidad_certificadora
+UNION ALL
+SELECT 'certificacion', COUNT(*) FROM certificacion
+UNION ALL
+SELECT 'pedido', COUNT(*) FROM pedido
+UNION ALL
+SELECT 'detalle_pedido', COUNT(*) FROM detalle_pedido
+UNION ALL
+SELECT 'envio', COUNT(*) FROM envio
+ORDER BY tabla;
+
+
+-- TOTAL GENERAL: DEBE SER 299
+
+SELECT
+    SUM(registros) AS total_registros
+FROM (
+    SELECT COUNT(*) AS registros FROM municipio
+    UNION ALL SELECT COUNT(*) FROM zona
+    UNION ALL SELECT COUNT(*) FROM productor
+    UNION ALL SELECT COUNT(*) FROM cliente
+    UNION ALL SELECT COUNT(*) FROM categoria
+    UNION ALL SELECT COUNT(*) FROM unidad_medida
+    UNION ALL SELECT COUNT(*) FROM producto
+    UNION ALL SELECT COUNT(*) FROM producto_fresco
+    UNION ALL SELECT COUNT(*) FROM producto_procesado
+    UNION ALL SELECT COUNT(*) FROM oferta
+    UNION ALL SELECT COUNT(*) FROM lote
+    UNION ALL SELECT COUNT(*) FROM tipo_certificacion
+    UNION ALL SELECT COUNT(*) FROM entidad_certificadora
+    UNION ALL SELECT COUNT(*) FROM certificacion
+    UNION ALL SELECT COUNT(*) FROM pedido
+    UNION ALL SELECT COUNT(*) FROM detalle_pedido
+    UNION ALL SELECT COUNT(*) FROM envio
+) AS resumen;
