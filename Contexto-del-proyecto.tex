@@ -1,0 +1,1747 @@
+
+% !TEX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+
+% ============================================================================
+% 1. IDIOMA, MÁRGENES Y TIPOGRAFÍA (pdfLaTeX)
+% ============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\usepackage[margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+
+\onehalfspacing
+
+% Fuente monoespaciada: Latin Modern Mono
+\renewcommand{\ttdefault}{lmtt}
+
+
+% ============================================================================
+% 2. MATEMÁTICAS, TEOREMAS Y NOTACIÓN ASINTÓTICA
+% ============================================================================
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% Espaciado equilibrado para ecuaciones
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{10pt}
+	\setlength{\belowdisplayskip}{10pt}
+	\setlength{\abovedisplayshortskip}{6pt}
+	\setlength{\belowdisplayshortskip}{6pt}
+}
+
+% Entornos de teoremas en español
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}[section]
+\newtheorem{invariante}{Invariante de ciclo}[section]
+
+% Nombre del entorno de demostración
+\renewcommand{\proofname}{Demostración}
+
+% Macros para análisis de algoritmos
+\newcommand{\BigO}[1]{\mathcal{O}\left(#1\right)}
+\newcommand{\BigOmega}[1]{\Omega\left(#1\right)}
+\newcommand{\BigTheta}[1]{\Theta\left(#1\right)}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+
+
+% ============================================================================
+% 3. GRÁFICOS, TABLAS Y PGFPLOTS
+% ============================================================================
+
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{float}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Paleta de colores académica
+\definecolor{unalgreen}{RGB}{74,119,60}
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{codeframe}{RGB}{218,222,228}
+\definecolor{codekw}{RGB}{0,82,165}
+\definecolor{codecomment}{RGB}{96,114,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenum}{RGB}{130,138,145}
+
+
+% ============================================================================
+% 4. CÓDIGO PYTHON Y PSEUDOCÓDIGO
+% ============================================================================
+
+\usepackage{listings}
+
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Índice de códigos}
+
+% Estilo para código Python
+\lstdefinestyle{pythonstyle}{
+	language=Python,
+	backgroundcolor=\color{codebg},
+	frame=single,
+	rulecolor=\color{codeframe},
+	frameround=tttt,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{codekw}\bfseries,
+	commentstyle=\color{codecomment}\itshape,
+	stringstyle=\color{codestring},
+	numbers=left,
+	numberstyle=\tiny\color{codenum},
+	numbersep=8pt,
+	stepnumber=1,
+	tabsize=4,
+	showstringspaces=false,
+	breaklines=true,
+	breakatwhitespace=true,
+	captionpos=b,
+	xleftmargin=12pt,
+	framexleftmargin=10pt,
+	literate=
+	{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1
+	{ó}{{\'o}}1 {ú}{{\'u}}1
+	{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1
+	{Ó}{{\'O}}1 {Ú}{{\'U}}1
+	{ñ}{{\~n}}1 {Ñ}{{\~N}}1
+	{ü}{{\"u}}1 {Ü}{{\"U}}1
+	{¿}{{?`}}1 {¡}{{!`}}1
+}
+
+\lstset{style=pythonstyle}
+
+% Algoritmos y pseudocódigo
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Etiquetas en español
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Índice de algoritmos}
+
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Salida:}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{entonces}}
+\algrenewcommand\algorithmicelse{\textbf{si no}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicwhile{\textbf{mientras}}
+\algrenewcommand\algorithmicdo{\textbf{hacer}}
+\algrenewcommand\algorithmicreturn{\textbf{retornar}}
+
+
+% ============================================================================
+% 5. ENCABEZADOS, PIES DE PÁGINA Y ENLACES
+% ============================================================================
+
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textcolor{gray}{Bases de Datos I}}
+\fancyhead[R]{\small\textcolor{gray}{Proyecto Final}}
+
+\fancyfoot[C]{\small\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Hipervínculos (cargar al final del preámbulo)
+\usepackage[
+colorlinks=true,
+linkcolor=unalgreen,
+citecolor=unalgreen,
+urlcolor=codekw
+]{hyperref}
+
+
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Si compilas con XeLaTeX o LuaLaTeX, descomenta las siguientes dos líneas:
+% \usepackage{fontspec}
+% \setmonofont{JetBrains Mono} % o Fira Code / Consolas / DejaVu Sans Mono
+
+\definecolor{sqlbg}{HTML}{F8F9FA}
+\definecolor{sqlframe}{HTML}{D0D7DE}
+\definecolor{sqlkw}{HTML}{0550AE}
+\definecolor{sqlcomment}{HTML}{57606A}
+\definecolor{sqlstr}{HTML}{0A3069}
+\definecolor{sqlnum}{HTML}{953800}
+
+\lstdefinestyle{postgresddl}{
+	language=SQL,
+	backgroundcolor=\color{sqlbg},
+	rulecolor=\color{sqlframe},
+	frame=single,
+	framesep=6pt,
+	xleftmargin=4pt,
+	xrightmargin=4pt,
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{sqlkw}\bfseries,
+	commentstyle=\color{sqlcomment}\itshape,
+	stringstyle=\color{sqlstr},
+	numberstyle=\tiny\color{sqlcomment},
+	numbers=left,
+	numbersep=8pt,
+	stepnumber=1,
+	tabsize=4,
+	showstringspaces=false,
+	breaklines=true,
+	breakatwhitespace=false,
+	postbreak=\mbox{\textcolor{sqlcomment}{$\hookrightarrow$}\space},
+	keepspaces=true,
+	columns=flexible,
+	morekeywords={
+		GENERATED, BY, DEFAULT, AS, IDENTITY, IF, NOT, EXISTS,
+		TIMESTAMPTZ, NUMERIC, TEXT, VARCHAR, INTEGER, BOOLEAN,
+		SERIAL, BIGSERIAL, CONSTRAINT, UNIQUE, CHECK, REFERENCES,
+		FOREIGN, KEY, PRIMARY, CREATE, OR, REPLACE, FUNCTION,
+		RETURNS, TRIGGER, DECLARE, BEGIN, END, RAISE, EXCEPTION,
+		FOUND, EXISTS, SELECT, INTO, FROM, WHERE, AND, OR, IN,
+		IS, NULL, INNER, JOIN, ON, DROP, EXECUTE, AFTER, BEFORE,
+		INSERT, UPDATE, DELETE, FOR, EACH, ROW, DEFERRABLE,
+		INITIALLY, DEFERRED, PLPGSQL, LANGUAGE
+	}
+}
+
+% ============================================================================
+% INICIO DEL DOCUMENTO
+% ============================================================================
+
+\begin{document}
+	
+	% ----------------------------------------------------------------------------
+	% PORTADA
+	% ----------------------------------------------------------------------------
+	
+	\begin{titlepage}
+		\centering
+		\vspace*{0.5cm}
+		
+		% Escudo institucional (opcional)
+		% Guarda escudo.png junto a main.tex y descomenta:
+		%
+		\includegraphics[width=3cm]{logoUnal.jpg}
+		\vspace{0.5cm}
+		
+		\textbf{\Large UNIVERSIDAD NACIONAL DE COLOMBIA}\\
+		\textbf{Sede Manizales}
+		
+		\vspace{1.2cm}
+		
+		\vspace{2.2cm}
+		
+		\rule{\textwidth}{1pt}\\[0.5cm]
+		
+		{\LARGE\bfseries\textsc{Plataforma de comercio de productos orgánicos y naturales}\par}
+		
+		\vspace{0.3cm}
+		
+		{\large Proyecto Final\par}
+		
+		\rule{\textwidth}{1pt}
+		
+		\vspace{2cm}
+		
+		{\large\textbf{Integrantes}\par}
+		
+		\vspace{0.3cm}
+		
+		{\normalsize
+			Johan Sebastian Rojas Plazas\\
+			Yoan Sebastian Narvaez Ruales\\
+		}
+		
+		\vfill
+		
+		{\normalsize
+			\textbf{Asignatura:} Bases de Datos I\\
+			\textbf{Docente:} Valentina Tabares Morales
+		}
+		
+		\vspace{1cm}
+		
+	\end{titlepage}
+	
+	
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{CHEN.png}
+		\caption{Diagrama Chen}
+		\label{fig:grafo}
+	\end{figure}
+	
+	\section{Transformación del modelo entidad-relación al modelo relacional}
+	\label{sec:transformacion-relacional}
+	
+	Una vez establecido el modelo conceptual mediante la notación de Chen,
+	se procede a realizar su transformación al modelo relacional.
+	
+	\subsection{Transformación de las entidades y sus relaciones}
+	
+	A continuación, se presentan las tablas resultantes. En cada esquema
+	se subrayan los atributos que forman parte de la llave primaria y
+	se identifican explícitamente las referencias a otras tablas.
+	
+	\subsubsection{Municipio (incorporada durante el refinamiento)}
+	
+	Aunque \textit{Municipio} no aparece como entidad independiente en el
+	diagrama Chen original, se incorpora como catálogo geográfico para
+	centralizar los municipios utilizados tanto por las zonas de los
+	productores como por las direcciones de entrega.
+	
+	Como el nombre de un municipio puede repetirse en departamentos
+	diferentes, se utiliza un identificador propio y se propone la unicidad
+	de la combinación \texttt{(nombreMunicipio, departamento)}.
+	
+	\begin{quote}
+		\texttt{Municipio(\underline{idMunicipio}, nombreMunicipio, departamento)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idMunicipio}.
+	
+	\noindent\textbf{UNIQUE:} \texttt{(nombreMunicipio, departamento)}.
+	
+	\subsubsection{Zona}
+	
+	La entidad \textit{Zona} se transforma en una tabla que almacena la
+	información geográfica utilizada para clasificar a los productores.
+	La ubicación se referencia mediante \texttt{idMunicipio}, evitando
+	repetir el nombre del municipio y del departamento en cada zona.
+	
+	\begin{quote}
+		\texttt{Zona(\underline{idZona}, nombre, descripcion, idMunicipio)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idZona}.
+	
+	\noindent\textbf{FK:} \texttt{idMunicipio} referencia a
+	\texttt{Municipio(idMunicipio)} y es obligatoria.
+	
+	\subsubsection{Productor}
+	
+	La entidad \textit{Productor} participa en una relación $1:N$
+	con \textit{Zona}, debido a que una zona puede contener varios
+	productores, mientras que cada productor pertenece a una única zona.
+	Por consiguiente, se incorpora \texttt{idZona} como llave foránea
+	obligatoria en la tabla \textit{Productor}.
+	
+	\begin{quote}
+		\texttt{Productor(\underline{idProductor}, tipoDocumento,
+			numeroDocumento, nombre, telefono, correo, direccion, fechaRegistro,
+			estado, idZona)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idProductor}.
+	
+	\noindent\textbf{FK:} \texttt{idZona} referencia a
+	\texttt{Zona(idZona)}.
+	
+	\subsubsection{Cliente}
+	
+	La entidad \textit{Cliente} se transforma en una tabla que conserva
+	la información de identificación y contacto de los compradores.
+	
+	\begin{quote}
+		\texttt{Cliente(\underline{idCliente}, tipoDocumento,
+			numeroDocumento, nombre, apellidos, telefono, correo, direccion,
+			fechaRegistro, estado)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idCliente}.
+	
+	\subsubsection{Categoria}
+	
+	La entidad \textit{Categoria} se transforma directamente en una
+	tabla que almacena las categorías comerciales de los productos.
+	
+	\begin{quote}
+		\texttt{Categoria(\underline{idCategoria}, nombre, descripcion, estado)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idCategoria}.
+	
+	\subsubsection{UnidadMedida}
+	
+	La entidad \textit{UnidadMedida} se transforma en una tabla que
+	permite estandarizar las unidades de comercialización.
+	
+	\begin{quote}
+		\texttt{UnidadMedida(\underline{idUnidad}, nombre, abreviatura,
+			tipoMagnitud)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idUnidad}.
+	
+	\subsubsection{Producto}
+	
+	Las relaciones entre \textit{Categoria} y \textit{Producto}, y entre
+	\textit{UnidadMedida} y \textit{Producto}, presentan cardinalidad
+	$1:N$. Cada producto pertenece a una categoría y tiene una unidad
+	de comercialización estándar. Por lo tanto, se incorporan ambas
+	llaves foráneas en la tabla \textit{Producto}.
+	
+	\begin{quote}
+		\texttt{Producto(\underline{idProducto}, nombre, descripcion,
+			estado, idCategoria, idUnidad)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idProducto}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idCategoria} referencia a
+		\texttt{Categoria(idCategoria)}.
+		\item \texttt{idUnidad} referencia a
+		\texttt{UnidadMedida(idUnidad)}.
+	\end{itemize}
+	
+	Ambas referencias son obligatorias.
+	
+	\subsubsection{ProductoFresco y ProductoProcesado}
+	
+	La entidad \textit{Producto} presenta una especialización total
+	y disjunta. Se adopta la estrategia de conservar la tabla del
+	supertipo y crear una tabla independiente para cada subtipo.
+	
+	\begin{quote}
+		\texttt{ProductoFresco(\underline{idProducto}, tiempoConservacion,
+			condicionesAlmacenamiento, fechaCosecha)}
+	\end{quote}
+	
+	\noindent\textbf{PK y FK:} \texttt{idProducto} referencia a
+	\texttt{Producto(idProducto)}.
+	
+	\begin{quote}
+		\texttt{ProductoProcesado(\underline{idProducto}, tipoProceso, fechaElaboracion, fechaVencimiento)}
+	\end{quote}
+	
+	\noindent\textbf{PK y FK:} \texttt{idProducto} referencia a
+	\texttt{Producto(idProducto)}.
+	
+	Cada producto debe aparecer exactamente en una de estas dos tablas.
+	Las llaves primarias y foráneas garantizan la correspondencia con
+	el supertipo, pero no garantizan por sí solas la totalidad ni la
+	disyunción de la especialización. Estas condiciones requieren
+	restricciones adicionales durante la implementación.
+	
+	
+	\subsubsection{Oferta}
+	
+	La entidad asociativa \textit{Oferta} surge del análisis de la
+	relación muchos a muchos entre \textit{Productor} y \textit{Producto}.
+	Debido a que posee atributos propios y participa en una relación
+	adicional con \textit{Lote}, fue representada como entidad desde
+	el modelo conceptual.
+	
+	Las relaciones de \textit{Oferta} con \textit{Productor} y
+	\textit{Producto} son de tipo $1:N$, por lo que se incorporan
+	las llaves foráneas correspondientes.
+	
+	\begin{quote}
+		\texttt{Oferta(\underline{idOferta}, precio, procedencia, fechaInicio,
+			fechaFin, estado, idProductor, idProducto)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idOferta}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idProductor} referencia a
+		\texttt{Productor(idProductor)}.
+		\item \texttt{idProducto} referencia a
+		\texttt{Producto(idProducto)}.
+	\end{itemize}
+	
+	Ambas referencias son obligatorias. De acuerdo con el alcance
+	establecido, se conserva una oferta por combinación de productor
+	y producto, por lo cual se propone la restricción
+	\texttt{UNIQUE(idProductor, idProducto)}.
+	
+	\subsubsection{Lote}
+	
+	La relación entre \textit{Oferta} y \textit{Lote} presenta
+	cardinalidad $1:N$. Una oferta puede disponer de varios lotes,
+	mientras que cada lote pertenece a una única oferta.
+	
+	\begin{quote}
+		\texttt{Lote(\underline{idLote}, codigoLote, cantidadInicial,
+			cantidadDisponible, fechaCosecha, fechaElaboracion, fechaVencimiento,
+			fechaRegistro, estado, idOferta)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idLote}.
+	
+	\noindent\textbf{FK:} \texttt{idOferta} referencia a
+	\texttt{Oferta(idOferta)} y es obligatoria.
+	
+	Las fechas aplicables dependen del subtipo de producto comercializado
+	en la oferta. Los lotes frescos requieren fecha de cosecha y los
+	procesados requieren fechas de elaboración y vencimiento.
+	
+	\subsubsection{TipoCertificacion}
+	
+	La entidad \textit{TipoCertificacion} se transforma directamente
+	en una tabla que contiene el catálogo de tipos de certificaciones.
+	
+	\begin{quote}
+		\texttt{TipoCertificacion(\underline{idTipoCertificacion}, nombre,
+			descripcion)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idTipoCertificacion}.
+	
+	\subsubsection{EntidadCertificadora}
+	
+	La entidad \textit{EntidadCertificadora} se transforma directamente
+	en una tabla que almacena las organizaciones encargadas de emitir
+	las certificaciones.
+	
+	\begin{quote}
+		\texttt{EntidadCertificadora(\underline{idEntidadCertificadora},
+			nombre, identificacion, pais, telefono, correo, sitioWeb)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idEntidadCertificadora}.
+	
+	\subsubsection{Certificacion}
+	
+	La entidad \textit{Certificacion} participa en relaciones $1:N$
+	con \textit{TipoCertificacion} y \textit{EntidadCertificadora}.
+	Cada certificación corresponde a un tipo y es emitida por una
+	única entidad certificadora. Por ello, se incorporan las dos
+	llaves foráneas obligatorias.
+	
+	Adicionalmente, una certificación puede corresponder a un productor
+	o a un producto, pero no a ambos de manera simultánea.
+	
+	\begin{quote}
+		\texttt{Certificacion(\underline{idCertificacion}, codigoCertificado,
+			fechaExpedicion, fechaVencimiento, estado, idTipoCertificacion,
+			idEntidadCertificadora, idProductor, idProducto)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idCertificacion}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idTipoCertificacion} referencia a
+		\texttt{TipoCertificacion(idTipoCertificacion)}.
+		\item \texttt{idEntidadCertificadora} referencia a
+		\texttt{EntidadCertificadora(idEntidadCertificadora)}.
+		\item \texttt{idProductor} referencia a
+		\texttt{Productor(idProductor)}.
+		\item \texttt{idProducto} referencia a
+		\texttt{Producto(idProducto)}.
+	\end{itemize}
+	
+	Las dos últimas llaves foráneas admiten valores nulos de manera
+	individual, pero están sujetas a una restricción de exclusión
+	(XOR): exactamente una debe tener un valor no nulo. De este modo,
+	las certificaciones de productores y productos se mantienen
+	independientes. Cada renovación se registra como una certificación
+	nueva para conservar el historial.
+	
+	\subsubsection{Pedido}
+	
+	La relación entre \textit{Cliente} y \textit{Pedido} presenta
+	cardinalidad $1:N$. Un cliente puede realizar varios pedidos
+	y cada pedido debe pertenecer a un único cliente.
+	
+	\begin{quote}
+		\texttt{Pedido(\underline{idPedido}, fechaPedido, estado, tipoEntrega,
+			observaciones, motivoCancelacion, idCliente)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idPedido}.
+	
+	\noindent\textbf{FK:} \texttt{idCliente} referencia a
+	\texttt{Cliente(idCliente)} y es obligatoria.
+	
+	El valor total del pedido se obtiene como un dato derivado de
+	sus detalles, por lo que no se almacena como una columna ordinaria.
+	
+	\subsubsection{DetallePedido}
+	
+	En el diagrama de Chen, \textit{DetallePedido} corresponde a una
+	relación $N:M$ entre \textit{Pedido} y \textit{Lote}. Un pedido
+	debe incluir uno o varios lotes, mientras que un lote puede
+	aparecer en distintos pedidos o en ninguno.
+	
+	Al transformar esta relación se crea una nueva tabla que contiene
+	las llaves primarias de las entidades participantes y los atributos
+	propios del rombo: \texttt{cantidad} y \texttt{precioUnitario}.
+	
+	\begin{quote}
+		\texttt{DetallePedido(\underline{idPedido}, \underline{idLote},
+			cantidad, precioUnitario)}
+	\end{quote}
+	
+	\noindent\textbf{PK compuesta:} \texttt{(idPedido, idLote)}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idPedido} referencia a \texttt{Pedido(idPedido)}.
+		\item \texttt{idLote} referencia a \texttt{Lote(idLote)}.
+	\end{itemize}
+	
+	Se adopta la regla de que un mismo lote aparece como máximo una
+	vez dentro de cada pedido; si se adquieren varias unidades del
+	mismo lote, estas se acumulan en el atributo \texttt{cantidad}.
+	Por tanto, no es necesario introducir un identificador artificial
+	para el detalle.
+	
+	El precio unitario corresponde al precio aplicado en el momento
+	de la compra, independientemente de los cambios posteriores en
+	el precio de la oferta. El valor total de un pedido se calcula
+	mediante la expresión:
+	
+	\[
+	\mathrm{TotalPedido} =
+	\sum_{i=1}^{n} \mathrm{cantidad}_{i}
+	\cdot \mathrm{precioUnitario}_{i}.
+	\]
+	
+	La participación mínima de un pedido en la relación requiere
+	una validación adicional, ya que las llaves foráneas por sí solas
+	no garantizan que todo pedido tenga al menos un detalle.
+	
+	\subsubsection{Envio}
+	
+	La relación entre \textit{Pedido} y \textit{Envio} es de tipo
+	uno a uno, con participación opcional del pedido. Cada envío
+	pertenece a un único pedido, y un pedido puede tener como máximo
+	un envío. La ubicación de entrega se referencia mediante el catálogo
+	\textit{Municipio}.
+	
+	\begin{quote}
+		\texttt{Envio(\underline{idEnvio}, direccionEntrega, fechaProgramada,
+			fechaEfectiva, estado, transportadora, codigoSeguimiento,
+			idPedido, idMunicipio)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idEnvio}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idPedido} referencia a \texttt{Pedido(idPedido)}.
+		\item \texttt{idMunicipio} referencia a \texttt{Municipio(idMunicipio)}.
+	\end{itemize}
+	
+	Se establece que \texttt{idPedido} sea obligatorio y único
+	(\texttt{NOT NULL} y \texttt{UNIQUE}), evitando que un mismo
+	pedido tenga varios envíos. Los pedidos de recogida no requieren
+	un registro de envío, mientras que los pedidos a domicilio deben
+	contar con uno conforme a las reglas de negocio.
+	
+	\subsection{Restricciones de negocio complementarias}
+	
+	Además de las referencias descritas, se conservarán las restricciones
+	de unicidad acordadas durante el diseño: \texttt{numeroDocumento}
+	en Productor y Cliente, \texttt{correo} en Cliente, \texttt{nombre}
+	en Categoria y \texttt{abreviatura} en UnidadMedida. Si el número
+	de documento solo identifica de forma única a una persona dentro
+	de un tipo de documento, deberá sustituirse la unicidad individual
+	por la restricción compuesta
+	\texttt{UNIQUE(tipoDocumento, numeroDocumento)}.
+	
+	Las restricciones XOR de Certificacion, la pertenencia exclusiva
+	y obligatoria a los subtipos de Producto, las fechas condicionales
+	de Lote y la existencia de los detalles y envíos obligatorios se
+	verificarán durante la implementación. En particular, el estado
+	de vigencia de una certificación debe considerar sus fechas y
+	las posibles suspensiones o revocaciones.
+	
+	
+	\paragraph{Precisiones respecto al diagrama.}
+	Se expanden las abreviaturas de atributos del diagrama a los nombres
+	completos acordados durante el diseño (por ejemplo,
+	\texttt{codigoCerti} a \texttt{codigoCertificado}).
+	
+	
+	
+	
+	% ============================================================================
+	% NORMALIZACIÓN DEL MODELO RELACIONAL
+	% ============================================================================
+	
+	\clearpage
+	\section{Normalización del modelo relacional}
+	\label{sec:normalizacion}
+	
+	La normalización permite evaluar la estructura de las relaciones obtenidas
+	en la transformación del modelo Chen, con el propósito de reducir
+	redundancias y evitar anomalías de inserción, actualización y eliminación.
+	El análisis se realiza mediante las dependencias funcionales establecidas
+	por las reglas del dominio.
+	
+	La transformación al modelo relacional determina las tablas, sus atributos
+	y sus llaves. La normalización es una etapa posterior: comprueba si la
+	organización de esos atributos satisface las formas normales.
+	
+	\subsection{Dependencias funcionales y supuestos}
+	
+	Para justificar las formas normales se adoptan las siguientes reglas:
+	
+	\begin{itemize}
+		\item Cada identificador artificial determina los demás atributos
+		de su respectiva tabla.
+		\item En \textit{Productor} y \textit{Cliente}, el documento se identifica
+		mediante la combinación de tipo y número. Se considera candidata la
+		llave \texttt{(tipoDocumento, numeroDocumento)}.
+		\item En \textit{Oferta}, se conserva la regla de una oferta por cada
+		combinación de productor y producto. Por tanto,
+		\texttt{(idProductor, idProducto)} es una llave candidata alternativa.
+		\item En \textit{DetallePedido}, un mismo lote aparece como máximo una
+		vez dentro de un pedido. Su llave primaria es
+		\texttt{(idPedido, idLote)}.
+		\item En \textit{Envio}, cada pedido puede tener como máximo un envío;
+		por tanto, además de \texttt{idEnvio}, \texttt{idPedido} es una llave
+		candidata.
+		\item Cada municipio pertenece a un único departamento. Como los nombres
+		de municipios pueden repetirse entre departamentos, la identificación
+		natural se considera mediante
+		\texttt{(nombreMunicipio, departamento)}.
+	\end{itemize}
+	
+	Las dependencias funcionales se entienden bajo estas reglas. Si se decide
+	permitir varias ofertas históricas para un mismo productor y producto,
+	deberá revisarse la restricción de unicidad de \textit{Oferta} y definirse
+	una llave que distinga cada periodo de comercialización.
+	
+	\subsection{Primera forma normal (1FN)}
+	
+	Una relación está en primera forma normal cuando cada atributo contiene
+	valores atómicos para el dominio considerado y no existen grupos
+	repetitivos ni listas de valores dentro de una misma celda.
+	
+	Las tablas cumplen 1FN bajo el alcance actual porque cada columna
+	representa un dato individual: identificadores, nombres, fechas,
+	estados, cantidades, precios o referencias. No se almacenan varios
+	productos en una columna de pedido, varias certificaciones en una
+	columna de productor ni varios lotes dentro de una misma celda.
+	
+	La relación muchos a muchos entre \textit{Pedido} y \textit{Lote} se
+	representa mediante \textit{DetallePedido}; por ello, cada lote solicitado
+	se registra en una fila independiente. Del mismo modo, las certificaciones
+	se almacenan como registros individuales en \textit{Certificacion}.
+	
+	Los atributos de dirección y contacto se consideran valores individuales
+	en el alcance de este proyecto. Si en una ampliación se requiere registrar
+	varios teléfonos o correos por persona, estos deberán representarse en
+	relaciones independientes y no como listas dentro de una columna.
+	
+	\noindent\textbf{Resultado:} las relaciones cumplen 1FN bajo las reglas
+	de almacenamiento descritas. No se requiere descomponer ninguna tabla
+	para alcanzar esta forma normal.
+	
+	\subsection{Segunda forma normal (2FN)}
+	
+	Una relación está en segunda forma normal cuando cumple 1FN y cada atributo
+	no primo depende de la totalidad de cada llave candidata; es decir, no
+	puede depender solamente de una parte de una llave compuesta.
+	
+	La mayoría de las tablas tienen llaves primarias simples, formadas por un
+	único identificador. En ellas no puede existir una dependencia parcial
+	respecto de la llave primaria, porque esta no tiene partes que puedan
+	separarse.
+	
+	Las relaciones con llaves candidatas compuestas también se revisan
+	expresamente:
+	
+	\begin{itemize}
+		\item \textbf{DetallePedido:} su llave primaria es
+		\texttt{(idPedido, idLote)}. El atributo \texttt{cantidad} depende de
+		ambos identificadores: el pedido puede contener varios lotes y un lote
+		puede aparecer en varios pedidos. El atributo \texttt{precioUnitario}
+		también depende de la combinación, pues representa el precio aplicado
+		a ese lote en ese pedido concreto. Por tanto:
+		\[
+		(idPedido,idLote)
+		\rightarrow
+		(cantidad,precioUnitario).
+		\]
+		Ninguno de esos atributos depende únicamente de \texttt{idPedido}
+		o únicamente de \texttt{idLote}.
+		
+		\item \textbf{Oferta:} la combinación
+		\texttt{(idProductor, idProducto)} se considera llave candidata
+		alternativa. El precio, la procedencia, las fechas y el estado
+		corresponden a la oferta de ese productor para ese producto; no
+		dependen solamente del productor ni solamente del producto.
+		
+		\item \textbf{Productor y Cliente:} cuando se utiliza la llave candidata
+		\texttt{(tipoDocumento, numeroDocumento)}, los datos de identificación
+		y contacto corresponden a la persona o productor identificado por
+		la combinación completa, no a cada componente por separado.
+		
+		\item \textbf{Municipio:} la combinación
+		\texttt{(nombreMunicipio, departamento)} identifica un municipio.
+		El identificador artificial \texttt{idMunicipio} depende de la
+		combinación completa.
+	\end{itemize}
+	
+	\noindent\textbf{Resultado:} no se identifican dependencias parciales.
+	Las relaciones cumplen 2FN y no se requiere una descomposición adicional
+	para alcanzar esta forma normal.
+	
+	\subsection{Tercera forma normal (3FN)}
+	
+	Una relación está en tercera forma normal cuando cumple 2FN y no presenta
+	dependencias transitivas de atributos no clave respecto de una llave
+	candidata. En términos prácticos, los atributos no clave deben depender
+	de la llave, de toda la llave y de nada más que la llave.
+	
+	Con las dependencias funcionales establecidas, las tablas se justifican
+	de la siguiente manera:
+	
+	\begin{itemize}
+		\item \textbf{Zona:}
+		\texttt{idZona} determina \texttt{nombre}, \texttt{descripcion} e
+		\texttt{idMunicipio}. Los datos propios del municipio se almacenan
+		en \textit{Municipio}, no se repiten como atributos de Zona.
+		
+		\item \textbf{Municipio:}
+		\texttt{idMunicipio} determina \texttt{nombreMunicipio} y
+		\texttt{departamento}. La combinación
+		\texttt{(nombreMunicipio, departamento)} se declara única.
+		
+		\item \textbf{Productor y Cliente:}
+		cada identificador determina los datos de su respectiva persona.
+		Las combinaciones de tipo y número de documento funcionan como
+		llaves candidatas alternativas. No se incluyen datos propios de
+		la zona dentro de Productor: se conserva únicamente
+		\texttt{idZona} como referencia.
+		
+		\item \textbf{Categoria, UnidadMedida, TipoCertificacion y
+			EntidadCertificadora:}
+		cada identificador determina los atributos descriptivos de su
+		respectiva tabla. Los valores únicos acordados, como el nombre de
+		categoría, la abreviatura de unidad y la identificación de la entidad
+		certificadora, funcionan como llaves alternativas cuando se
+		establecen sus restricciones \texttt{UNIQUE}.
+		
+		\item \textbf{Producto:}
+		\texttt{idProducto} determina nombre, descripción, estado,
+		\texttt{idCategoria} e \texttt{idUnidad}. Los nombres de las
+		categorías y las unidades se mantienen en sus tablas respectivas;
+		Producto almacena solamente sus referencias.
+		
+		\item \textbf{ProductoFresco y ProductoProcesado:}
+		\texttt{idProducto} determina los atributos particulares de cada
+		subtipo. Al ser también llave foránea hacia Producto, no se duplican
+		en estas tablas los atributos generales del producto.
+		
+		\item \textbf{Oferta:}
+		\texttt{idOferta} determina precio, procedencia, fechas, estado,
+		\texttt{idProductor} e \texttt{idProducto}. Los datos del productor
+		y del producto se consultan mediante sus llaves foráneas y no se
+		repiten dentro de Oferta.
+		
+		\item \textbf{Lote:}
+		\texttt{idLote} determina el código, las cantidades, las fechas,
+		el estado e \texttt{idOferta}. Los datos del productor y del producto
+		se obtienen a través de Oferta; no se duplican en Lote.
+		
+		\item \textbf{Certificacion:}
+		\texttt{idCertificacion} determina el código, las fechas, el estado
+		y las referencias al tipo, entidad certificadora y sujeto certificado.
+		La regla XOR entre \texttt{idProductor} e \texttt{idProducto} es una
+		restricción de integridad, no una dependencia transitiva.
+		
+		\item \textbf{Pedido:}
+		\texttt{idPedido} determina la fecha, estado, tipo de entrega,
+		observaciones, motivo de cancelación e \texttt{idCliente}. El total
+		no se almacena porque se calcula a partir de los detalles.
+		
+		\item \textbf{DetallePedido:}
+		la llave compuesta determina cantidad y precio unitario. No se
+		almacenan aquí el nombre del producto, el productor ni los datos
+		del cliente, porque pueden obtenerse mediante las relaciones
+		correspondientes.
+		
+		\item \textbf{Envio:}
+		\texttt{idEnvio} determina la dirección, las fechas, el estado,
+		la transportadora, el código de seguimiento, \texttt{idPedido}
+		e \texttt{idMunicipio}. Como \texttt{idPedido} es único en esta
+		tabla, también identifica como máximo un envío por pedido.
+	\end{itemize}
+	
+	\noindent\textbf{Resultado:} bajo las dependencias funcionales y
+	restricciones de unicidad declaradas, las relaciones cumplen 3FN.
+	No se identifican otras dependencias transitivas que obliguen a
+	descomponerlas.
+	
+	\subsection{Refinamiento geográfico: incorporación de Municipio}
+	
+	En el modelo inicial, tanto \textit{Zona} como \textit{Envio} almacenaban
+	los atributos \texttt{municipio} y \texttt{departamento}. Se incorpora
+	\textit{Municipio} para mantener un catálogo geográfico común y evitar
+	que una misma ubicación se registre con variantes de escritura o con
+	asociaciones inconsistentes entre municipio y departamento.
+	
+	La transformación queda expresada así:
+	
+	\begin{align*}
+		\text{Municipio}(&\underline{idMunicipio},nombreMunicipio,departamento)\\
+		\text{Zona}(&\underline{idZona},nombre,descripcion,idMunicipio)\\
+		\text{Envio}(&\underline{idEnvio},direccionEntrega,\ldots,idMunicipio)
+	\end{align*}
+	
+	La tabla \textit{Envio} referencia el mismo catálogo geográfico mediante
+	\texttt{idMunicipio}. De esta manera, el departamento se obtiene al
+	consultar \textit{Municipio}, sin duplicarlo en cada envío.
+	
+	Esta incorporación es un refinamiento del diseño y una decisión de
+	integridad geográfica. No se afirma que la repetición de esos nombres
+	entre tablas distintas constituya por sí sola una violación de 3FN.
+	La identificación del municipio se formaliza mediante
+	\texttt{idMunicipio} y la restricción
+	\texttt{UNIQUE(nombreMunicipio, departamento)}.
+	
+	No se crea una tabla \textit{Departamento} porque, en el alcance actual,
+	el departamento solo se conserva como dato descriptivo del municipio y
+	no tiene atributos ni operaciones administrativas independientes.
+	Si posteriormente se requiere gestionar información propia de cada
+	departamento, podrá incorporarse ese catálogo.
+	
+	\subsection{Atributos que no requieren descomposición}
+	
+	Algunos atributos requieren restricciones de integridad, pero no generan
+	por sí mismos incumplimientos de 1FN, 2FN o 3FN:
+	
+	\begin{itemize}
+		\item \textbf{Fechas de Lote:} \texttt{fechaCosecha},
+		\texttt{fechaElaboracion} y \texttt{fechaVencimiento} son atributos
+		de una partida concreta. Su aplicación depende del tipo de producto
+		asociado a la oferta. La obligatoriedad condicional de estas fechas
+		se valida mediante reglas de negocio; no exige crear automáticamente
+		tablas adicionales para cumplir 3FN.
+		
+		\item \textbf{Certificacion:} la exclusión entre
+		\texttt{idProductor} e \texttt{idProducto} se controla mediante
+		una restricción XOR. Esta regla no constituye una dependencia
+		transitiva.
+		
+		\item \textbf{Especialización de Producto:} la pertenencia total
+		y disjunta a \textit{ProductoFresco} o \textit{ProductoProcesado}
+		se valida como regla de integridad entre tablas. La estrategia
+		de supertipo y subtipos no genera por sí misma una violación
+		de las formas normales analizadas.
+		
+		\item \textbf{Total del pedido:} se calcula sumando
+		\texttt{cantidad} por \texttt{precioUnitario} en cada detalle.
+		No almacenarlo evita inconsistencias entre el total y sus líneas.
+	\end{itemize}
+	
+	\subsection{Esquema relacional final después del refinamiento}
+	
+	Después de incorporar \textit{Municipio}, el esquema final queda compuesto
+	por 17 relaciones:
+	
+	\begin{enumerate}
+		\item \texttt{Municipio}:
+		\texttt{(idMunicipio PK, nombreMunicipio, departamento)}.
+		\item \texttt{Zona}:
+		\texttt{(idZona PK, nombre, descripcion, idMunicipio FK)}.
+		\item \texttt{Productor}:
+		\texttt{(idProductor PK, tipoDocumento, numeroDocumento, nombre, telefono, correo, direccion, fechaRegistro, estado, idZona FK)}.
+		\item \texttt{Cliente}:
+		\texttt{(idCliente PK, tipoDocumento, numeroDocumento, nombre, apellidos, telefono, correo, direccion, fechaRegistro, estado)}.
+		\item \texttt{Categoria}:
+		\texttt{(idCategoria PK, nombre, descripcion, estado)}.
+		\item \texttt{UnidadMedida}:
+		\texttt{(idUnidad PK, nombre, abreviatura, tipoMagnitud)}.
+		\item \texttt{Producto}:
+		\texttt{(idProducto PK, nombre, descripcion, estado, idCategoria FK, idUnidad FK)}.
+		\item \texttt{ProductoFresco}:
+		\texttt{(idProducto PK/FK, tiempoConservacion, condicionesAlmacenamiento)}.
+		\item \texttt{ProductoProcesado}:
+		\texttt{(idProducto PK/FK, tipoProceso)}.
+		\item \texttt{Oferta}:
+		\texttt{(idOferta PK, precio, procedencia, fechaInicio, fechaFin, estado, idProductor FK, idProducto FK)}.
+		\item \texttt{Lote}:
+		\texttt{(idLote PK, codigoLote, cantidadInicial, cantidadDisponible, fechas, estado, idOferta FK)}.
+		\item \texttt{TipoCertificacion}:
+		\texttt{(idTipoCertificacion PK, nombre, descripcion)}.
+		\item \texttt{EntidadCertificadora}:
+		\texttt{(idEntidadCertificadora PK, nombre, identificacion, pais, telefono, correo, sitioWeb)}.
+		\item \texttt{Certificacion}:
+		\texttt{(idCertificacion PK, codigoCertificado, fechas, estado, idTipoCertificacion FK, idEntidadCertificadora FK, idProductor FK, idProducto FK)}.
+		\item \texttt{Pedido}:
+		\texttt{(idPedido PK, fechaPedido, estado, tipoEntrega, observaciones, motivoCancelacion, idCliente FK)}.
+		\item \texttt{DetallePedido}:
+		\texttt{(idPedido PK/FK, idLote PK/FK, cantidad, precioUnitario)}.
+		\item \texttt{Envio}:
+		\texttt{(idEnvio PK, direccionEntrega, fechas, estado, transportadora, codigoSeguimiento, idPedido FK UNIQUE, idMunicipio FK)}.
+	\end{enumerate}
+	
+	\subsection{Conclusión de la normalización}
+	
+	El análisis muestra que las relaciones cumplen 1FN y 2FN. Al revisar
+	las dependencias funcionales, no se identifican dependencias transitivas
+	que obliguen a descomponer las tablas restantes para alcanzar 3FN.
+	Se incorpora \textit{Municipio} como catálogo geográfico para centralizar
+	la ubicación y mejorar la integridad de los datos.
+	
+	Por tanto, el esquema final contiene 17 tablas y se considera en 3FN
+	bajo las dependencias funcionales, llaves candidatas y reglas de negocio
+	declaradas. Esta conclusión deberá mantenerse al implementar la base
+	de datos: cualquier atributo nuevo o cambio en las reglas de unicidad
+	requiere revisar nuevamente sus dependencias funcionales.
+	
+	
+	\section{Secuencias SQL}
+	\label{}
+	
+	\begin{lstlisting}[style=postgresddl, caption={Esquema DDL y triggers de integridad en PostgreSQL (\texttt{Tablas.sql})}, label={lst:tablas-sql}]
+		-- ============================================================
+		-- PLATAFORMA DE COMERCIO DE PRODUCTOS ORGANICOS Y NATURALES
+		-- MOTOR: POSTGRESQL
+		-- ESTRUCTURA FINAL: 17 TABLAS
+		-- ============================================================
+		
+		
+		-- ============================================================
+		-- 01. MUNICIPIO
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS municipio (
+		id_municipio INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		nombre_municipio VARCHAR(100) NOT NULL,
+		departamento VARCHAR(100) NOT NULL,
+		
+		CONSTRAINT uq_municipio_nombre_departamento
+		UNIQUE (nombre_municipio, departamento)
+		);
+		
+		
+		-- ============================================================
+		-- 02. ZONA
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS zona (
+		id_zona INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		nombre VARCHAR(100) NOT NULL,
+		descripcion TEXT,
+		id_municipio INTEGER NOT NULL,
+		
+		CONSTRAINT fk_zona_municipio
+		FOREIGN KEY (id_municipio)
+		REFERENCES municipio(id_municipio)
+		);
+		
+		
+		-- ============================================================
+		-- 03. PRODUCTOR
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS productor (
+		id_productor INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		tipo_documento VARCHAR(30) NOT NULL,
+		numero_documento VARCHAR(40) NOT NULL,
+		nombre VARCHAR(150) NOT NULL,
+		telefono VARCHAR(30),
+		correo VARCHAR(150),
+		direccion VARCHAR(200),
+		fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE,
+		estado VARCHAR(20) NOT NULL DEFAULT 'Activo',
+		id_zona INTEGER NOT NULL,
+		
+		CONSTRAINT uq_productor_documento
+		UNIQUE (tipo_documento, numero_documento),
+		
+		CONSTRAINT fk_productor_zona
+		FOREIGN KEY (id_zona)
+		REFERENCES zona(id_zona)
+		);
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		-- ============================================================
+		-- 04. CLIENTE
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS cliente (
+		id_cliente INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		tipo_documento VARCHAR(30) NOT NULL,
+		numero_documento VARCHAR(40) NOT NULL,
+		nombre VARCHAR(100) NOT NULL,
+		apellidos VARCHAR(120) NOT NULL,
+		telefono VARCHAR(30),
+		correo VARCHAR(150),
+		direccion VARCHAR(200),
+		fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE,
+		estado VARCHAR(20) NOT NULL DEFAULT 'Activo',
+		
+		CONSTRAINT uq_cliente_documento
+		UNIQUE (tipo_documento, numero_documento),
+		
+		CONSTRAINT uq_cliente_correo
+		UNIQUE (correo)
+		);
+		
+		
+		-- ============================================================
+		-- 05. CATEGORIA
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS categoria (
+		id_categoria INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		nombre VARCHAR(100) NOT NULL,
+		descripcion TEXT,
+		estado VARCHAR(20) NOT NULL DEFAULT 'Activa',
+		
+		CONSTRAINT uq_categoria_nombre
+		UNIQUE (nombre)
+		);
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		-- ============================================================
+		-- 06. UNIDAD_MEDIDA
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS unidad_medida (
+		id_unidad INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		nombre VARCHAR(60) NOT NULL,
+		abreviatura VARCHAR(15) NOT NULL,
+		tipo_magnitud VARCHAR(40) NOT NULL,
+		
+		CONSTRAINT uq_unidad_abreviatura
+		UNIQUE (abreviatura)
+		);
+		
+		-- ============================================================
+		-- 07. PRODUCTO
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS producto (
+		id_producto INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		nombre VARCHAR(150) NOT NULL,
+		descripcion TEXT,
+		estado VARCHAR(20) NOT NULL DEFAULT 'Activo',
+		id_categoria INTEGER NOT NULL,
+		id_unidad INTEGER NOT NULL,
+		
+		CONSTRAINT fk_producto_categoria
+		FOREIGN KEY (id_categoria)
+		REFERENCES categoria(id_categoria),
+		
+		CONSTRAINT fk_producto_unidad
+		FOREIGN KEY (id_unidad)
+		REFERENCES unidad_medida(id_unidad)
+		);
+		
+		
+		-- ============================================================
+		-- 08. PRODUCTO_FRESCO
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS producto_fresco (
+		id_producto INTEGER PRIMARY KEY,
+		tiempo_conservacion INTEGER NOT NULL,
+		condiciones_almacenamiento TEXT NOT NULL,
+		
+		CONSTRAINT fk_producto_fresco_producto
+		FOREIGN KEY (id_producto)
+		REFERENCES producto(id_producto),
+		
+		CONSTRAINT ck_tiempo_conservacion
+		CHECK (tiempo_conservacion > 0)
+		);
+		
+		
+		-- ============================================================
+		-- 09. PRODUCTO_PROCESADO
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS producto_procesado (
+		id_producto INTEGER PRIMARY KEY,
+		tipo_proceso VARCHAR(100) NOT NULL,
+		
+		CONSTRAINT fk_producto_procesado_producto
+		FOREIGN KEY (id_producto)
+		REFERENCES producto(id_producto)
+		);
+		
+		
+		-- ============================================================
+		-- 10. OFERTA
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS oferta (
+		id_oferta INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		precio NUMERIC(12,2) NOT NULL,
+		procedencia VARCHAR(200),
+		fecha_inicio DATE NOT NULL,
+		fecha_fin DATE,
+		estado VARCHAR(30) NOT NULL DEFAULT 'Disponible',
+		id_productor INTEGER NOT NULL,
+		id_producto INTEGER NOT NULL,
+		
+		CONSTRAINT fk_oferta_productor
+		FOREIGN KEY (id_productor)
+		REFERENCES productor(id_productor),
+		
+		CONSTRAINT fk_oferta_producto
+		FOREIGN KEY (id_producto)
+		REFERENCES producto(id_producto),
+		
+		CONSTRAINT ck_oferta_precio
+		CHECK (precio >= 0),
+		
+		CONSTRAINT ck_oferta_fechas
+		CHECK (
+		fecha_fin IS NULL
+		OR fecha_fin >= fecha_inicio
+		),
+		
+		CONSTRAINT ck_oferta_estado
+		CHECK (
+		estado IN (
+		'Disponible',
+		'Pendiente',
+		'No disponible'
+		)
+		)
+		);
+		
+		
+		-- Solo puede existir una oferta Disponible por
+		-- productor y producto.
+		-- Las ofertas Pendientes conservan su posibilidad de venta.
+		
+		CREATE UNIQUE INDEX IF NOT EXISTS uq_oferta_disponible
+		ON oferta (id_productor, id_producto)
+		WHERE estado = 'Disponible';
+		
+		
+		-- ============================================================
+		-- 11. LOTE
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS lote (
+		id_lote INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		codigo_lote VARCHAR(80) NOT NULL,
+		cantidad_inicial NUMERIC(12,3) NOT NULL,
+		cantidad_disponible NUMERIC(12,3) NOT NULL,
+		fecha_cosecha DATE,
+		fecha_elaboracion DATE,
+		fecha_vencimiento DATE,
+		fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE,
+		estado VARCHAR(30) NOT NULL DEFAULT 'Disponible',
+		id_oferta INTEGER NOT NULL,
+		
+		CONSTRAINT fk_lote_oferta
+		FOREIGN KEY (id_oferta)
+		REFERENCES oferta(id_oferta),
+		
+		CONSTRAINT uq_lote_oferta_codigo
+		UNIQUE (id_oferta, codigo_lote),
+		
+		CONSTRAINT ck_lote_cantidades
+		CHECK (
+		cantidad_inicial >= 0
+		AND cantidad_disponible >= 0
+		AND cantidad_disponible <= cantidad_inicial
+		),
+		
+		CONSTRAINT ck_lote_estado
+		CHECK (
+		estado IN (
+		'Disponible',
+		'Agotado',
+		'Retirado'
+		)
+		),
+		
+		-- Fresco: cosecha obligatoria.
+		-- Procesado: elaboracion y vencimiento obligatorios.
+		
+		CONSTRAINT ck_lote_fechas
+		CHECK (
+		(
+		fecha_cosecha IS NOT NULL
+		AND fecha_elaboracion IS NULL
+		AND fecha_vencimiento IS NULL
+		)
+		OR
+		(
+		fecha_cosecha IS NULL
+		AND fecha_elaboracion IS NOT NULL
+		AND fecha_vencimiento IS NOT NULL
+		AND fecha_vencimiento >= fecha_elaboracion
+		)
+		)
+		);
+		
+		
+		-- ============================================================
+		-- 12. TIPO_CERTIFICACION
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS tipo_certificacion (
+		id_tipo_certificacion INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		nombre VARCHAR(120) NOT NULL,
+		descripcion TEXT
+		);
+		
+		
+		-- ============================================================
+		-- 13. ENTIDAD_CERTIFICADORA
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS entidad_certificadora (
+		id_entidad_certificadora INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		nombre VARCHAR(150) NOT NULL,
+		identificacion VARCHAR(50),
+		pais VARCHAR(80),
+		telefono VARCHAR(30),
+		correo VARCHAR(150),
+		sitio_web VARCHAR(200),
+		
+		-- UNIQUE permite varios NULL en PostgreSQL.
+		-- Si existe identificacion, no puede repetirse.
+		
+		CONSTRAINT uq_entidad_identificacion
+		UNIQUE (identificacion)
+		);
+		
+		
+		-- ============================================================
+		-- 14. CERTIFICACION
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS certificacion (
+		id_certificacion INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		codigo_certificado VARCHAR(100) NOT NULL,
+		fecha_expedicion DATE NOT NULL,
+		fecha_vencimiento DATE,
+		estado VARCHAR(30) NOT NULL,
+		id_tipo_certificacion INTEGER NOT NULL,
+		id_entidad_certificadora INTEGER NOT NULL,
+		id_productor INTEGER,
+		id_producto INTEGER,
+		
+		CONSTRAINT fk_certificacion_tipo
+		FOREIGN KEY (id_tipo_certificacion)
+		REFERENCES tipo_certificacion(id_tipo_certificacion),
+		
+		CONSTRAINT fk_certificacion_entidad
+		FOREIGN KEY (id_entidad_certificadora)
+		REFERENCES entidad_certificadora(id_entidad_certificadora),
+		
+		CONSTRAINT fk_certificacion_productor
+		FOREIGN KEY (id_productor)
+		REFERENCES productor(id_productor),
+		
+		CONSTRAINT fk_certificacion_producto
+		FOREIGN KEY (id_producto)
+		REFERENCES producto(id_producto),
+		
+		-- Una certificacion corresponde a un productor
+		-- o a un producto, nunca a ambos simultaneamente.
+		
+		CONSTRAINT ck_certificacion_sujeto_xor
+		CHECK (
+		(id_productor IS NOT NULL AND id_producto IS NULL)
+		OR
+		(id_productor IS NULL AND id_producto IS NOT NULL)
+		),
+		
+		CONSTRAINT ck_certificacion_fechas
+		CHECK (
+		fecha_vencimiento IS NULL
+		OR fecha_vencimiento >= fecha_expedicion
+		)
+		);
+		
+		
+		-- ============================================================
+		-- 15. PEDIDO
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS pedido (
+		id_pedido INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		fecha_pedido TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		estado VARCHAR(30) NOT NULL DEFAULT 'Pendiente',
+		tipo_entrega VARCHAR(20) NOT NULL,
+		observaciones TEXT,
+		motivo_cancelacion TEXT,
+		id_cliente INTEGER NOT NULL,
+		
+		CONSTRAINT fk_pedido_cliente
+		FOREIGN KEY (id_cliente)
+		REFERENCES cliente(id_cliente),
+		
+		CONSTRAINT ck_pedido_tipo_entrega
+		CHECK (
+		tipo_entrega IN (
+		'Domicilio',
+		'Recogida'
+		)
+		),
+		
+		CONSTRAINT ck_pedido_estado
+		CHECK (
+		estado IN (
+		'Pendiente',
+		'Confirmado',
+		'En preparación',
+		'Completado',
+		'Cancelado'
+		)
+		)
+		);
+		
+		
+		-- ============================================================
+		-- 16. DETALLE_PEDIDO
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS detalle_pedido (
+		id_pedido INTEGER NOT NULL,
+		id_lote INTEGER NOT NULL,
+		cantidad NUMERIC(12,3) NOT NULL,
+		precio_unitario NUMERIC(12,2) NOT NULL,
+		
+		CONSTRAINT pk_detalle_pedido
+		PRIMARY KEY (id_pedido, id_lote),
+		
+		CONSTRAINT fk_detalle_pedido_pedido
+		FOREIGN KEY (id_pedido)
+		REFERENCES pedido(id_pedido),
+		
+		CONSTRAINT fk_detalle_pedido_lote
+		FOREIGN KEY (id_lote)
+		REFERENCES lote(id_lote),
+		
+		CONSTRAINT ck_detalle_cantidad
+		CHECK (cantidad > 0),
+		
+		CONSTRAINT ck_detalle_precio
+		CHECK (precio_unitario >= 0)
+		);
+		
+		
+		-- ============================================================
+		-- 17. ENVIO
+		-- ============================================================
+		
+		CREATE TABLE IF NOT EXISTS envio (
+		id_envio INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+		direccion_entrega VARCHAR(200) NOT NULL,
+		fecha_programada TIMESTAMPTZ NOT NULL,
+		fecha_efectiva TIMESTAMPTZ,
+		estado VARCHAR(30) NOT NULL DEFAULT 'Pendiente',
+		transportadora VARCHAR(120),
+		codigo_seguimiento VARCHAR(100),
+		id_pedido INTEGER NOT NULL,
+		id_municipio INTEGER NOT NULL,
+		
+		CONSTRAINT fk_envio_pedido
+		FOREIGN KEY (id_pedido)
+		REFERENCES pedido(id_pedido),
+		
+		CONSTRAINT fk_envio_municipio
+		FOREIGN KEY (id_municipio)
+		REFERENCES municipio(id_municipio),
+		
+		CONSTRAINT uq_envio_pedido
+		UNIQUE (id_pedido),
+		
+		CONSTRAINT ck_envio_estado
+		CHECK (
+		estado IN (
+		'Pendiente',
+		'En tránsito',
+		'Entregado',
+		'Cancelado'
+		)
+		)
+		);
+		
+		
+		-- ============================================================
+		-- TRIGGERS DE INTEGRIDAD
+		-- ============================================================
+		
+		
+		-- ============================================================
+		-- A. VALIDAR FECHAS DE LOS LOTES
+		-- ============================================================
+		
+		CREATE OR REPLACE FUNCTION fn_validar_fechas_lote()
+		RETURNS TRIGGER AS $$
+		
+		DECLARE
+		v_id_producto INTEGER;
+		v_es_fresco BOOLEAN;
+		v_es_procesado BOOLEAN;
+		
+		BEGIN
+		
+		-- Obtener el producto asociado al lote
+		-- mediante su oferta.
+		
+		SELECT id_producto
+		INTO v_id_producto
+		FROM oferta
+		WHERE id_oferta = NEW.id_oferta;
+		
+		IF NOT FOUND THEN
+		RAISE EXCEPTION
+		'La oferta % no existe.',
+		NEW.id_oferta;
+		END IF;
+		
+		-- Comprobar a que subtipo pertenece el producto.
+		
+		SELECT EXISTS (
+		SELECT 1
+		FROM producto_fresco
+		WHERE id_producto = v_id_producto
+		)
+		INTO v_es_fresco;
+		
+		SELECT EXISTS (
+		SELECT 1
+		FROM producto_procesado
+		WHERE id_producto = v_id_producto
+		)
+		INTO v_es_procesado;
+		
+		-- Debe pertenecer a exactamente un subtipo.
+		
+		IF v_es_fresco = v_es_procesado THEN
+		RAISE EXCEPTION
+		'El producto % debe pertenecer a exactamente uno de los subtipos.',
+		v_id_producto;
+		END IF;
+		
+		-- Validar las fechas de los productos frescos.
+		
+		IF v_es_fresco THEN
+		
+		IF NEW.fecha_cosecha IS NULL
+		OR NEW.fecha_elaboracion IS NOT NULL
+		OR NEW.fecha_vencimiento IS NOT NULL THEN
+		
+		RAISE EXCEPTION
+		'El lote de un producto fresco requiere fecha de cosecha y no admite fechas de elaboracion o vencimiento.';
+		
+		END IF;
+		
+		END IF;
+		
+		-- Validar las fechas de los productos procesados.
+		
+		IF v_es_procesado THEN
+		
+		IF NEW.fecha_cosecha IS NULL
+		OR NEW.fecha_elaboracion IS NULL
+		OR NEW.fecha_vencimiento IS NULL THEN
+		
+		RAISE EXCEPTION
+		'El lote de un producto procesado requiere fecha de elaboracion y vencimiento, y no admite fecha de cosecha.';
+		
+		END IF;
+		
+		END IF;
+		
+		RETURN NEW;
+		
+		END;
+		$$ LANGUAGE plpgsql;
+		
+		
+		DROP TRIGGER IF EXISTS trg_validar_fechas_lote
+		ON lote;
+		
+		CREATE TRIGGER trg_validar_fechas_lote
+		BEFORE INSERT OR UPDATE ON lote
+		FOR EACH ROW
+		EXECUTE FUNCTION fn_validar_fechas_lote();
+		
+		
+		-- ============================================================
+		-- B. GARANTIZAR ESPECIALIZACION ISA EXCLUSIVA Y TOTAL
+		-- ============================================================
+		
+		CREATE OR REPLACE FUNCTION fn_validar_especializacion_producto()
+		RETURNS TRIGGER AS $$
+		
+		DECLARE
+		v_id_producto INTEGER;
+		v_es_fresco BOOLEAN;
+		v_es_procesado BOOLEAN;
+		
+		BEGIN
+		
+		IF TG_OP = 'DELETE' THEN
+		v_id_producto := OLD.id_producto;
+		ELSE
+		v_id_producto := NEW.id_producto;
+		END IF;
+		
+		-- Si el producto fue eliminado, no hay nada que validar.
+		
+		IF NOT EXISTS (
+		SELECT 1
+		FROM producto
+		WHERE id_producto = v_id_producto
+		) THEN
+		RETURN NULL;
+		END IF;
+		
+		SELECT EXISTS (
+		SELECT 1
+		FROM producto_fresco
+		WHERE id_producto = v_id_producto
+		)
+		INTO v_es_fresco;
+		
+		SELECT EXISTS (
+		SELECT 1
+		FROM producto_procesado
+		WHERE id_producto = v_id_producto
+		)
+		INTO v_es_procesado;
+		
+		-- Debe existir en uno y solo uno de los subtipos.
+		
+		IF v_es_fresco = v_es_procesado THEN
+		
+		RAISE EXCEPTION
+		'El producto % debe pertenecer obligatoriamente a ProductoFresco o ProductoProcesado, pero no a ambos.',
+		v_id_producto;
+		
+		END IF;
+		
+		-- Comprobar que los lotes existentes coincidan
+		-- con el subtipo del producto.
+		
+		IF v_es_fresco AND EXISTS (
+		SELECT 1
+		FROM oferta o
+		INNER JOIN lote l
+		ON l.id_oferta = o.id_oferta
+		WHERE o.id_producto = v_id_producto
+		AND NOT (
+		l.fecha_cosecha IS NOT NULL
+		AND l.fecha_elaboracion IS NULL
+		AND l.fecha_vencimiento IS NULL
+		)
+		) THEN
+		
+		RAISE EXCEPTION
+		'Existen lotes del producto fresco % con fechas incompatibles.',
+		v_id_producto;
+		
+		END IF;
+		
+		IF v_es_procesado AND EXISTS (
+		SELECT 1
+		FROM oferta o
+		INNER JOIN lote l
+		ON l.id_oferta = o.id_oferta
+		WHERE o.id_producto = v_id_producto
+		AND NOT (
+		l.fecha_cosecha IS NULL
+		AND l.fecha_elaboracion IS NOT NULL
+		AND l.fecha_vencimiento IS NOT NULL
+		AND l.fecha_vencimiento >= l.fecha_elaboracion
+		)
+		) THEN
+		
+		RAISE EXCEPTION
+		'Existen lotes del producto procesado % con fechas incompatibles.',
+		v_id_producto;
+		
+		END IF;
+		
+		RETURN NULL;
+		
+		END;
+		$$ LANGUAGE plpgsql;
+		
+		
+		-- Validar al finalizar la transaccion, permitiendo
+		-- insertar Producto y su subtipo en una misma transaccion.
+		
+		DROP TRIGGER IF EXISTS ct_producto_especializacion
+		ON producto;
+		
+		CREATE CONSTRAINT TRIGGER ct_producto_especializacion
+		AFTER INSERT OR UPDATE OR DELETE ON producto
+		DEFERRABLE INITIALLY DEFERRED
+		FOR EACH ROW
+		EXECUTE FUNCTION fn_validar_especializacion_producto();
+		
+		
+		DROP TRIGGER IF EXISTS ct_producto_fresco_especializacion
+		ON producto_fresco;
+		
+		CREATE CONSTRAINT TRIGGER ct_producto_fresco_especializacion
+		AFTER INSERT OR UPDATE OR DELETE ON producto_fresco
+		DEFERRABLE INITIALLY DEFERRED
+		FOR EACH ROW
+		EXECUTE FUNCTION fn_validar_especializacion_producto();
+		
+		
+		DROP TRIGGER IF EXISTS ct_producto_procesado_especializacion
+		ON producto_procesado;
+		
+		CREATE CONSTRAINT TRIGGER ct_producto_procesado_especializacion
+		AFTER INSERT OR UPDATE OR DELETE ON producto_procesado
+		DEFERRABLE INITIALLY DEFERRED
+		FOR EACH ROW
+		EXECUTE FUNCTION fn_validar_especializacion_producto();
+		
+		
+		-- ============================================================
+		-- FIN DEL DDL
+		-- ============================================================
+	\end{lstlisting}
+	
+	
+\end{document}
