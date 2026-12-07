@@ -1,0 +1,682 @@
+PLATAFORMA DE COMERCIO DE PRODUCTOS ORGANICOS Y NATURALES
+GUIA PARA EJECUTAR Y GUARDAR LAS 15 CONSULTAS EN DBEAVER
+PostgreSQL
+====================================================================
+
+Este documento explica como trabajar las consultas del proyecto desde
+DBeaver. Incluye instrucciones de uso y una propuesta SQL para las
+15 consultas requeridas.
+
+IMPORTANTE SOBRE EL ESQUEMA
+---------------------------
+Las consultas se escribieron usando los nombres reales del resumen del
+modelo relacional del proyecto:
+
+municipio, zona, productor, cliente, categoria, unidad_medida,
+producto, producto_fresco, producto_procesado, oferta, lote,
+tipo_certificacion, entidad_certificadora, certificacion, pedido,
+detalle_pedido y envio.
+
+Se usan identificadores en snake_case, por ejemplo id_producto.
+No se deben escribir nombres camelCase como idProducto.
+
+Antes de ejecutar las consultas:
+- Crea las 17 tablas.
+- Inserta datos de prueba.
+- Comprueba los valores que realmente utilizaste en las columnas estado.
+- Cambia los identificadores de ejemplo y las fechas por datos existentes.
+
+====================================================================
+PARTE 1. PREPARAR DBEAVER
+====================================================================
+
+PASO 1. Abrir la conexion PostgreSQL
+
+1. Abre DBeaver.
+2. En el panel Database Navigator, localiza tu conexion PostgreSQL.
+3. Si todavia no existe:
+   a. Selecciona Database > New Database Connection.
+   b. Busca PostgreSQL y selecciona Next.
+   c. Escribe Host, Port, Database, Username y Password.
+   d. El puerto habitual de PostgreSQL es 5432, salvo que lo hayas cambiado.
+   e. Pulsa Test Connection.
+   f. Si la prueba es correcta, pulsa Finish.
+4. Haz doble clic sobre la conexion para conectarte.
+
+PASO 2. Comprobar que estas en la base de datos correcta
+
+1. Abre un editor SQL:
+   - Clic derecho sobre la conexion o la base de datos.
+   - Selecciona SQL Editor > New SQL Script.
+2. Ejecuta:
+
+   SELECT current_database(), current_schema();
+
+3. Comprueba que el nombre de la base de datos sea el de tu proyecto.
+4. Si las tablas estan en el esquema public, puedes comprobarlas con:
+
+   SELECT table_name
+   FROM information_schema.tables
+   WHERE table_schema = 'public'
+   ORDER BY table_name;
+
+PASO 3. Crear un archivo para las consultas
+
+1. En el editor SQL nuevo, pega las consultas de este documento.
+2. Guarda el archivo con Ctrl + S.
+3. Usa un nombre claro, por ejemplo:
+
+   consultas_requeridas.sql
+
+4. Puedes guardar el archivo dentro de una carpeta del proyecto llamada
+   SQL/Consultas.
+5. Es recomendable mantener otro archivo separado para la creacion de
+   tablas y otro para los INSERT de datos.
+
+PASO 4. Ejecutar una consulta
+
+1. Coloca el cursor dentro de la consulta que deseas ejecutar.
+2. Ejecuta con Ctrl + Enter.
+3. DBeaver mostrara el resultado en una pestaña o panel inferior,
+   normalmente llamado Results.
+4. Revisa las columnas y filas devueltas.
+5. Para ejecutar todas las sentencias del archivo, utiliza
+   Execute SQL Script (habitualmente Alt + X). Es preferible ejecutar
+   individualmente las consultas mientras las estas probando.
+
+Consejo:
+Cada consulta termina con punto y coma (;). Si ejecutas con Ctrl + Enter,
+deja el cursor dentro de la consulta que deseas probar.
+
+PASO 5. Guardar y organizar las consultas
+
+Puedes guardar las 15 consultas en un solo archivo .sql, separadas por
+comentarios, como se muestran en la Parte 2.
+
+Tambien puedes crear un archivo por consulta:
+01_productos_disponibles.sql
+02_productos_por_productor.sql
+03_productores_por_producto.sql
+...
+15_productos_nunca_vendidos.sql
+
+Para el proyecto, recomiendo un unico archivo consultas_requeridas.sql
+con las consultas numeradas y comentadas. Es mas facil de entregar y revisar.
+
+PASO 6. Obtener pantallazos para el informe
+
+Para cada consulta:
+
+1. Ejecuta la consulta.
+2. Comprueba que el resultado sea coherente con los datos insertados.
+3. Ajusta el ancho de las columnas para que se lean los nombres completos.
+4. Deja visible la consulta y su resultado, si el espacio de pantalla lo permite.
+5. Toma el pantallazo.
+6. Inserta la imagen debajo de la consulta correspondiente en el informe.
+7. Conserva el archivo .sql editable; el pantallazo no lo sustituye.
+
+Si una consulta devuelve cero filas, revisa primero si los datos de prueba
+incluyen el caso que se desea demostrar. Un resultado vacio puede ser
+correcto, pero el conjunto de datos debe permitir evidenciar los casos
+importantes del sistema.
+
+====================================================================
+PARTE 2. LAS 15 CONSULTAS SQL
+====================================================================
+
+NOTAS PARA LOS EJEMPLOS
+-----------------------
+- Los valores numericos 1, 2, etc. son identificadores de ejemplo.
+  Sustituyelos por identificadores que existan en tus datos.
+- Los textos de estado se comparan con LOWER() para no depender de
+  mayusculas/minusculas.
+- La consulta 4 busca un tipo de certificacion cuyo nombre contenga
+  "org". Si en tipo_certificacion usaste otro nombre, ajusta ese filtro.
+- La consulta 5 considera "proximas a vencer" las certificaciones que
+  vencen desde hoy hasta los siguientes 30 dias. Puedes cambiar el plazo.
+- Las consultas de ventas excluyen pedidos cancelados. Si tu criterio
+  academico es incluirlos, elimina esa condicion.
+- Las consultas 1 a 3 consideran ofertas disponibles. Si deseas mostrar
+  tambien ofertas inactivas, elimina el filtro correspondiente.
+
+--------------------------------------------------------------------
+CONSULTA 1. Productos disponibles de una categoria
+--------------------------------------------------------------------
+
+Objetivo:
+Listar productos activos de una categoria que tengan una oferta
+disponible y al menos un lote con existencias.
+
+Cambia 'Verduras' por una categoria que exista en tu tabla categoria.
+
+SELECT DISTINCT
+    p.id_producto,
+    p.nombre AS producto,
+    c.nombre AS categoria,
+    um.nombre AS unidad_medida
+FROM producto AS p
+INNER JOIN categoria AS c
+    ON c.id_categoria = p.id_categoria
+INNER JOIN unidad_medida AS um
+    ON um.id_unidad = p.id_unidad
+INNER JOIN oferta AS o
+    ON o.id_producto = p.id_producto
+INNER JOIN lote AS l
+    ON l.id_oferta = o.id_oferta
+WHERE c.nombre = 'Verduras'
+  AND LOWER(p.estado) = 'activo'
+  AND LOWER(o.estado) = 'disponible'
+  AND LOWER(l.estado) = 'disponible'
+  AND l.cantidad_disponible > 0
+ORDER BY p.nombre;
+
+--------------------------------------------------------------------
+CONSULTA 2. Productos ofrecidos por un productor determinado
+--------------------------------------------------------------------
+
+Objetivo:
+Consultar los productos que ofrece un productor.
+
+Cambia 1 por un id_productor existente.
+
+SELECT
+    pr.id_productor,
+    pr.nombre AS productor,
+    p.id_producto,
+    p.nombre AS producto,
+    o.precio,
+    o.procedencia,
+    o.fecha_inicio,
+    o.estado AS estado_oferta
+FROM productor AS pr
+INNER JOIN oferta AS o
+    ON o.id_productor = pr.id_productor
+INNER JOIN producto AS p
+    ON p.id_producto = o.id_producto
+WHERE pr.id_productor = 1
+  AND LOWER(o.estado) = 'disponible'
+ORDER BY p.nombre;
+
+--------------------------------------------------------------------
+CONSULTA 3. Productores que ofrecen un producto determinado
+--------------------------------------------------------------------
+
+Objetivo:
+Consultar los productores que comercializan un producto concreto.
+
+Cambia 1 por un id_producto existente.
+
+SELECT
+    p.id_producto,
+    p.nombre AS producto,
+    pr.id_productor,
+    pr.nombre AS productor,
+    pr.telefono,
+    pr.correo,
+    o.precio,
+    o.procedencia
+FROM producto AS p
+INNER JOIN oferta AS o
+    ON o.id_producto = p.id_producto
+INNER JOIN productor AS pr
+    ON pr.id_productor = o.id_productor
+WHERE p.id_producto = 1
+  AND LOWER(o.estado) = 'disponible'
+ORDER BY pr.nombre;
+
+--------------------------------------------------------------------
+CONSULTA 4. Productos con certificacion organica vigente
+--------------------------------------------------------------------
+
+Objetivo:
+Encontrar productos que tengan una certificacion organica vigente
+directamente o que sean ofrecidos por un productor con certificacion
+organica vigente.
+
+Se consideran vigentes las certificaciones cuyo estado sea "Vigente",
+cuya fecha de expedicion ya haya llegado y cuya fecha de vencimiento
+sea nula o no haya pasado.
+
+SELECT
+    p.id_producto,
+    p.nombre AS producto
+FROM producto AS p
+WHERE
+    EXISTS (
+        SELECT 1
+        FROM certificacion AS c
+        INNER JOIN tipo_certificacion AS tc
+            ON tc.id_tipo_certificacion = c.id_tipo_certificacion
+        WHERE c.id_producto = p.id_producto
+          AND LOWER(tc.nombre) LIKE '%org%'
+          AND LOWER(c.estado) = 'vigente'
+          AND c.fecha_expedicion <= CURRENT_DATE
+          AND (
+              c.fecha_vencimiento IS NULL
+              OR c.fecha_vencimiento >= CURRENT_DATE
+          )
+    )
+    OR EXISTS (
+        SELECT 1
+        FROM oferta AS o
+        INNER JOIN certificacion AS c
+            ON c.id_productor = o.id_productor
+        INNER JOIN tipo_certificacion AS tc
+            ON tc.id_tipo_certificacion = c.id_tipo_certificacion
+        WHERE o.id_producto = p.id_producto
+          AND LOWER(tc.nombre) LIKE '%org%'
+          AND LOWER(c.estado) = 'vigente'
+          AND c.fecha_expedicion <= CURRENT_DATE
+          AND (
+              c.fecha_vencimiento IS NULL
+              OR c.fecha_vencimiento >= CURRENT_DATE
+          )
+    )
+ORDER BY p.nombre;
+
+Nota:
+El esquema permite certificar productores o productos de forma
+independiente. Por eso se contemplan ambos casos. Si el nombre del tipo
+de certificacion es exactamente 'Produccion organica', puedes reemplazar
+el filtro LIKE por una comparacion exacta.
+
+--------------------------------------------------------------------
+CONSULTA 5. Certificaciones proximas a vencer
+--------------------------------------------------------------------
+
+Objetivo:
+Mostrar las certificaciones vigentes que vencen en los proximos 30 dias,
+indicando si certifican a un productor o a un producto.
+
+SELECT
+    c.id_certificacion,
+    tc.nombre AS tipo_certificacion,
+    ec.nombre AS entidad_certificadora,
+    pr.nombre AS productor_certificado,
+    p.nombre AS producto_certificado,
+    c.codigo_certificado,
+    c.fecha_vencimiento,
+    c.fecha_vencimiento - CURRENT_DATE AS dias_para_vencer
+FROM certificacion AS c
+INNER JOIN tipo_certificacion AS tc
+    ON tc.id_tipo_certificacion = c.id_tipo_certificacion
+INNER JOIN entidad_certificadora AS ec
+    ON ec.id_entidad_certificadora = c.id_entidad_certificadora
+LEFT JOIN productor AS pr
+    ON pr.id_productor = c.id_productor
+LEFT JOIN producto AS p
+    ON p.id_producto = c.id_producto
+WHERE LOWER(c.estado) = 'vigente'
+  AND c.fecha_vencimiento BETWEEN CURRENT_DATE AND CURRENT_DATE + 30
+ORDER BY c.fecha_vencimiento;
+
+--------------------------------------------------------------------
+CONSULTA 6. Historial de pedidos de un cliente
+--------------------------------------------------------------------
+
+Objetivo:
+Listar los pedidos realizados por un cliente y calcular el total de
+cada pedido a partir de sus detalles.
+
+Cambia 1 por un id_cliente existente.
+
+SELECT
+    cl.id_cliente,
+    cl.nombre,
+    cl.apellidos,
+    pe.id_pedido,
+    pe.fecha_pedido,
+    pe.estado,
+    pe.tipo_entrega,
+    COALESCE(
+        SUM(dp.cantidad * dp.precio_unitario),
+        0
+    ) AS total_pedido
+FROM cliente AS cl
+INNER JOIN pedido AS pe
+    ON pe.id_cliente = cl.id_cliente
+LEFT JOIN detalle_pedido AS dp
+    ON dp.id_pedido = pe.id_pedido
+WHERE cl.id_cliente = 1
+GROUP BY
+    cl.id_cliente,
+    cl.nombre,
+    cl.apellidos,
+    pe.id_pedido,
+    pe.fecha_pedido,
+    pe.estado,
+    pe.tipo_entrega
+ORDER BY pe.fecha_pedido DESC;
+
+--------------------------------------------------------------------
+CONSULTA 7. Productos incluidos en un pedido determinado
+--------------------------------------------------------------------
+
+Objetivo:
+Mostrar los productos y lotes incluidos en un pedido, junto con la
+cantidad, el precio aplicado y el subtotal de cada linea.
+
+Cambia 1 por un id_pedido existente.
+
+SELECT
+    pe.id_pedido,
+    l.id_lote,
+    p.nombre AS producto,
+    pr.nombre AS productor,
+    dp.cantidad,
+    dp.precio_unitario,
+    dp.cantidad * dp.precio_unitario AS subtotal
+FROM pedido AS pe
+INNER JOIN detalle_pedido AS dp
+    ON dp.id_pedido = pe.id_pedido
+INNER JOIN lote AS l
+    ON l.id_lote = dp.id_lote
+INNER JOIN oferta AS o
+    ON o.id_oferta = l.id_oferta
+INNER JOIN producto AS p
+    ON p.id_producto = o.id_producto
+INNER JOIN productor AS pr
+    ON pr.id_productor = o.id_productor
+WHERE pe.id_pedido = 1
+ORDER BY p.nombre;
+
+--------------------------------------------------------------------
+CONSULTA 8. Valor total de los pedidos realizados durante un periodo
+--------------------------------------------------------------------
+
+Objetivo:
+Calcular el valor acumulado de los pedidos dentro de un intervalo.
+El ejemplo utiliza enero de 2026. Cambia las fechas para el periodo
+que necesites.
+
+Se utiliza un limite final exclusivo para incluir correctamente todos
+los pedidos del ultimo dia del intervalo.
+
+SELECT
+    COALESCE(SUM(t.total_pedido), 0) AS total_ventas_periodo
+FROM (
+    SELECT
+        pe.id_pedido,
+        SUM(dp.cantidad * dp.precio_unitario) AS total_pedido
+    FROM pedido AS pe
+    INNER JOIN detalle_pedido AS dp
+        ON dp.id_pedido = pe.id_pedido
+    WHERE pe.fecha_pedido >= TIMESTAMPTZ '2026-01-01 00:00:00-05'
+      AND pe.fecha_pedido <  TIMESTAMPTZ '2026-02-01 00:00:00-05'
+      AND LOWER(pe.estado) <> 'cancelado'
+    GROUP BY pe.id_pedido
+) AS t;
+
+--------------------------------------------------------------------
+CONSULTA 9. Productos mas vendidos
+--------------------------------------------------------------------
+
+Objetivo:
+Ordenar los productos por la cantidad total vendida.
+
+Se excluyen pedidos cancelados.
+
+SELECT
+    p.id_producto,
+    p.nombre AS producto,
+    SUM(dp.cantidad) AS cantidad_total_vendida,
+    SUM(dp.cantidad * dp.precio_unitario) AS valor_total_vendido
+FROM producto AS p
+INNER JOIN oferta AS o
+    ON o.id_producto = p.id_producto
+INNER JOIN lote AS l
+    ON l.id_oferta = o.id_oferta
+INNER JOIN detalle_pedido AS dp
+    ON dp.id_lote = l.id_lote
+INNER JOIN pedido AS pe
+    ON pe.id_pedido = dp.id_pedido
+WHERE LOWER(pe.estado) <> 'cancelado'
+GROUP BY p.id_producto, p.nombre
+ORDER BY cantidad_total_vendida DESC
+LIMIT 10;
+
+--------------------------------------------------------------------
+CONSULTA 10. Productores con mayor cantidad de productos comercializados
+--------------------------------------------------------------------
+
+Objetivo:
+Contar cuantos productos distintos ofrece cada productor.
+Se incluyen productores sin ofertas para que tambien aparezcan con cero.
+
+SELECT
+    pr.id_productor,
+    pr.nombre AS productor,
+    COUNT(DISTINCT o.id_producto) AS cantidad_productos
+FROM productor AS pr
+LEFT JOIN oferta AS o
+    ON o.id_productor = pr.id_productor
+   AND LOWER(o.estado) = 'disponible'
+GROUP BY pr.id_productor, pr.nombre
+ORDER BY cantidad_productos DESC, pr.nombre;
+
+--------------------------------------------------------------------
+CONSULTA 11. Clientes que todavia no han realizado pedidos
+--------------------------------------------------------------------
+
+Objetivo:
+Identificar clientes para los cuales no existe ningun pedido.
+
+SELECT
+    cl.id_cliente,
+    cl.nombre,
+    cl.apellidos,
+    cl.correo,
+    cl.telefono
+FROM cliente AS cl
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM pedido AS pe
+    WHERE pe.id_cliente = cl.id_cliente
+)
+ORDER BY cl.apellidos, cl.nombre;
+
+--------------------------------------------------------------------
+CONSULTA 12. Pedidos que aun no han sido entregados
+--------------------------------------------------------------------
+
+Objetivo:
+Listar pedidos a domicilio que no tienen envio registrado o cuyo envio
+todavia no aparece como entregado. Se excluyen pedidos cancelados.
+
+SELECT
+    pe.id_pedido,
+    pe.fecha_pedido,
+    cl.nombre,
+    cl.apellidos,
+    pe.estado AS estado_pedido,
+    e.estado AS estado_envio,
+    e.fecha_programada,
+    e.fecha_efectiva
+FROM pedido AS pe
+INNER JOIN cliente AS cl
+    ON cl.id_cliente = pe.id_cliente
+LEFT JOIN envio AS e
+    ON e.id_pedido = pe.id_pedido
+WHERE LOWER(pe.tipo_entrega) = 'domicilio'
+  AND LOWER(pe.estado) <> 'cancelado'
+  AND (
+      e.id_envio IS NULL
+      OR LOWER(e.estado) <> 'entregado'
+  )
+ORDER BY pe.fecha_pedido;
+
+--------------------------------------------------------------------
+CONSULTA 13. Estadisticas de ventas por categoria
+--------------------------------------------------------------------
+
+Objetivo:
+Agrupar las ventas por categoria y calcular cantidad vendida, numero
+de pedidos y valor vendido.
+
+Se excluyen pedidos cancelados.
+
+SELECT
+    ca.id_categoria,
+    ca.nombre AS categoria,
+    SUM(dp.cantidad) AS cantidad_vendida,
+    COUNT(DISTINCT pe.id_pedido) AS numero_pedidos,
+    SUM(dp.cantidad * dp.precio_unitario) AS valor_vendido
+FROM categoria AS ca
+INNER JOIN producto AS p
+    ON p.id_categoria = ca.id_categoria
+INNER JOIN oferta AS o
+    ON o.id_producto = p.id_producto
+INNER JOIN lote AS l
+    ON l.id_oferta = o.id_oferta
+INNER JOIN detalle_pedido AS dp
+    ON dp.id_lote = l.id_lote
+INNER JOIN pedido AS pe
+    ON pe.id_pedido = dp.id_pedido
+WHERE LOWER(pe.estado) <> 'cancelado'
+GROUP BY ca.id_categoria, ca.nombre
+ORDER BY valor_vendido DESC;
+
+--------------------------------------------------------------------
+CONSULTA 14. Clientes que compraron a todos los productores de una zona
+--------------------------------------------------------------------
+
+Objetivo:
+Encontrar los clientes que han comprado al menos un producto de cada
+productor perteneciente a una zona determinada.
+
+Cambia 1 por el id_zona que quieras consultar.
+
+La consulta utiliza doble NOT EXISTS, tecnica conocida como division
+relacional: busca clientes para los que no exista un productor de la zona
+del cual no hayan comprado.
+
+SELECT
+    cl.id_cliente,
+    cl.nombre,
+    cl.apellidos
+FROM cliente AS cl
+WHERE EXISTS (
+    SELECT 1
+    FROM productor AS pr_zona
+    WHERE pr_zona.id_zona = 1
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM productor AS pr
+    WHERE pr.id_zona = 1
+      AND NOT EXISTS (
+          SELECT 1
+          FROM pedido AS pe
+          INNER JOIN detalle_pedido AS dp
+              ON dp.id_pedido = pe.id_pedido
+          INNER JOIN lote AS l
+              ON l.id_lote = dp.id_lote
+          INNER JOIN oferta AS o
+              ON o.id_oferta = l.id_oferta
+          WHERE pe.id_cliente = cl.id_cliente
+            AND o.id_productor = pr.id_productor
+            AND LOWER(pe.estado) <> 'cancelado'
+      )
+)
+ORDER BY cl.apellidos, cl.nombre;
+
+Nota:
+La consulta considera todos los productores registrados en la zona.
+Si solo deben contarse productores activos, agrega
+AND LOWER(pr.estado) = 'activo' en la subconsulta de productores.
+
+--------------------------------------------------------------------
+CONSULTA 15. Productos que nunca han sido incluidos en un pedido
+--------------------------------------------------------------------
+
+Objetivo:
+Encontrar productos para los que no existe ningun detalle de pedido
+asociado a sus lotes y ofertas.
+
+SELECT
+    p.id_producto,
+    p.nombre,
+    p.estado
+FROM producto AS p
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM oferta AS o
+    INNER JOIN lote AS l
+        ON l.id_oferta = o.id_oferta
+    INNER JOIN detalle_pedido AS dp
+        ON dp.id_lote = l.id_lote
+    WHERE o.id_producto = p.id_producto
+)
+ORDER BY p.nombre;
+
+====================================================================
+PARTE 3. COMO PRESENTARLAS EN EL INFORME
+====================================================================
+
+Para cada consulta, utiliza esta estructura:
+
+CONSULTA N. Nombre de la consulta
+
+Objetivo:
+Explica brevemente que informacion se desea obtener.
+
+Sentencia SQL:
+Pega la consulta SQL editable.
+
+Resultado:
+Inserta un pantallazo de la cuadricula de resultados de DBeaver.
+
+Interpretacion:
+Explica en una o dos frases que muestra el resultado y como responde
+al requerimiento.
+
+Recomendaciones:
+- No insertes solo el pantallazo: conserva tambien la sentencia SQL como
+  texto editable en el documento.
+- Numera las consultas del 1 al 15 igual que en el enunciado.
+- Comprueba que los datos de prueba permitan obtener resultados utiles.
+- Para consultas parametrizadas por identificador, utiliza IDs existentes.
+- Para fechas, utiliza periodos donde realmente existan pedidos.
+- Si una consulta no devuelve filas, revisa si el caso esta representado
+  en los datos insertados antes de concluir que la consulta esta mal.
+
+====================================================================
+PARTE 4. ORGANIZACION DE ARCHIVOS RECOMENDADA
+====================================================================
+
+Proyecto/
+|
++-- SQL/
+|   +-- 01_creacion_tablas.sql
+|   +-- 02_insercion_datos.sql
+|   +-- 03_consultas_requeridas.sql
+|   +-- 04_consultas_adicionales.sql
+|
++-- Informe/
+|   +-- informe.tex
+|   +-- capturas_consultas/
+|       +-- consulta_01.png
+|       +-- consulta_02.png
+|       +-- ...
+|       +-- consulta_15.png
+|
++-- BaseDatos/
+    +-- plataforma_organica.sql
+
+Para entregar la base de datos completa, realiza tambien una exportacion
+SQL que incluya estructura y datos. El archivo de consultas por si solo
+no sustituye esa exportacion.
+
+====================================================================
+FUENTE Y ALCANCE
+====================================================================
+
+Esquema utilizado:
+resumen_17_tablas_postgresql.txt
+
+Las consultas se construyeron a partir de las tablas, atributos y
+relaciones definidos en ese esquema. Algunos criterios operativos
+(estado de disponibilidad, nombre exacto de la certificacion organica,
+plazo de proximidad al vencimiento y tratamiento de pedidos cancelados)
+son supuestos de consulta y deben ajustarse a los valores reales que
+se inserten en la base de datos.
