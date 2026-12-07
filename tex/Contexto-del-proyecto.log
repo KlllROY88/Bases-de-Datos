@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  6 DEC 2026 23:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  7 DEC 2026 01:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1093,7 +1093,7 @@ Package hyperref Info: Link coloring ON on input line 179.
 \@outlinefile=\write4
 \openout4 = `Contexto-del-proyecto.out'.
 
-<logoUnal.jpg, id=7, 396.48125pt x 507.8975pt>
+<logoUnal.jpg, id=123, 396.48125pt x 507.8975pt>
 File: logoUnal.jpg Graphic file (type jpg)
 <use logoUnal.jpg>
 Package pdftex.def Info: logoUnal.jpg  used on input line 192.
@@ -1107,10 +1107,10 @@ LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
 /enc/dvips/lm/lm-ec.enc} <./logoUnal.jpg>]
-<CHEN.png, id=17, 1572.87625pt x 2148.025pt>
+<CHEN.png, id=133, 1572.87625pt x 2148.025pt>
 File: CHEN.png Graphic file (type png)
 <use CHEN.png>
-Package pdftex.def Info: CHEN.png  used on input line 263.
+Package pdftex.def Info: CHEN.png  used on input line 240.
 (pdftex.def)             Requested size: 472.03123pt x 644.6419pt.
 
 Overfull \vbox (15.53568pt too high) has occurred while \output is active []
@@ -1120,8 +1120,205 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.267 	
-        [1 <./CHEN.png>] (./Contexto-del-proyecto.aux
+l.244 	
+        [1 <./CHEN.png>]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
+66.
+ (/usr/share/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 2
+69.
+
+(/usr/share/texmf-dist/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2
+69.
+
+(/usr/share/texmf-dist/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+269.
+
+(/usr/share/texmf-dist/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+269.
+
+(/usr/share/texmf-dist/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 269.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 269.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 269.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 269
+.
+
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(/usr/share/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 269
+.
+
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(/usr/share/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+Overfull \hbox (39.7432pt too wide) in paragraph at lines 303--304
+[]\T1/lmtt/m/n/10.95 Productor($[]$, tipoDocumento, numeroDocumento, nombre, te
+lefono, correo,
+ []
+
+[2{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf-dist/fo
+nts/enc/dvips/lm/lm-mathit.enc}]
+Overfull \hbox (33.99446pt too wide) in paragraph at lines 319--320
+[]\T1/lmtt/m/n/10.95 Cliente($[]$, tipoDocumento, numeroDocumento, nombre, apel
+lidos, telefono,
+ []
+
+
+Overfull \hbox (1.22668pt too wide) in paragraph at lines 380--381
+[]\T1/lmtt/m/n/10.95 ProductoFresco($[]$, tiempoConservacion, condicionesAlmace
+namiento) 
+ []
+
+[3]
+Overfull \hbox (45.49193pt too wide) in paragraph at lines 414--415
+[]\T1/lmtt/m/n/10.95 Oferta($[]$, precio, procedencia, fechaInicio, fechaFin, e
+stado, idProductor,
+ []
+
+
+Overfull \hbox (10.99953pt too wide) in paragraph at lines 441--442
+[]\T1/lmtt/m/n/10.95 Lote($[]$, codigoLote, cantidadInicial, cantidadDisponible
+, fechaCosecha,
+ []
+
+[4]
+Overfull \hbox (5.2508pt too wide) in paragraph at lines 473--474
+[]\T1/lmtt/m/n/10.95 EntidadCertificadora($[]$, nombre, identificacion, pais,
+ []
+
+
+Overfull \hbox (62.73813pt too wide) in paragraph at lines 492--493
+[]\T1/lmtt/m/n/10.95 Certificacion($[]$, codigoCertificado, fechaExpedicion, fe
+chaVencimiento,
+ []
+
+
+Overfull \hbox (24.22162pt too wide) in paragraph at lines 492--493
+\T1/lmtt/m/n/10.95 estado, idTipoCertificacion, idEntidadCertificadora, idProdu
+ctor, idProducto) 
+ []
+
+[5]
+Overfull \hbox (62.73813pt too wide) in paragraph at lines 524--525
+[]\T1/lmtt/m/n/10.95 Pedido($[]$, fechaPedido, estado, tipoEntrega, observacion
+es, motivoCancelacion,
+ []
+
+[6{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/share/texmf-dis
+t/fonts/enc/dvips/lm/lm-mathsy.enc}]
+Overfull \hbox (85.73306pt too wide) in paragraph at lines 591--592
+[]\T1/lmtt/m/n/10.95 Envio($[]$, direccionEntrega, fechaProgramada, fechaEfecti
+va, estado, transportadora,
+ []
+
+[7] [8
+
+]
+Overfull \hbox (14.13034pt too wide) in paragraph at lines 744--748
+[]\T1/lmr/bx/n/10.95 (-20) Productor y Clien-te: \T1/lmr/m/n/10.95 (-20) cuan-d
+o se uti-li-za la lla-ve can-di-da-ta \T1/lmtt/m/n/10.95 (tipoDocumento, numero
+Documento)\T1/lmr/m/n/10.95 (-20) ,
+ []
+
+[9] [10]
+Overfull \hbox (5.97166pt too wide) in paragraph at lines 848--853
+[]\T1/lmr/m/n/10.95 (-20) En el mo-de-lo ini-cial, tan-to \T1/lmr/m/it/10.95 (-
+20) Zo-na \T1/lmr/m/n/10.95 (-20) co-mo \T1/lmr/m/it/10.95 (-20) En-vio \T1/lmr
+/m/n/10.95 (-20) al-ma-ce-na-ban los atri-bu-tos \T1/lmtt/m/n/10.95 municipio \
+T1/lmr/m/n/10.95 (-20) y \T1/lmtt/m/n/10.95 departamento\T1/lmr/m/n/10.95 (-20)
+ .
+ []
+
+[11]
+Overfull \hbox (35.03212pt too wide) in paragraph at lines 918--920
+[]\T1/lmtt/m/n/10.95 Productor\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 (idP
+roductor PK, tipoDocumento, numeroDocumento, nombre, telefono, correo,
+ []
+
+
+Overfull \hbox (29.28339pt too wide) in paragraph at lines 920--922
+[]\T1/lmtt/m/n/10.95 Cliente\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 (idCli
+ente PK, tipoDocumento, numeroDocumento, nombre, apellidos, telefono,
+ []
+
+
+Overfull \hbox (3.4141pt too wide) in paragraph at lines 926--928
+[]\T1/lmtt/m/n/10.95 Producto\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 (idPr
+oducto PK, nombre, descripcion, estado, idCategoria FK, idUnidad
+ []
+
+
+Overfull \hbox (15.76807pt too wide) in paragraph at lines 928--930
+[]\T1/lmtt/m/n/10.95 ProductoFresco\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95
+ (idProducto PK/FK, tiempoConservacion, condicionesAlmacenamiento)\T1/lmr/m/n/1
+0.95 (-20) . 
+ []
+
+
+Overfull \hbox (37.61905pt too wide) in paragraph at lines 932--934
+[]\T1/lmtt/m/n/10.95 Oferta\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 (idOfer
+ta PK, precio, procedencia, fechaInicio, fechaFin, estado, idProductor
+ []
+
+
+Overfull \hbox (17.78592pt too wide) in paragraph at lines 934--936
+[]\T1/lmtt/m/n/10.95 Lote\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 (idLote P
+K, codigoLote, cantidadInicial, cantidadDisponible, fechas, estado,
+ []
+
+
+Overfull \hbox (0.53972pt too wide) in paragraph at lines 938--940
+[]\T1/lmtt/m/n/10.95 EntidadCertificadora\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n
+/10.95 (idEntidadCertificadora PK, nombre, identificacion, pais,
+ []
+
+
+Overfull \hbox (66.65016pt too wide) in paragraph at lines 940--942
+[]\T1/lmtt/m/n/10.95 Certificacion\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 
+(idCertificacion PK, codigoCertificado, fechas, estado, idTipoCertificacion
+ []
+
+[12]
+Overfull \hbox (58.02705pt too wide) in paragraph at lines 942--944
+[]\T1/lmtt/m/n/10.95 Pedido\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 (idPedi
+do PK, fechaPedido, estado, tipoEntrega, observaciones, motivoCancelacion,
+ []
+
+
+Overfull \hbox (52.27832pt too wide) in paragraph at lines 946--948
+[]\T1/lmtt/m/n/10.95 Envio\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 (idEnvio
+ PK, direccionEntrega, fechas, estado, transportadora, codigoSeguimiento,
+ []
+
+[13] (./Contexto-del-proyecto.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1133,24 +1330,39 @@ L3 programming layer <2026-01-19>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package rerunfilecheck Info: File `Contexto-del-proyecto.out' has not changed.
-(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+
+Package rerunfilecheck Warning: File `Contexto-del-proyecto.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `Contexto-del-proyecto.out':
+(rerunfilecheck)             Before: BD2ABB70263A8BF08D7AE7CB21CD8315;5563
+(rerunfilecheck)             After:  F854F1930DD6006FAD16D42E5D8267FE;5389.
  ) 
 Here is how much of TeX's memory you used:
- 39249 strings out of 469453
- 864971 string characters out of 5469036
- 1451408 words of memory out of 5000000
- 67318 multiletter control sequences out of 15000+600000
- 654267 words of font info for 66 fonts, out of 8000000 for 9000
+ 39715 strings out of 469453
+ 872539 string characters out of 5469036
+ 1458407 words of memory out of 5000000
+ 67544 multiletter control sequences out of 15000+600000
+ 686222 words of font info for 153 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
- 84i,12n,94p,1018b,545s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf-dis
-t/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/lm
-/lmr10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr12.pfb>
-Output written on Contexto-del-proyecto.pdf (2 pages, 581880 bytes).
+ 84i,12n,94p,1018b,624s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{subsection.2.9} has been referenced but does not ex
+ist, replaced by a fixed one
+
+</usr/share/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf-dist/
+fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/lm/l
+mex10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/share/t
+exmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf-dist/fonts/type1/pu
+blic/lm/lmr10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/
+share/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf-dist/fonts/ty
+pe1/public/lm/lmri10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmsy10.pf
+b></usr/share/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on Contexto-del-proyecto.pdf (14 pages, 712500 bytes).
 PDF statistics:
- 45 PDF objects out of 1000 (max. 8388607)
- 29 compressed objects within 1 object stream
- 3 named destinations out of 1000 (max. 500000)
- 16407 words of extra memory for PDF output out of 17280 (max. 10000000)
+ 288 PDF objects out of 1000 (max. 8388607)
+ 243 compressed objects within 3 object streams
+ 62 named destinations out of 1000 (max. 500000)
+ 31487 words of extra memory for PDF output out of 35830 (max. 10000000)
 

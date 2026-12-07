@@ -189,8 +189,8 @@ urlcolor=codekw
 		% Escudo institucional (opcional)
 		% Guarda escudo.png junto a main.tex y descomenta:
 		%
-		 \includegraphics[width=3cm]{logoUnal.jpg}
-		 \vspace{0.5cm}
+		\includegraphics[width=3cm]{logoUnal.jpg}
+		\vspace{0.5cm}
 		
 		\textbf{\Large UNIVERSIDAD NACIONAL DE COLOMBIA}\\
 		\textbf{Sede Manizales}
@@ -232,29 +232,6 @@ urlcolor=codekw
 	\end{titlepage}
 	
 	
-	% ----------------------------------------------------------------------------
-	% TABLA DE CONTENIDO E ÍNDICES
-	% ----------------------------------------------------------------------------
-	
-	% Descomentar los elementos que se necesiten
-	
-	% \pagenumbering{roman}
-	
-	% \tableofcontents
-	% \clearpage
-	
-	% \listoffigures
-	% \listoftables
-	% \lstlistoflistings
-	% \listofalgorithms
-	
-	% \clearpage
-	
-	
-	% ----------------------------------------------------------------------------
-	% CUERPO DEL DOCUMENTO
-	% ----------------------------------------------------------------------------
-	
 	\pagenumbering{arabic}
 	\setcounter{page}{1}
 	
@@ -264,5 +241,725 @@ urlcolor=codekw
 		\caption{Diagrama Chen}
 		\label{fig:grafo}
 	\end{figure}
+	
+	\section{Transformación del modelo entidad-relación al modelo relacional}
+	\label{sec:transformacion-relacional}
+	
+	Una vez establecido el modelo conceptual mediante la notación de Chen,
+	se procede a realizar su transformación al modelo relacional.
+	
+	\subsection{Transformación de las entidades y sus relaciones}
+	
+	A continuación, se presentan las tablas resultantes. En cada esquema
+	se subrayan los atributos que forman parte de la llave primaria y
+	se identifican explícitamente las referencias a otras tablas.
+	
+	\subsubsection{Municipio (incorporada durante el refinamiento)}
+	
+	Aunque \textit{Municipio} no aparece como entidad independiente en el
+	diagrama Chen original, se incorpora como catálogo geográfico para
+	centralizar los municipios utilizados tanto por las zonas de los
+	productores como por las direcciones de entrega.
+	
+	Como el nombre de un municipio puede repetirse en departamentos
+	diferentes, se utiliza un identificador propio y se propone la unicidad
+	de la combinación \texttt{(nombreMunicipio, departamento)}.
+	
+	\begin{quote}
+		\texttt{Municipio(\underline{idMunicipio}, nombreMunicipio, departamento)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idMunicipio}.
+	
+	\noindent\textbf{UNIQUE:} \texttt{(nombreMunicipio, departamento)}.
+	
+	\subsubsection{Zona}
+	
+	La entidad \textit{Zona} se transforma en una tabla que almacena la
+	información geográfica utilizada para clasificar a los productores.
+	La ubicación se referencia mediante \texttt{idMunicipio}, evitando
+	repetir el nombre del municipio y del departamento en cada zona.
+	
+	\begin{quote}
+		\texttt{Zona(\underline{idZona}, nombre, descripcion, idMunicipio)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idZona}.
+	
+	\noindent\textbf{FK:} \texttt{idMunicipio} referencia a
+	\texttt{Municipio(idMunicipio)} y es obligatoria.
+	
+	\subsubsection{Productor}
+	
+	La entidad \textit{Productor} participa en una relación $1:N$
+	con \textit{Zona}, debido a que una zona puede contener varios
+	productores, mientras que cada productor pertenece a una única zona.
+	Por consiguiente, se incorpora \texttt{idZona} como llave foránea
+	obligatoria en la tabla \textit{Productor}.
+	
+	\begin{quote}
+		\texttt{Productor(\underline{idProductor}, tipoDocumento,
+			numeroDocumento, nombre, telefono, correo, direccion, fechaRegistro,
+			estado, idZona)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idProductor}.
+	
+	\noindent\textbf{FK:} \texttt{idZona} referencia a
+	\texttt{Zona(idZona)}.
+	
+	\subsubsection{Cliente}
+	
+	La entidad \textit{Cliente} se transforma en una tabla que conserva
+	la información de identificación y contacto de los compradores.
+	
+	\begin{quote}
+		\texttt{Cliente(\underline{idCliente}, tipoDocumento,
+			numeroDocumento, nombre, apellidos, telefono, correo, direccion,
+			fechaRegistro, estado)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idCliente}.
+	
+	\subsubsection{Categoria}
+	
+	La entidad \textit{Categoria} se transforma directamente en una
+	tabla que almacena las categorías comerciales de los productos.
+	
+	\begin{quote}
+		\texttt{Categoria(\underline{idCategoria}, nombre, descripcion, estado)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idCategoria}.
+	
+	\subsubsection{UnidadMedida}
+	
+	La entidad \textit{UnidadMedida} se transforma en una tabla que
+	permite estandarizar las unidades de comercialización.
+	
+	\begin{quote}
+		\texttt{UnidadMedida(\underline{idUnidad}, nombre, abreviatura,
+			tipoMagnitud)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idUnidad}.
+	
+	\subsubsection{Producto}
+	
+	Las relaciones entre \textit{Categoria} y \textit{Producto}, y entre
+	\textit{UnidadMedida} y \textit{Producto}, presentan cardinalidad
+	$1:N$. Cada producto pertenece a una categoría y tiene una unidad
+	de comercialización estándar. Por lo tanto, se incorporan ambas
+	llaves foráneas en la tabla \textit{Producto}.
+	
+	\begin{quote}
+		\texttt{Producto(\underline{idProducto}, nombre, descripcion,
+			estado, idCategoria, idUnidad)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idProducto}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idCategoria} referencia a
+		\texttt{Categoria(idCategoria)}.
+		\item \texttt{idUnidad} referencia a
+		\texttt{UnidadMedida(idUnidad)}.
+	\end{itemize}
+	
+	Ambas referencias son obligatorias.
+	
+	\subsubsection{ProductoFresco y ProductoProcesado}
+	
+	La entidad \textit{Producto} presenta una especialización total
+	y disjunta. Se adopta la estrategia de conservar la tabla del
+	supertipo y crear una tabla independiente para cada subtipo.
+	
+	\begin{quote}
+		\texttt{ProductoFresco(\underline{idProducto}, tiempoConservacion,
+			condicionesAlmacenamiento)}
+	\end{quote}
+	
+	\noindent\textbf{PK y FK:} \texttt{idProducto} referencia a
+	\texttt{Producto(idProducto)}.
+	
+	\begin{quote}
+		\texttt{ProductoProcesado(\underline{idProducto}, tipoProceso)}
+	\end{quote}
+	
+	\noindent\textbf{PK y FK:} \texttt{idProducto} referencia a
+	\texttt{Producto(idProducto)}.
+	
+	Cada producto debe aparecer exactamente en una de estas dos tablas.
+	Las llaves primarias y foráneas garantizan la correspondencia con
+	el supertipo, pero no garantizan por sí solas la totalidad ni la
+	disyunción de la especialización. Estas condiciones requieren
+	restricciones adicionales durante la implementación.
+	
+	
+	\subsubsection{Oferta}
+	
+	La entidad asociativa \textit{Oferta} surge del análisis de la
+	relación muchos a muchos entre \textit{Productor} y \textit{Producto}.
+	Debido a que posee atributos propios y participa en una relación
+	adicional con \textit{Lote}, fue representada como entidad desde
+	el modelo conceptual.
+	
+	Las relaciones de \textit{Oferta} con \textit{Productor} y
+	\textit{Producto} son de tipo $1:N$, por lo que se incorporan
+	las llaves foráneas correspondientes.
+	
+	\begin{quote}
+		\texttt{Oferta(\underline{idOferta}, precio, procedencia, fechaInicio,
+			fechaFin, estado, idProductor, idProducto)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idOferta}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idProductor} referencia a
+		\texttt{Productor(idProductor)}.
+		\item \texttt{idProducto} referencia a
+		\texttt{Producto(idProducto)}.
+	\end{itemize}
+	
+	Ambas referencias son obligatorias. De acuerdo con el alcance
+	establecido, se conserva una oferta por combinación de productor
+	y producto, por lo cual se propone la restricción
+	\texttt{UNIQUE(idProductor, idProducto)}.
+	
+	\subsubsection{Lote}
+	
+	La relación entre \textit{Oferta} y \textit{Lote} presenta
+	cardinalidad $1:N$. Una oferta puede disponer de varios lotes,
+	mientras que cada lote pertenece a una única oferta.
+	
+	\begin{quote}
+		\texttt{Lote(\underline{idLote}, codigoLote, cantidadInicial,
+			cantidadDisponible, fechaCosecha, fechaElaboracion, fechaVencimiento,
+			fechaRegistro, estado, idOferta)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idLote}.
+	
+	\noindent\textbf{FK:} \texttt{idOferta} referencia a
+	\texttt{Oferta(idOferta)} y es obligatoria.
+	
+	Las fechas aplicables dependen del subtipo de producto comercializado
+	en la oferta. Los lotes frescos requieren fecha de cosecha y los
+	procesados requieren fechas de elaboración y vencimiento.
+	
+	\subsubsection{TipoCertificacion}
+	
+	La entidad \textit{TipoCertificacion} se transforma directamente
+	en una tabla que contiene el catálogo de tipos de certificaciones.
+	
+	\begin{quote}
+		\texttt{TipoCertificacion(\underline{idTipoCertificacion}, nombre,
+			descripcion)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idTipoCertificacion}.
+	
+	\subsubsection{EntidadCertificadora}
+	
+	La entidad \textit{EntidadCertificadora} se transforma directamente
+	en una tabla que almacena las organizaciones encargadas de emitir
+	las certificaciones.
+	
+	\begin{quote}
+		\texttt{EntidadCertificadora(\underline{idEntidadCertificadora},
+			nombre, identificacion, pais, telefono, correo, sitioWeb)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idEntidadCertificadora}.
+	
+	\subsubsection{Certificacion}
+	
+	La entidad \textit{Certificacion} participa en relaciones $1:N$
+	con \textit{TipoCertificacion} y \textit{EntidadCertificadora}.
+	Cada certificación corresponde a un tipo y es emitida por una
+	única entidad certificadora. Por ello, se incorporan las dos
+	llaves foráneas obligatorias.
+	
+	Adicionalmente, una certificación puede corresponder a un productor
+	o a un producto, pero no a ambos de manera simultánea.
+	
+	\begin{quote}
+		\texttt{Certificacion(\underline{idCertificacion}, codigoCertificado,
+			fechaExpedicion, fechaVencimiento, estado, idTipoCertificacion,
+			idEntidadCertificadora, idProductor, idProducto)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idCertificacion}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idTipoCertificacion} referencia a
+		\texttt{TipoCertificacion(idTipoCertificacion)}.
+		\item \texttt{idEntidadCertificadora} referencia a
+		\texttt{EntidadCertificadora(idEntidadCertificadora)}.
+		\item \texttt{idProductor} referencia a
+		\texttt{Productor(idProductor)}.
+		\item \texttt{idProducto} referencia a
+		\texttt{Producto(idProducto)}.
+	\end{itemize}
+	
+	Las dos últimas llaves foráneas admiten valores nulos de manera
+	individual, pero están sujetas a una restricción de exclusión
+	(XOR): exactamente una debe tener un valor no nulo. De este modo,
+	las certificaciones de productores y productos se mantienen
+	independientes. Cada renovación se registra como una certificación
+	nueva para conservar el historial.
+	
+	\subsubsection{Pedido}
+	
+	La relación entre \textit{Cliente} y \textit{Pedido} presenta
+	cardinalidad $1:N$. Un cliente puede realizar varios pedidos
+	y cada pedido debe pertenecer a un único cliente.
+	
+	\begin{quote}
+		\texttt{Pedido(\underline{idPedido}, fechaPedido, estado, tipoEntrega,
+			observaciones, motivoCancelacion, idCliente)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idPedido}.
+	
+	\noindent\textbf{FK:} \texttt{idCliente} referencia a
+	\texttt{Cliente(idCliente)} y es obligatoria.
+	
+	El valor total del pedido se obtiene como un dato derivado de
+	sus detalles, por lo que no se almacena como una columna ordinaria.
+	
+	\subsubsection{DetallePedido}
+	
+	En el diagrama de Chen, \textit{DetallePedido} corresponde a una
+	relación $N:M$ entre \textit{Pedido} y \textit{Lote}. Un pedido
+	debe incluir uno o varios lotes, mientras que un lote puede
+	aparecer en distintos pedidos o en ninguno.
+	
+	Al transformar esta relación se crea una nueva tabla que contiene
+	las llaves primarias de las entidades participantes y los atributos
+	propios del rombo: \texttt{cantidad} y \texttt{precioUnitario}.
+	
+	\begin{quote}
+		\texttt{DetallePedido(\underline{idPedido}, \underline{idLote},
+			cantidad, precioUnitario)}
+	\end{quote}
+	
+	\noindent\textbf{PK compuesta:} \texttt{(idPedido, idLote)}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idPedido} referencia a \texttt{Pedido(idPedido)}.
+		\item \texttt{idLote} referencia a \texttt{Lote(idLote)}.
+	\end{itemize}
+	
+	Se adopta la regla de que un mismo lote aparece como máximo una
+	vez dentro de cada pedido; si se adquieren varias unidades del
+	mismo lote, estas se acumulan en el atributo \texttt{cantidad}.
+	Por tanto, no es necesario introducir un identificador artificial
+	para el detalle.
+	
+	El precio unitario corresponde al precio aplicado en el momento
+	de la compra, independientemente de los cambios posteriores en
+	el precio de la oferta. El valor total de un pedido se calcula
+	mediante la expresión:
+	
+	\[
+	\mathrm{TotalPedido} =
+	\sum_{i=1}^{n} \mathrm{cantidad}_{i}
+	\cdot \mathrm{precioUnitario}_{i}.
+	\]
+	
+	La participación mínima de un pedido en la relación requiere
+	una validación adicional, ya que las llaves foráneas por sí solas
+	no garantizan que todo pedido tenga al menos un detalle.
+	
+	\subsubsection{Envio}
+	
+	La relación entre \textit{Pedido} y \textit{Envio} es de tipo
+	uno a uno, con participación opcional del pedido. Cada envío
+	pertenece a un único pedido, y un pedido puede tener como máximo
+	un envío. La ubicación de entrega se referencia mediante el catálogo
+	\textit{Municipio}.
+	
+	\begin{quote}
+		\texttt{Envio(\underline{idEnvio}, direccionEntrega, fechaProgramada,
+			fechaEfectiva, estado, transportadora, codigoSeguimiento,
+			idPedido, idMunicipio)}
+	\end{quote}
+	
+	\noindent\textbf{PK:} \texttt{idEnvio}.
+	
+	\noindent\textbf{FK:}
+	\begin{itemize}
+		\item \texttt{idPedido} referencia a \texttt{Pedido(idPedido)}.
+		\item \texttt{idMunicipio} referencia a \texttt{Municipio(idMunicipio)}.
+	\end{itemize}
+	
+	Se establece que \texttt{idPedido} sea obligatorio y único
+	(\texttt{NOT NULL} y \texttt{UNIQUE}), evitando que un mismo
+	pedido tenga varios envíos. Los pedidos de recogida no requieren
+	un registro de envío, mientras que los pedidos a domicilio deben
+	contar con uno conforme a las reglas de negocio.
+	
+	\subsection{Restricciones de negocio complementarias}
+	
+	Además de las referencias descritas, se conservarán las restricciones
+	de unicidad acordadas durante el diseño: \texttt{numeroDocumento}
+	en Productor y Cliente, \texttt{correo} en Cliente, \texttt{nombre}
+	en Categoria y \texttt{abreviatura} en UnidadMedida. Si el número
+	de documento solo identifica de forma única a una persona dentro
+	de un tipo de documento, deberá sustituirse la unicidad individual
+	por la restricción compuesta
+	\texttt{UNIQUE(tipoDocumento, numeroDocumento)}.
+	
+	Las restricciones XOR de Certificacion, la pertenencia exclusiva
+	y obligatoria a los subtipos de Producto, las fechas condicionales
+	de Lote y la existencia de los detalles y envíos obligatorios se
+	verificarán durante la implementación. En particular, el estado
+	de vigencia de una certificación debe considerar sus fechas y
+	las posibles suspensiones o revocaciones.
+	
+	
+	\paragraph{Precisiones respecto al diagrama.}
+	Se expanden las abreviaturas de atributos del diagrama a los nombres
+	completos acordados durante el diseño (por ejemplo,
+	\texttt{codigoCerti} a \texttt{codigoCertificado}).
+	
+	
+	
+	
+	% ============================================================================
+	% NORMALIZACIÓN DEL MODELO RELACIONAL
+	% ============================================================================
+	
+	\clearpage
+	\section{Normalización del modelo relacional}
+	\label{sec:normalizacion}
+	
+	La normalización permite evaluar la estructura de las relaciones obtenidas
+	en la transformación del modelo Chen, con el propósito de reducir
+	redundancias y evitar anomalías de inserción, actualización y eliminación.
+	El análisis se realiza mediante las dependencias funcionales establecidas
+	por las reglas del dominio.
+	
+	La transformación al modelo relacional determina las tablas, sus atributos
+	y sus llaves. La normalización es una etapa posterior: comprueba si la
+	organización de esos atributos satisface las formas normales.
+	
+	\subsection{Dependencias funcionales y supuestos}
+	
+	Para justificar las formas normales se adoptan las siguientes reglas:
+	
+	\begin{itemize}
+		\item Cada identificador artificial determina los demás atributos
+		de su respectiva tabla.
+		\item En \textit{Productor} y \textit{Cliente}, el documento se identifica
+		mediante la combinación de tipo y número. Se considera candidata la
+		llave \texttt{(tipoDocumento, numeroDocumento)}.
+		\item En \textit{Oferta}, se conserva la regla de una oferta por cada
+		combinación de productor y producto. Por tanto,
+		\texttt{(idProductor, idProducto)} es una llave candidata alternativa.
+		\item En \textit{DetallePedido}, un mismo lote aparece como máximo una
+		vez dentro de un pedido. Su llave primaria es
+		\texttt{(idPedido, idLote)}.
+		\item En \textit{Envio}, cada pedido puede tener como máximo un envío;
+		por tanto, además de \texttt{idEnvio}, \texttt{idPedido} es una llave
+		candidata.
+		\item Cada municipio pertenece a un único departamento. Como los nombres
+		de municipios pueden repetirse entre departamentos, la identificación
+		natural se considera mediante
+		\texttt{(nombreMunicipio, departamento)}.
+	\end{itemize}
+	
+	Las dependencias funcionales se entienden bajo estas reglas. Si se decide
+	permitir varias ofertas históricas para un mismo productor y producto,
+	deberá revisarse la restricción de unicidad de \textit{Oferta} y definirse
+	una llave que distinga cada periodo de comercialización.
+	
+	\subsection{Primera forma normal (1FN)}
+	
+	Una relación está en primera forma normal cuando cada atributo contiene
+	valores atómicos para el dominio considerado y no existen grupos
+	repetitivos ni listas de valores dentro de una misma celda.
+	
+	Las tablas cumplen 1FN bajo el alcance actual porque cada columna
+	representa un dato individual: identificadores, nombres, fechas,
+	estados, cantidades, precios o referencias. No se almacenan varios
+	productos en una columna de pedido, varias certificaciones en una
+	columna de productor ni varios lotes dentro de una misma celda.
+	
+	La relación muchos a muchos entre \textit{Pedido} y \textit{Lote} se
+	representa mediante \textit{DetallePedido}; por ello, cada lote solicitado
+	se registra en una fila independiente. Del mismo modo, las certificaciones
+	se almacenan como registros individuales en \textit{Certificacion}.
+	
+	Los atributos de dirección y contacto se consideran valores individuales
+	en el alcance de este proyecto. Si en una ampliación se requiere registrar
+	varios teléfonos o correos por persona, estos deberán representarse en
+	relaciones independientes y no como listas dentro de una columna.
+	
+	\noindent\textbf{Resultado:} las relaciones cumplen 1FN bajo las reglas
+	de almacenamiento descritas. No se requiere descomponer ninguna tabla
+	para alcanzar esta forma normal.
+	
+	\subsection{Segunda forma normal (2FN)}
+	
+	Una relación está en segunda forma normal cuando cumple 1FN y cada atributo
+	no primo depende de la totalidad de cada llave candidata; es decir, no
+	puede depender solamente de una parte de una llave compuesta.
+	
+	La mayoría de las tablas tienen llaves primarias simples, formadas por un
+	único identificador. En ellas no puede existir una dependencia parcial
+	respecto de la llave primaria, porque esta no tiene partes que puedan
+	separarse.
+	
+	Las relaciones con llaves candidatas compuestas también se revisan
+	expresamente:
+	
+	\begin{itemize}
+		\item \textbf{DetallePedido:} su llave primaria es
+		\texttt{(idPedido, idLote)}. El atributo \texttt{cantidad} depende de
+		ambos identificadores: el pedido puede contener varios lotes y un lote
+		puede aparecer en varios pedidos. El atributo \texttt{precioUnitario}
+		también depende de la combinación, pues representa el precio aplicado
+		a ese lote en ese pedido concreto. Por tanto:
+		\[
+		(idPedido,idLote)
+		\rightarrow
+		(cantidad,precioUnitario).
+		\]
+		Ninguno de esos atributos depende únicamente de \texttt{idPedido}
+		o únicamente de \texttt{idLote}.
+		
+		\item \textbf{Oferta:} la combinación
+		\texttt{(idProductor, idProducto)} se considera llave candidata
+		alternativa. El precio, la procedencia, las fechas y el estado
+		corresponden a la oferta de ese productor para ese producto; no
+		dependen solamente del productor ni solamente del producto.
+		
+		\item \textbf{Productor y Cliente:} cuando se utiliza la llave candidata
+		\texttt{(tipoDocumento, numeroDocumento)}, los datos de identificación
+		y contacto corresponden a la persona o productor identificado por
+		la combinación completa, no a cada componente por separado.
+		
+		\item \textbf{Municipio:} la combinación
+		\texttt{(nombreMunicipio, departamento)} identifica un municipio.
+		El identificador artificial \texttt{idMunicipio} depende de la
+		combinación completa.
+	\end{itemize}
+	
+	\noindent\textbf{Resultado:} no se identifican dependencias parciales.
+	Las relaciones cumplen 2FN y no se requiere una descomposición adicional
+	para alcanzar esta forma normal.
+	
+	\subsection{Tercera forma normal (3FN)}
+	
+	Una relación está en tercera forma normal cuando cumple 2FN y no presenta
+	dependencias transitivas de atributos no clave respecto de una llave
+	candidata. En términos prácticos, los atributos no clave deben depender
+	de la llave, de toda la llave y de nada más que la llave.
+	
+	Con las dependencias funcionales establecidas, las tablas se justifican
+	de la siguiente manera:
+	
+	\begin{itemize}
+		\item \textbf{Zona:}
+		\texttt{idZona} determina \texttt{nombre}, \texttt{descripcion} e
+		\texttt{idMunicipio}. Los datos propios del municipio se almacenan
+		en \textit{Municipio}, no se repiten como atributos de Zona.
+		
+		\item \textbf{Municipio:}
+		\texttt{idMunicipio} determina \texttt{nombreMunicipio} y
+		\texttt{departamento}. La combinación
+		\texttt{(nombreMunicipio, departamento)} se declara única.
+		
+		\item \textbf{Productor y Cliente:}
+		cada identificador determina los datos de su respectiva persona.
+		Las combinaciones de tipo y número de documento funcionan como
+		llaves candidatas alternativas. No se incluyen datos propios de
+		la zona dentro de Productor: se conserva únicamente
+		\texttt{idZona} como referencia.
+		
+		\item \textbf{Categoria, UnidadMedida, TipoCertificacion y
+			EntidadCertificadora:}
+		cada identificador determina los atributos descriptivos de su
+		respectiva tabla. Los valores únicos acordados, como el nombre de
+		categoría, la abreviatura de unidad y la identificación de la entidad
+		certificadora, funcionan como llaves alternativas cuando se
+		establecen sus restricciones \texttt{UNIQUE}.
+		
+		\item \textbf{Producto:}
+		\texttt{idProducto} determina nombre, descripción, estado,
+		\texttt{idCategoria} e \texttt{idUnidad}. Los nombres de las
+		categorías y las unidades se mantienen en sus tablas respectivas;
+		Producto almacena solamente sus referencias.
+		
+		\item \textbf{ProductoFresco y ProductoProcesado:}
+		\texttt{idProducto} determina los atributos particulares de cada
+		subtipo. Al ser también llave foránea hacia Producto, no se duplican
+		en estas tablas los atributos generales del producto.
+		
+		\item \textbf{Oferta:}
+		\texttt{idOferta} determina precio, procedencia, fechas, estado,
+		\texttt{idProductor} e \texttt{idProducto}. Los datos del productor
+		y del producto se consultan mediante sus llaves foráneas y no se
+		repiten dentro de Oferta.
+		
+		\item \textbf{Lote:}
+		\texttt{idLote} determina el código, las cantidades, las fechas,
+		el estado e \texttt{idOferta}. Los datos del productor y del producto
+		se obtienen a través de Oferta; no se duplican en Lote.
+		
+		\item \textbf{Certificacion:}
+		\texttt{idCertificacion} determina el código, las fechas, el estado
+		y las referencias al tipo, entidad certificadora y sujeto certificado.
+		La regla XOR entre \texttt{idProductor} e \texttt{idProducto} es una
+		restricción de integridad, no una dependencia transitiva.
+		
+		\item \textbf{Pedido:}
+		\texttt{idPedido} determina la fecha, estado, tipo de entrega,
+		observaciones, motivo de cancelación e \texttt{idCliente}. El total
+		no se almacena porque se calcula a partir de los detalles.
+		
+		\item \textbf{DetallePedido:}
+		la llave compuesta determina cantidad y precio unitario. No se
+		almacenan aquí el nombre del producto, el productor ni los datos
+		del cliente, porque pueden obtenerse mediante las relaciones
+		correspondientes.
+		
+		\item \textbf{Envio:}
+		\texttt{idEnvio} determina la dirección, las fechas, el estado,
+		la transportadora, el código de seguimiento, \texttt{idPedido}
+		e \texttt{idMunicipio}. Como \texttt{idPedido} es único en esta
+		tabla, también identifica como máximo un envío por pedido.
+	\end{itemize}
+	
+	\noindent\textbf{Resultado:} bajo las dependencias funcionales y
+	restricciones de unicidad declaradas, las relaciones cumplen 3FN.
+	No se identifican otras dependencias transitivas que obliguen a
+	descomponerlas.
+	
+	\subsection{Refinamiento geográfico: incorporación de Municipio}
+	
+	En el modelo inicial, tanto \textit{Zona} como \textit{Envio} almacenaban
+	los atributos \texttt{municipio} y \texttt{departamento}. Se incorpora
+	\textit{Municipio} para mantener un catálogo geográfico común y evitar
+	que una misma ubicación se registre con variantes de escritura o con
+	asociaciones inconsistentes entre municipio y departamento.
+	
+	La transformación queda expresada así:
+	
+	\begin{align*}
+		\text{Municipio}(&\underline{idMunicipio},nombreMunicipio,departamento)\\
+		\text{Zona}(&\underline{idZona},nombre,descripcion,idMunicipio)\\
+		\text{Envio}(&\underline{idEnvio},direccionEntrega,\ldots,idMunicipio)
+	\end{align*}
+	
+	La tabla \textit{Envio} referencia el mismo catálogo geográfico mediante
+	\texttt{idMunicipio}. De esta manera, el departamento se obtiene al
+	consultar \textit{Municipio}, sin duplicarlo en cada envío.
+	
+	Esta incorporación es un refinamiento del diseño y una decisión de
+	integridad geográfica. No se afirma que la repetición de esos nombres
+	entre tablas distintas constituya por sí sola una violación de 3FN.
+	La identificación del municipio se formaliza mediante
+	\texttt{idMunicipio} y la restricción
+	\texttt{UNIQUE(nombreMunicipio, departamento)}.
+	
+	No se crea una tabla \textit{Departamento} porque, en el alcance actual,
+	el departamento solo se conserva como dato descriptivo del municipio y
+	no tiene atributos ni operaciones administrativas independientes.
+	Si posteriormente se requiere gestionar información propia de cada
+	departamento, podrá incorporarse ese catálogo.
+	
+	\subsection{Atributos que no requieren descomposición}
+	
+	Algunos atributos requieren restricciones de integridad, pero no generan
+	por sí mismos incumplimientos de 1FN, 2FN o 3FN:
+	
+	\begin{itemize}
+		\item \textbf{Fechas de Lote:} \texttt{fechaCosecha},
+		\texttt{fechaElaboracion} y \texttt{fechaVencimiento} son atributos
+		de una partida concreta. Su aplicación depende del tipo de producto
+		asociado a la oferta. La obligatoriedad condicional de estas fechas
+		se valida mediante reglas de negocio; no exige crear automáticamente
+		tablas adicionales para cumplir 3FN.
+		
+		\item \textbf{Certificacion:} la exclusión entre
+		\texttt{idProductor} e \texttt{idProducto} se controla mediante
+		una restricción XOR. Esta regla no constituye una dependencia
+		transitiva.
+		
+		\item \textbf{Especialización de Producto:} la pertenencia total
+		y disjunta a \textit{ProductoFresco} o \textit{ProductoProcesado}
+		se valida como regla de integridad entre tablas. La estrategia
+		de supertipo y subtipos no genera por sí misma una violación
+		de las formas normales analizadas.
+		
+		\item \textbf{Total del pedido:} se calcula sumando
+		\texttt{cantidad} por \texttt{precioUnitario} en cada detalle.
+		No almacenarlo evita inconsistencias entre el total y sus líneas.
+	\end{itemize}
+	
+	\subsection{Esquema relacional final después del refinamiento}
+	
+	Después de incorporar \textit{Municipio}, el esquema final queda compuesto
+	por 17 relaciones:
+	
+	\begin{enumerate}
+		\item \texttt{Municipio}:
+		\texttt{(idMunicipio PK, nombreMunicipio, departamento)}.
+		\item \texttt{Zona}:
+		\texttt{(idZona PK, nombre, descripcion, idMunicipio FK)}.
+		\item \texttt{Productor}:
+		\texttt{(idProductor PK, tipoDocumento, numeroDocumento, nombre, telefono, correo, direccion, fechaRegistro, estado, idZona FK)}.
+		\item \texttt{Cliente}:
+		\texttt{(idCliente PK, tipoDocumento, numeroDocumento, nombre, apellidos, telefono, correo, direccion, fechaRegistro, estado)}.
+		\item \texttt{Categoria}:
+		\texttt{(idCategoria PK, nombre, descripcion, estado)}.
+		\item \texttt{UnidadMedida}:
+		\texttt{(idUnidad PK, nombre, abreviatura, tipoMagnitud)}.
+		\item \texttt{Producto}:
+		\texttt{(idProducto PK, nombre, descripcion, estado, idCategoria FK, idUnidad FK)}.
+		\item \texttt{ProductoFresco}:
+		\texttt{(idProducto PK/FK, tiempoConservacion, condicionesAlmacenamiento)}.
+		\item \texttt{ProductoProcesado}:
+		\texttt{(idProducto PK/FK, tipoProceso)}.
+		\item \texttt{Oferta}:
+		\texttt{(idOferta PK, precio, procedencia, fechaInicio, fechaFin, estado, idProductor FK, idProducto FK)}.
+		\item \texttt{Lote}:
+		\texttt{(idLote PK, codigoLote, cantidadInicial, cantidadDisponible, fechas, estado, idOferta FK)}.
+		\item \texttt{TipoCertificacion}:
+		\texttt{(idTipoCertificacion PK, nombre, descripcion)}.
+		\item \texttt{EntidadCertificadora}:
+		\texttt{(idEntidadCertificadora PK, nombre, identificacion, pais, telefono, correo, sitioWeb)}.
+		\item \texttt{Certificacion}:
+		\texttt{(idCertificacion PK, codigoCertificado, fechas, estado, idTipoCertificacion FK, idEntidadCertificadora FK, idProductor FK, idProducto FK)}.
+		\item \texttt{Pedido}:
+		\texttt{(idPedido PK, fechaPedido, estado, tipoEntrega, observaciones, motivoCancelacion, idCliente FK)}.
+		\item \texttt{DetallePedido}:
+		\texttt{(idPedido PK/FK, idLote PK/FK, cantidad, precioUnitario)}.
+		\item \texttt{Envio}:
+		\texttt{(idEnvio PK, direccionEntrega, fechas, estado, transportadora, codigoSeguimiento, idPedido FK UNIQUE, idMunicipio FK)}.
+	\end{enumerate}
+	
+	\subsection{Conclusión de la normalización}
+	
+	El análisis muestra que las relaciones cumplen 1FN y 2FN. Al revisar
+	las dependencias funcionales, no se identifican dependencias transitivas
+	que obliguen a descomponer las tablas restantes para alcanzar 3FN.
+	Se incorpora \textit{Municipio} como catálogo geográfico para centralizar
+	la ubicación y mejorar la integridad de los datos.
+	
+	Por tanto, el esquema final contiene 17 tablas y se considera en 3FN
+	bajo las dependencias funcionales, llaves candidatas y reglas de negocio
+	declaradas. Esta conclusión deberá mantenerse al implementar la base
+	de datos: cualquier atributo nuevo o cambio en las reglas de unicidad
+	requiere revisar nuevamente sus dependencias funcionales.
+	
 	
 \end{document}
