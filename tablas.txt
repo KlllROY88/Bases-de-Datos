@@ -304,7 +304,6 @@ El subtotal se calcula mediante:
 Subtotal= cantidad * precioUnitario
 
 Al utilizar idLote, podemos identificar indirectamente tanto el producto como el productor que lo suministró.
-
 #16. Envio
 Registra la información de entrega de los pedidos que requieren despacho.
 
