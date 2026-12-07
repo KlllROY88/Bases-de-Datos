@@ -377,14 +377,14 @@ urlcolor=codekw
 	
 	\begin{quote}
 		\texttt{ProductoFresco(\underline{idProducto}, tiempoConservacion,
-			condicionesAlmacenamiento)}
+			condicionesAlmacenamiento, fechaCosecha)}
 	\end{quote}
 	
 	\noindent\textbf{PK y FK:} \texttt{idProducto} referencia a
 	\texttt{Producto(idProducto)}.
 	
 	\begin{quote}
-		\texttt{ProductoProcesado(\underline{idProducto}, tipoProceso)}
+		\texttt{ProductoProcesado(\underline{idProducto}, tipoProceso, fechaElaboracion, fechaVencimiento)}
 	\end{quote}
 	
 	\noindent\textbf{PK y FK:} \texttt{idProducto} referencia a

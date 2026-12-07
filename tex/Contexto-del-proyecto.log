@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  7 DEC 2026 01:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  7 DEC 2026 10:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1093,7 +1093,7 @@ Package hyperref Info: Link coloring ON on input line 179.
 \@outlinefile=\write4
 \openout4 = `Contexto-del-proyecto.out'.
 
-<logoUnal.jpg, id=123, 396.48125pt x 507.8975pt>
+<logoUnal.jpg, id=119, 396.48125pt x 507.8975pt>
 File: logoUnal.jpg Graphic file (type jpg)
 <use logoUnal.jpg>
 Package pdftex.def Info: logoUnal.jpg  used on input line 192.
@@ -1107,21 +1107,19 @@ LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
 /enc/dvips/lm/lm-ec.enc} <./logoUnal.jpg>]
-<CHEN.png, id=133, 1572.87625pt x 2148.025pt>
+<CHEN.png, id=129, 1639.12375pt x 2148.025pt>
 File: CHEN.png Graphic file (type png)
 <use CHEN.png>
 Package pdftex.def Info: CHEN.png  used on input line 240.
-(pdftex.def)             Requested size: 472.03123pt x 644.6419pt.
-
-Overfull \vbox (15.53568pt too high) has occurred while \output is active []
-
+(pdftex.def)             Requested size: 472.03123pt x 618.58485pt.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.244 	
-        [1 <./CHEN.png>]
+l.251 	\subsection
+                  {Transformación de las entidades y sus relaciones} [1 <./CHE
+N.png>]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
 66.
  (/usr/share/texmf-dist/tex/latex/lm/t1lmtt.fd
@@ -1192,12 +1190,18 @@ lidos, telefono,
  []
 
 
-Overfull \hbox (1.22668pt too wide) in paragraph at lines 380--381
+Overfull \hbox (81.70895pt too wide) in paragraph at lines 380--381
 []\T1/lmtt/m/n/10.95 ProductoFresco($[]$, tiempoConservacion, condicionesAlmace
-namiento) 
+namiento, fechaCosecha) 
  []
 
 [3]
+Overfull \hbox (29.97035pt too wide) in paragraph at lines 387--388
+[]\T1/lmtt/m/n/10.95 ProductoProcesado($[]$, tipoProceso, fechaElaboracion, fec
+haVencimiento) 
+ []
+
+
 Overfull \hbox (45.49193pt too wide) in paragraph at lines 414--415
 []\T1/lmtt/m/n/10.95 Oferta($[]$, precio, procedencia, fechaInicio, fechaFin, e
 stado, idProductor,
@@ -1330,39 +1334,29 @@ L3 programming layer <2026-01-19>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-Package rerunfilecheck Warning: File `Contexto-del-proyecto.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `Contexto-del-proyecto.out':
-(rerunfilecheck)             Before: BD2ABB70263A8BF08D7AE7CB21CD8315;5563
-(rerunfilecheck)             After:  F854F1930DD6006FAD16D42E5D8267FE;5389.
+Package rerunfilecheck Info: File `Contexto-del-proyecto.out' has not changed.
+(rerunfilecheck)             Checksum: F854F1930DD6006FAD16D42E5D8267FE;5389.
  ) 
 Here is how much of TeX's memory you used:
- 39715 strings out of 469453
- 872539 string characters out of 5469036
- 1458407 words of memory out of 5000000
- 67544 multiletter control sequences out of 15000+600000
+ 39713 strings out of 469453
+ 872509 string characters out of 5469036
+ 1458408 words of memory out of 5000000
+ 67543 multiletter control sequences out of 15000+600000
  686222 words of font info for 153 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
  84i,12n,94p,1018b,624s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{subsection.2.9} has been referenced but does not ex
-ist, replaced by a fixed one
-
-</usr/share/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf-dist/
-fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/lm/l
-mex10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/share/t
-exmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf-dist/fonts/type1/pu
-blic/lm/lmr10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/
-share/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf-dist/fonts/ty
-pe1/public/lm/lmri10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmsy10.pf
-b></usr/share/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on Contexto-del-proyecto.pdf (14 pages, 712500 bytes).
+</usr/share/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf-dis
+t/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/lm
+/lmex10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/share
+/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf-dist/fonts/type1/
+public/lm/lmr10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr12.pfb></us
+r/share/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf-dist/fonts/
+type1/public/lm/lmri10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmsy10.
+pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on Contexto-del-proyecto.pdf (14 pages, 729304 bytes).
 PDF statistics:
- 288 PDF objects out of 1000 (max. 8388607)
- 243 compressed objects within 3 object streams
- 62 named destinations out of 1000 (max. 500000)
- 31487 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 284 PDF objects out of 1000 (max. 8388607)
+ 239 compressed objects within 3 object streams
+ 61 named destinations out of 1000 (max. 500000)
+ 31479 words of extra memory for PDF output out of 35830 (max. 10000000)
 

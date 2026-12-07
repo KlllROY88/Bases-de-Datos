@@ -111,6 +111,7 @@ IMPORTANTE
    PK y FK: id_producto -> producto(id_producto)
    Atributos:
      id_producto                  INTEGER
+     tiempo
      tiempo_conservacion          INTEGER (días)
      condiciones_almacenamiento   TEXT
 
